@@ -32,7 +32,7 @@ A small choice on their own data changes a result they keep.
 
 **Use it when** the person can shape a real result. **Not when** the effort adds nothing to the outcome.
 
-*Evidence: Norton, Mochon and Ariely (2012): building raised the value people gave their work only when they finished it. Unfinished or dismantled work lost the effect. Adding arbitrary work is the wrong lesson.*
+*Evidence: [Norton, Mochon and Ariely (2012)](https://dash.harvard.edu/handle/1/12136084): building raised the value people gave their work only when they finished it. Unfinished or dismantled work lost the effect. Adding arbitrary work is the wrong lesson.*
 
 ## Suggestion is not decision
 Show what the AI proposed, from which source, and what the person confirmed.
@@ -44,7 +44,7 @@ Show what the AI proposed, from which source, and what the person confirmed.
 
 **Use it when** the product generates or pre-fills anything. **Not when** the person asked for it to be applied and can undo it in one step.
 
-*Evidence: Google PAIR, Errors and Graceful Failure: let people correct, override or take over when the AI is wrong.*
+*Evidence: [Google PAIR, Errors and Graceful Failure](https://pair.withgoogle.com/chapter/errors-failing/): let people correct, override or take over when the AI is wrong.*
 
 ## Clear way out
 Consequences, the full price, limits and exits are visible; refusing is as easy as accepting.
@@ -56,4 +56,4 @@ Consequences, the full price, limits and exits are visible; refusing is as easy 
 
 **Use it when** money, a subscription, consent or deletion is involved. **Not when** you would add warnings that slow a harmless action.
 
-*Evidence: Luguri and Strahilevitz (2021): mild dark patterns more than doubled sign-ups to a dubious service, aggressive ones nearly quadrupled them. Hidden information, trick questions and obstruction worked best.*
+*Evidence: [Luguri and Strahilevitz (2021)](https://academic.oup.com/jla/article/13/1/43/6180579): mild dark patterns more than doubled sign-ups to a dubious service, aggressive ones nearly quadrupled them. Hidden information, trick questions and obstruction worked best.*

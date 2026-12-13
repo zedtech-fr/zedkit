@@ -13,7 +13,7 @@ The proof depends on who reads, and on the depth chosen in `SKILL.md`: the panel
 
 Readers who match the real ones meet the text where they would meet it, and say what they do and think.
 
-**1. Frame.** One question to decide, one to three variants, the context (middle of a Facebook feed on a phone, an inbox, an offer page, an ad library), and the one expected action.
+**1. Frame.** One question to decide, one to three variants, and the one expected action. Name the context: the middle of a Facebook feed on a phone, an inbox, an offer page, an ad library.
 
 **2. Size the panel** by what is at stake.
 
@@ -25,7 +25,7 @@ Readers who match the real ones meet the text where they would meet it, and say 
 
 **3. Build it** from the product, price, channel and audience. Each reader gets a card: who, where and when, mood, what they want, what they distrust. Always include the typical buyer, someone indifferent who is scrolling past, a sceptic, and someone just outside the target. Mark guesses as guesses.
 
-**4. Each reader alone**, without knowing who wrote which variant, in a fresh sub-agent when you can:
+**4. Each reader alone**, without knowing who wrote which variant, in a fresh sub-agent when you can. Without sub-agents, take one reader at a time. Read the variants in a new order for each, and write that verdict before the next reader. Say that one model played every reader, and that the readers will agree more than real people do. Deliver the text anyway, with that limit stated. This never replaces a human review of a product journey.
 
 | Moment | They say |
 |---|---|

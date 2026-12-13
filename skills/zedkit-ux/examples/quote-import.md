@@ -49,5 +49,6 @@ What is ticked: the import only. Three steps are never ticked at once.
 
 - [The plan](quote-import.plan.json), before code: `PLAN OK`.
 - [A false green](quote-import.false-green.json): every line says pass with unit tests, and the verdict is `UNVERIFIED`. Nobody looked at the screen, so "Draft saved" may be false.
+- [Ready for review](quote-import.ready.json): fictional and synthetic, with references that point to nothing. It shows the shape a reviewer expects, and proves nothing.
 
 Test task and hypothesis: [measure](../references/measure.md).

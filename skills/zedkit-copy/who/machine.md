@@ -33,14 +33,14 @@ Say what failed, where, and the next step.
 **Use it when** a person or an agent reads the failure. **Not when** the detail would leak a secret.
 
 ## Messages that say why
-The diff shows what changed; the message says why.
+The diff shows what changed; the message says why. Follow the repository's own format (read `git log`) and give only the message when that is what was asked.
 
 - ❌ fix stuff
 - ✅ Retry the payment once: the bank times out on first call.
 - ❌ update file
 - ✅ Raise the timeout: large uploads fail on slow lines.
 
-**Use it when** you commit or log a change. **Not when** the change explains itself in one line.
+**Use it when** you write a commit message or log a change. **Not when** the change explains itself in one line.
 
 ## Less to maintain
 Every line must be kept working. Remove what nothing reads.

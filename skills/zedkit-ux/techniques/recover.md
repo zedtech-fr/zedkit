@@ -12,7 +12,7 @@ Prevent it first; otherwise say what went wrong and how to fix it, by the field,
 
 **Use it when** people type or import anything. **Not when** the problem is eligibility, permission or an outage: that needs its own page.
 
-*Evidence: GOV.UK Design System, Error message: show it by the field and in a summary, and keep both passing and failing answers.*
+*Evidence: [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message): show it by the field and in a summary, and keep both passing and failing answers.*
 
 ## Safe to repeat
 A double click, a retry or a lost connection never charges twice, sends twice or silently overwrites.
@@ -34,7 +34,7 @@ Show what is finished, saved, still possible or expired, so they can close calml
 
 **Use it when** a task can be interrupted. **Not when** nothing is kept: then say so before they start.
 
-*Evidence: GOV.UK Design System, Complete multiple tasks: for long tasks done over several sessions, show what is done at each return, and simplify first.*
+*Evidence: [GOV.UK Design System, Complete multiple tasks](https://design-system.service.gov.uk/patterns/complete-multiple-tasks): for long tasks done over several sessions, show what is done at each return, and simplify first.*
 
 ## Come back for a reason
 A return is tied to a real event in their life, chosen by them and easy to switch off.

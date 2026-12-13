@@ -28,7 +28,7 @@ A rise in sign-ups never hides a worse guardrail.
 
 Measure only what is justified: no document contents, tokens, raw personal fields or hidden identifiers. Keep a manual path without individual tracking.
 
-*Evidence: Rodden, Hutchinson and Fu (2010), HEART: go from goals to signals to metrics, normalise raw counts, and combine metrics with research. A short-term gain can cost users over time.*
+*Evidence: [Rodden, Hutchinson and Fu (2010), HEART](https://research.google/pubs/pub36299/): go from goals to signals to metrics, normalise raw counts, and combine metrics with research. A short-term gain can cost users over time.*
 
 ## A hypothesis you can lose
 

@@ -62,7 +62,7 @@ Say what it does not do.
 
 **Use it when** the reader is sceptical. **Not when** the flaw is invented to look honest.
 
-*Evidence: two-sided messages, Crowley and Hoyer (1994). Depends on reader and flaw.*
+*Evidence: two-sided messages, [Crowley and Hoyer (1994)](https://econpapers.repec.org/RePEc:oup:jconrs:v:20:y:1994:i:4:p:561-74). Depends on reader and flaw.*
 
 ## Who answers for it
 Name the person, what they have done, and how to reach them.

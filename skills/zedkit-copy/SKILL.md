@@ -1,6 +1,6 @@
 ---
 name: zedkit-copy
-description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, in English or French. Use for any request to write or improve a text, including "just the title".
+description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself.
 ---
 
 # Copy
@@ -30,7 +30,7 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 | a human | a reason to stop, trust and act | [who/human.md](who/human.md), then steps 2 and 3 |
 | an AI agent | when to use it, reasons, a definition of done | [who/agent.md](who/agent.md) |
 | a search engine | one question answered, clearly, on an indexable page | [who/search.md](who/search.md) |
-| a machine | a contract followed | [who/machine.md](who/machine.md) |
+| a machine: code comments, commit messages, config, data | a contract followed | [who/machine.md](who/machine.md), always for a commit message |
 
 ## 2. Why a human would read on
 
@@ -74,5 +74,7 @@ A card with no **Evidence** line is a craft rule, not tested by us.
 At standard and deep depth, count a text people will read: `node <skill folder>/scripts/measure.mjs draft.md`.
 
 See whole texts rewritten, with the cards used: [ad](examples/ad.md) · [cold email](examples/cold-email.md) · [landing opening](examples/landing.md).
+
+**Facts.** In working notes, tag each item **fact** (given or checked, with its source) or **assumption**. The text ready to send holds facts only. A personal line that needs a fact you lack is left out, or you ask for that one fact.
 
 Give the text first. At quick depth, add one line. Otherwise say in a few lines who it is for, the targeting line, the techniques used, the proof done and the facts still missing. Write in the reader's language.

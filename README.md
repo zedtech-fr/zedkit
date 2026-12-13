@@ -64,28 +64,42 @@ Before: a new import screen shows 30% progress on arrival, ticks three steps at 
 
 After: only "File imported" is ticked. Two column matches are marked "Suggested" until the person confirms them. "Saved at 14:02" appears once it is true, and a refused save keeps the work. See [the quote import](skills/zedkit-ux/examples/quote-import.md).
 
-Each feature gets a review contract: eight checks, each with its evidence. A script derives the verdict and never says "validated":
+Which skill, at which depth:
+
+| The work | Use | Proof |
+|---|---|---|
+| a low-risk wording fix | zedkit-copy | the reread |
+| a small, reversible adjustment on one screen | zedkit-ux, quick | one targeted proof in the PR |
+| a visible feature | zedkit-ux, standard | a review contract |
+| several steps, payment, loss, permissions, anything irreversible | zedkit-ux, deep | a contract, a named human review, an exercised error path |
+
+A one-word confirmation that triggers something irreversible is deep.
+
+Each standard or deep feature gets a review contract: eight checks, each with its evidence. A script derives the verdict and never says "validated":
 
 ```bash
-node zedkit/skills/zedkit-ux/scripts/check-review.mjs review.json
+node zedkit/skills/zedkit-ux/scripts/check-review.mjs review.plan.json                    # while planning: PLAN OK
+node zedkit/skills/zedkit-ux/scripts/check-review.mjs --require-delivery review.json      # before shipping
 ```
 
 | What | Who enforces it |
 |---|---|
 | a contract for every change to visible behaviour | your project's rule, in its agent instructions (below) |
-| the contract is complete, coherent and proven | the script, in CI: exit 1 invalid, 2 blocked, 3 unverified |
+| the contract is complete, coherent, proven, and every change since the plan is recorded | the script, in CI with `--require-delivery`: exit 1 invalid, 2 blocked, 3 unverified |
 | the evidence is true | a person, who opens each reference |
 
 Paste this into your project's `AGENTS.md` or `CLAUDE.md`:
 
 ```markdown
 ## User journeys
-Before building a change to what users see or can do, use the zedkit-ux skill:
-answer its five questions and commit a review contract at the plan stage.
-Before calling it done, complete the contract with what was observed and run
-`node path/to/zedkit-ux/scripts/check-review.mjs <contract>.json`.
+Before building a change to what users see or can do, use the zedkit-ux skill.
+Quick (small, reversible, one screen): one targeted proof in the PR.
+Standard and deep: commit a plan contract (PLAN OK), keep it, and before
+shipping complete a delivery contract that points to it with plan_file, then run
+`node path/to/zedkit-ux/scripts/check-review.mjs --require-delivery <contract>.json`.
 Only READY FOR REVIEW may ship; a person then opens each reference.
-Internal changes with no visible effect, and wording fixes, are exempt.
+Anything irreversible is deep. Internal changes with no visible effect, and
+low-risk wording fixes, are exempt.
 ```
 
 Ask directly: "Use zedkit-ux to plan the CSV import." Or through the loop: `/zedkit-oodal Build the CSV import`. The loop opens zedkit-ux before building and runs its review at the end. A report looks like this:

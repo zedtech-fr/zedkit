@@ -42,7 +42,7 @@ Bring back what they entered or imported, with its source and date, and a way to
 
 **Use it when** anything is already known. **Not when** you would claim progress the person did not make.
 
-*Evidence: WCAG 2.2, 3.3.7 Redundant Entry: information already given in the same process is filled in or selectable. It does not require keeping it between sessions.*
+*Evidence: [WCAG 2.2, 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry): information already given in the same process is filled in or selectable. It does not require keeping it between sessions.*
 
 ## Ask when it is needed
 Give the first result before optional fields; ask for identity at the step that needs it.

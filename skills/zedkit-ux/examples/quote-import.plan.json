@@ -11,7 +11,6 @@
   },
   "recurring": true,
   "return_event": "A new site visit produces a new parts list from the same supplier.",
-  "human_journey": true,
   "decisions": [
     {
       "who_goal": "A tradesperson with a supplier file wants a quote they can trust tonight.",
@@ -25,17 +24,87 @@
     }
   ],
   "promises": [
-    { "says": "File imported. Review two suggested matches.", "check": "progress" },
-    { "says": "Draft saved", "check": "continuity" }
+    {
+      "says": "File imported. Review two suggested matches.",
+      "check": "progress"
+    },
+    {
+      "says": "Draft saved",
+      "check": "continuity"
+    }
   ],
   "checks": [
-    { "id": "entry", "status": "unknown", "expected": "A first-time user sees the loaded file and knows the next step is to review two matches.", "proof_plan": ["run", "observation"] },
-    { "id": "value", "status": "unknown", "expected": "A correct preview is reached with no field asked twice and no account required.", "proof_plan": ["test", "run"] },
-    { "id": "progress", "status": "unknown", "expected": "Only the import is marked done; the two matches show as suggested until confirmed.", "proof_plan": ["test", "run"] },
-    { "id": "control", "status": "unknown", "expected": "Each suggestion can be changed or rejected, another file imported, or the person can start empty.", "proof_plan": ["test", "run"] },
-    { "id": "recovery", "status": "unknown", "expected": "An unreadable file, a wrong match, a refused save and a network timeout keep the valid lines and say what to do.", "proof_plan": ["test", "run"] },
-    { "id": "continuity", "status": "unknown", "expected": "After closing and reopening, the draft opens at the preview with the manual corrections kept.", "proof_plan": ["test", "run"] },
-    { "id": "access", "status": "unknown", "expected": "Upload, matching and preview work by keyboard and screen reader; status changes are announced.", "proof_plan": ["run", "review"] },
-    { "id": "return", "status": "unknown", "expected": "A second file from the same supplier reuses the confirmed matches, shown as such and editable.", "proof_plan": ["test", "run"] }
+    {
+      "id": "entry",
+      "status": "unknown",
+      "expected": "A first-time user sees the loaded file and knows the next step is to review two matches.",
+      "proof_plan": [
+        "run",
+        "observation"
+      ]
+    },
+    {
+      "id": "value",
+      "status": "unknown",
+      "expected": "A correct preview is reached with no field asked twice and no account required.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    },
+    {
+      "id": "progress",
+      "status": "unknown",
+      "expected": "Only the import is marked done; the two matches show as suggested until confirmed.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    },
+    {
+      "id": "control",
+      "status": "unknown",
+      "expected": "Each suggestion can be changed or rejected, another file imported, or the person can start empty.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    },
+    {
+      "id": "recovery",
+      "status": "unknown",
+      "expected": "An unreadable file, a wrong match, a refused save and a network timeout keep the valid lines and say what to do.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    },
+    {
+      "id": "continuity",
+      "status": "unknown",
+      "expected": "After closing and reopening, the draft opens at the preview with the manual corrections kept.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    },
+    {
+      "id": "access",
+      "status": "unknown",
+      "expected": "Upload, matching and preview work by keyboard and screen reader; status changes are announced.",
+      "proof_plan": [
+        "run",
+        "review"
+      ]
+    },
+    {
+      "id": "return",
+      "status": "unknown",
+      "expected": "A second file from the same supplier reuses the confirmed matches, shown as such and editable.",
+      "proof_plan": [
+        "test",
+        "run"
+      ]
+    }
   ]
 }

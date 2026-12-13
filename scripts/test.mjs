@@ -41,3 +41,33 @@ test("ab-verdict keeps its answers", () => {
   assert.match(run("1200", "18", "1180", "31"), /p = 0\.053 \(z-test\)[\s\S]*about 2494 exposures/);
   assert.match(run("1000", "30", "1000", "52"), /p = 0\.017 \(Fisher exact\)[\s\S]*B wins/);
 });
+
+test("a question as title is measured the same as heading, bold or plain", () => {
+  const body = "\n\nRéservez en ligne. Nous confirmons votre créneau en deux minutes.\n";
+  const pick = (r) => [r.lang, r.words, r.sentences, r.wordsPerSentence, r.syllablesPer100Words, r.title?.text];
+  const [first, ...others] = ["# Vous perdez du temps ?", "**Vous perdez du temps ?**", "Vous perdez du temps ?"].map((t) => pick(analyse(t + body)));
+  assert.deepEqual(first, ["fr", 10, 2, 5, first[4], "Vous perdez du temps ?"]);
+  for (const other of others) assert.deepEqual(other, first);
+});
+
+test("a real first sentence stays in the body", () => {
+  const r = analyse("Bonjour à vous.\n\nRéservez en ligne. Nous confirmons votre créneau en deux minutes.\n");
+  assert.equal(r.sentences, 3);
+  assert.equal(r.words, 13);
+});
+
+test("ab-verdict refuses missing or blank numbers, and keeps an explicit zero", () => {
+  const run = (...n) => {
+    try {
+      return { code: 0, out: execFileSync(process.execPath, [join(SCRIPTS, "ab-verdict.mjs"), ...n], { encoding: "utf8", stdio: "pipe" }) };
+    } catch (error) {
+      return { code: error.status, out: String(error.stdout) };
+    }
+  };
+  for (const args of [["1000", "", "1000", "20"], ["1000", " ", "1000", "20"], ["1000", "20", "1000"], ["1000", "2.5", "1000", "20"]]) {
+    const r = run(...args);
+    assert.equal(r.code, 1, JSON.stringify(args));
+    assert.doesNotMatch(r.out, /wins/);
+  }
+  assert.equal(run("1000", "0", "1000", "20").code, 0);
+});

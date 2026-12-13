@@ -11,7 +11,6 @@
   "recurring": false,
   "return_event": "",
   "no_reminder_reason": "",
-  "human_journey": true,
   "decisions": [
     {
       "who_goal": "",
@@ -101,10 +100,16 @@
   "limits": "",
   "field_effect": {
     "status": "unmeasured",
-    "note": ""
+    "note": "",
+    "ref": "",
+    "population": "",
+    "period": "",
+    "comparison": ""
   },
   "claims": {
     "improvement": false,
     "user_understanding": false
-  }
+  },
+  "plan_file": "",
+  "changes": []
 }

@@ -12,7 +12,7 @@ Mark only what is done; name the remaining steps when the total is uncertain.
 
 **Use it when** the task has several steps or a wait. **Not when** it fits on one screen.
 
-*Evidence: Nunes and Drèze (2006): an eight-step loyalty card shown as ten steps with two already done raised completion. That head start was artificial; here, only real progress may be shown.*
+*Evidence: [Nunes and Drèze (2006)](https://econpapers.repec.org/RePEc:oup:jconrs:v:32:y:2006:i:4:p:504-512): an eight-step loyalty card shown as ten steps with two already done raised completion. That head start was artificial; here, only real progress may be shown.*
 
 ## Say what happened
 After each action, say whether it is done, running, partly done, saved locally or failed, and what comes next.
@@ -24,7 +24,7 @@ After each action, say whether it is done, running, partly done, saved locally o
 
 **Use it when** an action takes time or can fail. **Not when** the result is instant and visible on screen.
 
-*Evidence: WCAG 4.1.3 Status Messages: results, waits, progress and errors are announced by assistive technology without moving focus.*
+*Evidence: [WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG21/Understanding/status-messages): results, waits, progress and errors are announced by assistive technology without moving focus.*
 
 ## Explain the score
 A score shows what it is made of, and the person can contest or correct it.

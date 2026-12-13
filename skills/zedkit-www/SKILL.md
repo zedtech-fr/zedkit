@@ -19,7 +19,7 @@ For a human, settle four more things before any technique:
 
 1. **Need and motive**: what they lack, what pulls them, what they fear.
 2. **State on arrival**: where they are, what they feel, what they expect to read.
-3. **Emotion wanted**: one per passage, and the path from the first to the last.
+3. **Emotion wanted**: one per passage or interaction, or none: a neutral step that works is fine.
 4. **Action**: what they do right after.
 
 The technique comes last: the one that carries that emotion for that reader.
@@ -31,7 +31,7 @@ A technique's own card says when it works **in general**. WWW records why it is 
 ```
 Who:    <main reader or user, their role, where they meet it>
 State:  <what is already true: observed or inferred>       (when they act)
-Feel:   <state on arrival> to <emotion wanted>             (humans only, a hypothesis)
+Feel:   <state on arrival> to <emotion wanted>, or neutral (humans only, a hypothesis)
 What:   <technique, a removal, or "nothing">
 When:   <the exact place, state, trigger or transition>
 Why:    <a fact you can point to>, so <why this beats the other options, including nothing>
@@ -46,7 +46,7 @@ Proof:  <what will show it worked, and what would show it did not>
 1. Read the facts: reader, goal, channel, limits.
 2. Open only the file that matches the problem.
 3. Drop every technique whose **Not when** matches.
-4. Keep zero to three. Use none when what exists already serves the goal. Beyond three, the reader sees the machinery.
+4. Keep zero to three per decision. Use none when what exists already serves the goal. Beyond three, the reader sees the machinery.
 
 ## When it fails, name what failed
 

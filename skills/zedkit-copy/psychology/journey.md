@@ -16,7 +16,7 @@ Sources: [who/human](../who/human.md) for the reader and awareness, [motives](mo
 
 ## 2. The journey
 
-For a page, an article or a sequence, give each passage one emotion and the card that carries it.
+For a page, an article or a sequence, give each passage one emotion, or none, and the card that carries it.
 
 | Passage | They arrive feeling | We want | Carried by |
 |---|---|---|---|
@@ -32,11 +32,11 @@ Invented example: an article for freelancers who discount their quotes.
 
 ## 3. Rules
 
-- One emotion per passage. One change per screen at most.
+- One emotion per passage at most. A passage can stay neutral: it informs, nothing more.
 - Start from the state they arrive in: a tired evening scroller does not jump from indifferent to excited in one line.
 - A negative emotion is a bridge, never the end: worry or frustration leads to relief within one or two passages.
 - End on an emotion that moves to the action: relief, trust, desire or hope.
-- If two passages want the same emotion, merge them or cut one.
+- Two passages can aim at the same emotion when they do different jobs, say trust from a figure and trust from a named person. Merge them only if they also do the same job.
 
 ## 4. Check it
 

@@ -6,7 +6,7 @@ description: Design, review and accept what a user can actually do in a product,
 # UX: what the user can do, and the proof
 
 **When**: a change alters what someone sees, does or gets.
-**When not**: an internal change with no visible effect. A wording fix alone: that is words, not a flow.
+**When not**: an internal change with no visible effect. A low-risk wording fix: that is `zedkit-copy`.
 **Why**: code can compile while a person stays stuck on a screen that tells them something false.
 
 Flow first, words second: settle the steps here, then write their text with `zedkit-copy`. Record each important choice with `zedkit-www`.
@@ -17,7 +17,7 @@ Pick by what is at stake. The person can force one, but changing depth never rem
 
 | Depth | For | Do | Proof |
 |---|---|---|---|
-| quick | a local tweak on one screen | the task, the change, one risk, one short proof, in the PR | no contract file |
+| quick | a small, reversible adjustment on one screen | the task, the change, one risk, one targeted proof, in the PR | no contract file |
 | standard | a visible feature | the journey, its fallback states, the contract, a verdict | [contract](references/contract.md) checked by the script |
 | deep | several steps, payment, possible loss, permissions, sensitive automation | compare options, test the failure branches, plan a test with real people | contract, a named human review, an error path |
 
@@ -70,16 +70,17 @@ Open one file. Each starts with a case where removing a step is the best answer.
 | Moment | Do |
 |---|---|
 | before building | fill the plan in the [contract](references/contract.md); the script must say `PLAN OK` |
-| after building | add what was observed, with references; the script derives `READY FOR REVIEW`, `BLOCKED` or `UNVERIFIED` |
+| after building | add what was observed, with references, and `plan_file`; before shipping run it with `--require-delivery` |
 | after release | measure separately: [measure](references/measure.md). Without data, write "unmeasured" |
 
 ```bash
-node <skill folder>/scripts/check-review.mjs review.json
+node <skill folder>/scripts/check-review.mjs review.plan.json                      # PLAN OK
+node <skill folder>/scripts/check-review.mjs --require-delivery review.json        # before shipping
 ```
 
-`READY FOR REVIEW` means a person must now open each reference. Never write "UX validated".
+`READY FOR REVIEW` means a person must now open each reference: the script's verdict is not a human review. Never write "UX validated".
 
-See it done: [quote import](examples/quote-import.md), [booking change on a phone](examples/booking-change.md).
+See it done: [quote import](examples/quote-import.md), [booking change on a phone](examples/booking-change.md), [a complete fictional contract](examples/quote-import.ready.json).
 
 ## Report
 
