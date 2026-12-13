@@ -88,7 +88,7 @@ test("each package holds what it should and nothing else", () => {
   const skills = files(pkg("Skills"));
   const strip = (list, prefix) => list.filter((n) => !n.startsWith(prefix));
   assert.deepEqual(strip(claude, "skills/"), [".claude-plugin/plugin.json", "LICENSE"]);
-  assert.deepEqual(strip(chatgpt, "skills/"), ["LICENSE", "assets/zedkit.svg", "plugin.json"]);
+  assert.deepEqual(strip(chatgpt, "skills/"), ["LICENSE", "assets/zedtech.svg", "plugin.json"]);
   assert.deepEqual([...new Set(skills.map((n) => n.split("/")[0]))].sort(), ["ZEDKIT-LICENSE", ...SKILL_NAMES]);
   for (const list of [claude, chatgpt]) for (const name of SKILL_NAMES) assert.ok(list.includes(`skills/${name}/SKILL.md`), name);
   for (const name of SKILL_NAMES) assert.ok(skills.includes(`${name}/SKILL.md`), name);
@@ -280,7 +280,7 @@ test("the install page is static, offline and honest about what it links", () =>
     for (const b of built) assert.ok(html.includes(`/releases/download/v${V}/${b.fileName}`), b.fileName);
     assert.ok(html.includes(`/releases/download/v${V}/SHA256SUMS`));
     for (const lines of Object.values(commands(V))) for (const line of lines) assert.ok(html.includes(line.replace(/</g, "&lt;").replace(/>/g, "&gt;")), line);
-    assert.ok(html.includes('role="img" aria-label="ZedKit"'));
+    assert.ok(html.includes('role="img" aria-label="ZedTech"'));
     assert.ok(!/ZedKit-(ChatGPT|Claude|Skills)-\d/.test(html.replace(new RegExp(`ZedKit-(ChatGPT|Claude|Skills)-${V}\\.zip`, "g"), "")), "no other version");
   }
   assert.notEqual(render(ROOT, "en"), render(ROOT, "fr"));

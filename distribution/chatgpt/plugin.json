@@ -22,8 +22,8 @@
           "Review this user journey. Find the first difficulty, suggest a fix and explain how to test it.",
           "Help me choose a technique for my goal. Say why it fits here and when it is better to do nothing."
         ],
-        "logo": "./assets/zedkit.svg",
-        "composerIcon": "./assets/zedkit.svg"
+        "logo": "./assets/zedtech.svg",
+        "composerIcon": "./assets/zedtech.svg"
       }
     }
   }

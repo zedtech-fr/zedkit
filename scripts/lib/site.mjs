@@ -81,7 +81,7 @@ export function render(root, lang) {
   const v = versionOf(root);
   const base = `https://github.com/${REPO}/releases/download/v${v}`;
   const c = commands(v);
-  const logo = readFileSync(join(root, "assets/zedkit.svg"), "utf8").replace(/<svg /, '<svg role="img" aria-label="ZedKit" ');
+  const logo = readFileSync(join(root, "assets/zedtech.svg"), "utf8").replace(/<svg /, '<svg role="img" aria-label="ZedTech" ');
   const pre = (lines) => `<pre tabindex="0"><code>${lines.map(esc).join("\n")}</code></pre>`;
   const dl = (name) => `<p><a class="btn" href="${base}/${name}">${t.download} ${name}</a></p>`;
   const other = lang === "en" ? "../fr/install/" : "../../install/";
@@ -94,8 +94,8 @@ export function render(root, lang) {
 <meta name="description" content="${esc(t.lede)}">
 <title>${esc(t.title)}</title>
 <style>
-:root{color-scheme:light dark;--bg:#f6f8f4;--fg:#122329;--mut:#4a5b60;--card:#fff;--line:#d5ddd7;--acc:#0f6b52}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1b1f;--fg:#f3f6f1;--mut:#a9b9b4;--card:#16262b;--line:#2b3f45;--acc:#66e2ba}}
+:root{color-scheme:light dark;--bg:#fcfbf8;--fg:#173a3c;--mut:#4d6769;--card:#fff;--line:#ddd8cc;--acc:#1a4d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f2a2b;--fg:#fcfbf8;--mut:#b8c9c6;--card:#163b3d;--line:#2a5557;--acc:#d99459}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
 header{display:flex;gap:.75rem;align-items:center;justify-content:space-between}header svg{width:2.5rem;height:2.5rem}

@@ -36,7 +36,7 @@ export function packages(root) {
   return [
     {
       fileName: `ZedKit-ChatGPT-${v}.zip`,
-      entries: [...skillFiles(root), file(root, "distribution/chatgpt/plugin.json", "plugin.json"), file(root, "assets/zedkit.svg"), file(root, "LICENSE")],
+      entries: [...skillFiles(root), file(root, "distribution/chatgpt/plugin.json", "plugin.json"), file(root, "assets/zedtech.svg"), file(root, "LICENSE")],
     },
     {
       fileName: `ZedKit-Claude-${v}.zip`,
