@@ -33,6 +33,7 @@ Say what failed, where, and the next step.
 **Use it when** a person or an agent reads the failure. **Not when** the detail would leak a secret.
 
 ## Messages that say why
+<!-- aliases: commit message; git commit; message de commit -->
 The diff shows what changed; the message says why. Follow the repository's own format (read `git log`) and give only the message when that is what was asked.
 
 - ❌ fix stuff

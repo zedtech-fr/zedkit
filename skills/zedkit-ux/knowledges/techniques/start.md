@@ -13,6 +13,7 @@ Open on their own work, a working example or one obvious first action, whichever
 **Use it when** the first screen would be empty. **Not when** a blank page is what they came for, like a new note.
 
 ## Name the empty state
+<!-- aliases: empty table; no results; état vide; tableau vide; aucun résultat; filtre sans résultat -->
 First use, no result for a filter, data unavailable, an error and no access each get their own message.
 
 - ❌ "Nothing here" after a filter, a timeout and a refused access alike.

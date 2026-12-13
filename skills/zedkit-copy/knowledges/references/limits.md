@@ -3,6 +3,7 @@
 Not legal advice. Check the current rule, and say so when a case is borderline.
 
 ## Never
+<!-- aliases: fake urgency; fake scarcity; invented testimonial; pre-ticked box; dark pattern; à ne jamais faire; interdit -->
 
 | Refused | Do instead |
 |---|---|

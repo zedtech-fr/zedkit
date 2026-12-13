@@ -3,6 +3,7 @@
 **Remove first.** A one-step task needs no progress bar. A long task that can be shortened needs fewer steps, not a better bar.
 
 ## Real milestones
+<!-- aliases: progress bar; steps; barre de progression; étapes -->
 Mark only what is done; name the remaining steps when the total is uncertain.
 
 - ❌ 30% on arrival, to motivate.
@@ -15,6 +16,7 @@ Mark only what is done; name the remaining steps when the total is uncertain.
 *Evidence: [Nunes and Drèze (2006)](https://econpapers.repec.org/RePEc:oup:jconrs:v:32:y:2006:i:4:p:504-512): an eight-step loyalty card shown as ten steps with two already done raised completion. That head start was artificial; here, only real progress may be shown.*
 
 ## Say what happened
+<!-- aliases: saved; confirmation; enregistré; sauvegarde; message de succès -->
 After each action, say whether it is done, running, partly done, saved locally or failed, and what comes next.
 
 - ❌ "Saved!" before the server answered.

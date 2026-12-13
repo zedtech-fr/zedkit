@@ -13,6 +13,7 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 | Page or article | title | about 8 words |
 
 ## Shapes
+<!-- aliases: cold email; prospecting; email froid; prospection; landing page -->
 
 - **Ad**: hook, then what, where, one fact, one action. Do not repeat what the image shows.
 - **Cold email**: subject, one thing checked about them (left out if unchecked), the cost, the proposal and its duration, one easy question, a postscript. Plain text, under about 100 words, one link at most.

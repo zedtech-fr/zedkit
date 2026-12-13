@@ -15,6 +15,7 @@ Prevent it first; otherwise say what went wrong and how to fix it, by the field,
 *Evidence: [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message): show it by the field and in a summary, and keep both passing and failing answers.*
 
 ## Safe to repeat
+<!-- aliases: double click; duplicate; sent twice; doublon; double clic; deux fois -->
 A double click, a retry or a lost connection never charges twice, sends twice or silently overwrites.
 
 - ❌ Two payments after a slow "Pay" button.

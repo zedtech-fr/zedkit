@@ -22,6 +22,7 @@ Count "you" against "I", "we" and your brand: who is the text about?
 **Use it when** you review any page or message. **Not when** the text is your own story, where "I" is the point.
 
 ## Words per sentence
+<!-- aliases: sentence length; readability; long sentences; phrases longues; lisibilité -->
 Count each sentence: a reader loses the start of a long one.
 
 - ❌ We visit your home, take the measurements and then draw a plan that we discuss with you before we order anything at all.

@@ -35,6 +35,7 @@ A small choice on their own data changes a result they keep.
 *Evidence: [Norton, Mochon and Ariely (2012)](https://dash.harvard.edu/handle/1/12136084): building raised the value people gave their work only when they finished it. Unfinished or dismantled work lost the effect. Adding arbitrary work is the wrong lesson.*
 
 ## Suggestion is not decision
+<!-- aliases: AI; pre-filled; autofill; suggestion; IA; pré-rempli; validé -->
 Show what the AI proposed, from which source, and what the person confirmed.
 
 - ❌ AI-filled fields counted as validated.
@@ -47,6 +48,7 @@ Show what the AI proposed, from which source, and what the person confirmed.
 *Evidence: [Google PAIR, Errors and Graceful Failure](https://pair.withgoogle.com/chapter/errors-failing/): let people correct, override or take over when the AI is wrong.*
 
 ## Clear way out
+<!-- aliases: cancel; unsubscribe; annuler; résilier; désabonnement; abonnement -->
 Consequences, the full price, limits and exits are visible; refusing is as easy as accepting.
 
 - ❌ "Cancel" hidden behind three screens and a phone call.

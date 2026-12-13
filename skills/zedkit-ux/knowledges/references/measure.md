@@ -15,6 +15,7 @@ The file holds one column that the product will match wrongly. Note the help nee
 Define it as an event with a success condition. For a quote import: a usable preview after the needed data was checked. An open screen is not first value.
 
 ## Five measures
+<!-- aliases: metrics; KPI; indicators; mesurer; indicateurs; activation; après la mise en production -->
 
 | Measure | Counted as |
 |---|---|
