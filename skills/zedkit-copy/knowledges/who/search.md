@@ -14,6 +14,7 @@ Answer one question a person types, and write that question down first.
 **Use it when** you plan a page. **Not when** the page is a home or a login.
 
 ## Title and headings in their words
+<!-- aliases: balise title; mots-clés; mots des internautes; titre SEO -->
 Use the words searchers use, in a title that is true and specific.
 
 - ❌ Our Solutions
@@ -24,6 +25,7 @@ Use the words searchers use, in a title that is true and specific.
 **Use it when** the page should be found. **Not when** it would mean repeating a keyword until it reads badly.
 
 ## Answer early
+<!-- aliases: featured snippet -->
 Give the answer near the top, then the detail.
 
 - ❌ Six paragraphs of history before the steps.
@@ -34,6 +36,7 @@ Give the answer near the top, then the detail.
 **Use it when** the query is a question. **Not when** the page is a story.
 
 ## Something only you have
+<!-- aliases: contenu original; différenciation du contenu; photos originales -->
 First-hand facts, figures, photos or a point of view.
 
 - ❌ A summary of the top ten results.
@@ -44,6 +47,7 @@ First-hand facts, figures, photos or a point of view.
 **Use it when** others already cover the subject. **Not when** you would invent the experience.
 
 ## Links that say where they go
+<!-- aliases: maillage interne; liens internes; texte d'ancre; liens descriptifs -->
 Descriptive link text, between pages that belong together.
 
 - ❌ Read more.
@@ -54,6 +58,7 @@ Descriptive link text, between pages that belong together.
 **Use it when** you link your own pages. **Not when** the link adds nothing.
 
 ## Let it be indexed
+<!-- aliases: indexation; page non indexée; Search Console; robots.txt; noindex -->
 A page that is not indexed cannot be shown: check it is not blocked, and read its report in Search Console.
 
 - ❌ A `noindex` left over from the test site.

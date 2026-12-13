@@ -3,6 +3,7 @@
 **Remove first.** If people arrive with what they need, the best first screen may be the task itself: no tour, no welcome step.
 
 ## Start from something real
+<!-- aliases: première ouverture; premier lancement -->
 Open on their own work, a working example or one obvious first action, whichever serves them best.
 
 - ❌ An empty dashboard: "No data yet."
@@ -24,6 +25,7 @@ First use, no result for a filter, data unavailable, an error and no access each
 **Use it when** a list, a search or a dashboard can be empty. **Not when** you would merge different causes to save design time.
 
 ## Mark the example
+<!-- aliases: données d'exemple; exemple factice; badge d'exemple; données de démonstration -->
 Sample data wears a permanent badge, never enters real totals, and has a one-click way out.
 
 - ❌ Demo quotes mixed into the month's revenue.
@@ -34,6 +36,7 @@ Sample data wears a permanent badge, never enters real totals, and has a one-cli
 **Use it when** an example helps people understand. **Not when** their own data is already there: use theirs.
 
 ## Show what is already done
+<!-- aliases: pré-remplir avec l'existant -->
 Bring back what they entered or imported, with its source and date, and a way to correct it.
 
 - ❌ Step 3 asks again for the email typed at step 1.
@@ -46,6 +49,7 @@ Bring back what they entered or imported, with its source and date, and a way to
 *Evidence: [WCAG 2.2, 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry): information already given in the same process is filled in or selectable. It does not require keeping it between sessions.*
 
 ## Ask when it is needed
+<!-- aliases: champs optionnels; friction à l'inscription -->
 Give the first result before optional fields; ask for identity at the step that needs it.
 
 - ❌ Sign up before seeing a single result.

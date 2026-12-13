@@ -23,16 +23,16 @@ One reformulation is enough. If it finds nothing fitting, the knowledge may not 
 
 ## French and English
 
-The passages are written in English. A French request matches only through words they share (technical terms, cognates) and through the few aliases written next to some passages. Nothing is translated for you. An English reformulation from the agent that is already working closes most of the gap; keep the French original too.
+The passages are written in English. A French request matches through words they share (technical terms, cognates) and through the aliases written next to most technique cards: a few French names for the same idea. Nothing is translated for you, so a French request still finds less than an English one on the same need. An English reformulation from the agent that is already working closes much of the gap; keep the French original too.
 
-Aliases are optional lines such as `<!-- aliases: état vide; tableau vide -->` under a passage's title. They are not a second, translated bank.
+Aliases are optional lines such as `<!-- aliases: état vide; tableau vide -->` under a passage's title. They name the idea, not the questions people ask about it, and they are not a second, translated bank. Common French verb endings (`passent` and `passe`) are read as one word when the request is French.
 
 ## Read the result
 
 | Status | Meaning | Do |
 |---|---|---|
 | ok | at least one passage matches the distinctive words | read it, with its limits |
-| ambiguous | the best passages come from different owners and match different words | ask which one is meant |
+| ambiguous | the best passages come from different owners and match different rare words | settle which is meant, or ask; a weak signal |
 | no_match | no passage matches the distinctive words | say what was searched; do not guess |
 
 The `why` line shows the words that matched and where. A match in "a counter-example only" is weak: the word appears only in a "❌" line.

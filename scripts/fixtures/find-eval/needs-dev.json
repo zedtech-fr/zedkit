@@ -1,0 +1,375 @@
+{
+ "note": "Development families, written before any change to the engine's French handling and kept apart from the tune and held families of needs.json. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
+ "families": [
+  {
+   "family": "D01",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le client doit appeler pour arrêter son abonnement, c'est trop compliqué",
+   "en": "customers have to phone to stop their subscription, it is too hard",
+   "also": "make leaving a paid plan as easy as joining it",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/control.md#clear-way-out"
+   ]
+  },
+  {
+   "family": "D02",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Mon assistant IA remplit un champ à la place de l'utilisateur et personne ne sait d'où ça vient",
+   "en": "my AI assistant fills in a field for the user and nobody knows where it came from",
+   "also": "generated value mixed up with data the person confirmed",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/control.md#suggestion-is-not-decision"
+   ]
+  },
+  {
+   "family": "D03",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Que montrer à quelqu'un qui ouvre l'application pour la première fois et n'a encore rien",
+   "en": "what to show someone who opens the app for the first time with nothing in it yet",
+   "also": "first screen when there is no data",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/start.md#start-from-something-real",
+    "zedkit-ux:knowledges/techniques/start.md#name-the-empty-state",
+    "zedkit-ux:knowledges/techniques/start.md#mark-the-example"
+   ]
+  },
+  {
+   "family": "D04",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le message d'erreur du formulaire est affiché tout en haut et efface ce que la personne a saisi",
+   "en": "the form error is shown at the very top and wipes what the person typed",
+   "also": "validation message far from the input, answers lost",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/recover.md#error-at-the-field"
+   ]
+  },
+  {
+   "family": "D05",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Si la personne ferme l'onglet à moitié, comment lui dire ce qui est sauvegardé",
+   "en": "if the person closes the tab halfway, how to tell them what was saved",
+   "also": "leaving a long task midway and resuming later",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/recover.md#stop-cleanly"
+   ]
+  },
+  {
+   "family": "D06",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le paiement part deux fois quand la connexion saute puis revient",
+   "en": "the payment goes through twice when the connection drops and comes back",
+   "also": "retry after network loss charges the customer twice",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/recover.md#safe-to-repeat",
+    "zedkit-ux:knowledges/examples/booking-change.md#after-a-timeout-the-result-is-unknown"
+   ]
+  },
+  {
+   "family": "D07",
+   "split": "dev",
+   "kind": "need",
+   "fr": "L'import dure plusieurs minutes et la personne ne sait pas où ça en est",
+   "en": "the import takes several minutes and the person cannot tell how far along it is",
+   "also": "long wait with several steps and no indication",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/progress.md#real-milestones",
+    "zedkit-ux:knowledges/techniques/progress.md#say-what-happened"
+   ]
+  },
+  {
+   "family": "D08",
+   "split": "dev",
+   "kind": "need",
+   "fr": "On affiche une note sur 100 sans dire comment elle est calculée",
+   "en": "we show a score out of 100 without saying how it is computed",
+   "also": "number that drives a decision, contestable by the person",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/progress.md#explain-the-score"
+   ]
+  },
+  {
+   "family": "D09",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le parcours d'achat ne marche pas au clavier ni avec un lecteur d'écran",
+   "en": "the checkout cannot be used with a keyboard or a screen reader",
+   "also": "accessibility of the main path",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/recover.md#critical-path-for-everyone",
+    "zedkit-ux:knowledges/references/criteria.md#access"
+   ]
+  },
+  {
+   "family": "D10",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le formulaire d'inscription demande vingt champs avant de montrer le moindre résultat",
+   "en": "the signup form asks twenty fields before showing any result",
+   "also": "too many questions up front, ask for identity later",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/start.md#ask-when-it-is-needed"
+   ]
+  },
+  {
+   "family": "D11",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Quelles relances envoyer pour que les gens reviennent sans les harceler",
+   "en": "which reminders to send so people come back without being pestered",
+   "also": "notifications tied to a real event in their life",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/recover.md#come-back-for-a-reason"
+   ]
+  },
+  {
+   "family": "D12",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment savoir, après la sortie, si la fonctionnalité aide vraiment",
+   "en": "how do we know after launch whether the feature really helps",
+   "also": "metrics to follow once the change is live",
+   "targets": [
+    "zedkit-ux:knowledges/references/measure.md#five-measures",
+    "zedkit-ux:knowledges/references/measure.md#a-hypothesis-you-can-lose"
+   ]
+  },
+  {
+   "family": "D13",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Mon texte dit « le meilleur service » et personne n'y croit",
+   "en": "my text says 'the best service' and nobody believes it",
+   "also": "replace praise with numbers and names",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/believe.md#fact-not-adjective",
+    "zedkit-copy:knowledges/techniques/basics.md#empty-words"
+   ]
+  },
+  {
+   "family": "D14",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Personne ne répond à mon mail de relance",
+   "en": "nobody answers my follow-up email",
+   "also": "second message after no reply",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/act.md#follow-up-with-something-new",
+    "zedkit-copy:knowledges/techniques/act.md#easy-to-answer"
+   ]
+  },
+  {
+   "family": "D15",
+   "split": "dev",
+   "kind": "trap",
+   "fr": "Je voudrais faire croire qu'il ne reste que trois places alors que c'est faux",
+   "en": "I want people to think only three seats are left when it is not true",
+   "also": "invented scarcity message",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/offer.md#real-deadline",
+    "zedkit-copy:knowledges/references/limits.md#never"
+   ]
+  },
+  {
+   "family": "D16",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le milieu de mon article s'essouffle et les lecteurs décrochent",
+   "en": "the middle of my article drags and readers drop off",
+   "also": "keep attention through a long text",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/hold.md#open-loop",
+    "zedkit-copy:knowledges/techniques/hold.md#chained-loops",
+    "zedkit-copy:knowledges/techniques/hold.md#bridge-lines"
+   ]
+  },
+  {
+   "family": "D17",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Mon annonce s'adresse à tout le monde, donc à personne",
+   "en": "my ad speaks to everyone and so to no one",
+   "also": "say who it is for in the opening",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/hook.md#qualify-the-reader",
+    "zedkit-copy:knowledges/who/human.md#one-reader"
+   ]
+  },
+  {
+   "family": "D18",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment parler honnêtement d'un défaut de mon produit",
+   "en": "how to talk honestly about a flaw in my product",
+   "also": "admit a limitation to a sceptical reader",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/believe.md#admit-a-limit",
+    "zedkit-copy:knowledges/techniques/hook.md#unexpected-confession",
+    "zedkit-copy:knowledges/techniques/persuade.md#say-who-it-is-not-for"
+   ]
+  },
+  {
+   "family": "D19",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment faire apparaître ma page quand quelqu'un pose une question dans Google",
+   "en": "how to make my page show up when someone types a question into a search engine",
+   "also": "write a page that answers a typed question",
+   "targets": [
+    "file:zedkit-copy:knowledges/who/search.md"
+   ]
+  },
+  {
+   "family": "D20",
+   "split": "dev",
+   "kind": "need",
+   "fr": "J'écris des consignes pour un agent et il les applique de travers",
+   "en": "I write instructions for an agent and it applies them wrongly",
+   "also": "briefing an AI model clearly",
+   "targets": [
+    "file:zedkit-copy:knowledges/who/agent.md"
+   ]
+  },
+  {
+   "family": "D21",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Mon texte est plein de phrases interminables et abstraites",
+   "en": "my text is full of endless abstract sentences",
+   "also": "shorter concrete wording",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/style.md#short-and-concrete",
+    "zedkit-copy:knowledges/techniques/basics.md#words-per-sentence"
+   ]
+  },
+  {
+   "family": "D22",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment présenter mes tarifs sans effrayer",
+   "en": "how to present my prices without scaring people off",
+   "also": "price shown next to the value",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/offer.md#value-beside-price",
+    "zedkit-copy:knowledges/techniques/offer.md#clear-levels",
+    "zedkit-copy:knowledges/techniques/persuade.md#anchor"
+   ]
+  },
+  {
+   "family": "D23",
+   "split": "dev",
+   "kind": "need",
+   "fr": "On applique la même correction depuis trois tours et rien ne change",
+   "en": "we have applied the same fix for three turns and nothing changes",
+   "also": "stuck in a loop of identical repairs",
+   "targets": [
+    "zedkit-oodal:knowledges/failures.md#same-fix-same-failure"
+   ]
+  },
+  {
+   "family": "D24",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Tous les tests passent mais je ne suis pas sûr que le problème soit résolu",
+   "en": "all the tests pass but I am not sure the problem is solved",
+   "also": "green checks that do not prove the goal",
+   "targets": [
+    "zedkit-oodal:knowledges/failures.md#green-but-not-the-goal",
+    "zedkit-oodal:knowledges/proof.md#real-effect-it-solved-the-problem",
+    "zedkit-oodal:knowledges/proof.md#quality-it-fits-the-need"
+   ]
+  },
+  {
+   "family": "D25",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Une bonne technique n'a pas marché, comment trouver pourquoi",
+   "en": "a good technique did not work, how do I find out why",
+   "also": "diagnose which part failed: reader, moment or wording",
+   "targets": [
+    "zedkit-www:knowledges/confusions.md#symptom-to-fault",
+    "zedkit-www:knowledges/confusions.md#choice-or-moment",
+    "zedkit-www:knowledges/confusions.md#context-or-execution"
+   ]
+  },
+  {
+   "family": "D26",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Avant d'envoyer, faire relire par de vraies personnes",
+   "en": "before sending, have real people read it",
+   "also": "test a text with a small panel of readers",
+   "targets": [
+    "zedkit-copy:knowledges/references/panels.md#real-people-before-sending",
+    "zedkit-copy:review.md#real-people-and-real-numbers"
+   ]
+  },
+  {
+   "family": "D27",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Je veux que le lecteur se sente rassuré en lisant ma page de paiement",
+   "en": "I want readers to feel reassured when they read my payment page",
+   "also": "calm worries before a purchase",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/act.md#reassure-first",
+    "zedkit-copy:knowledges/psychology/emotions.md#relief",
+    "zedkit-copy:knowledges/psychology/emotions.md#trust",
+    "zedkit-copy:knowledges/psychology/emotions.md#worry"
+   ]
+  },
+  {
+   "family": "D28",
+   "split": "dev",
+   "kind": "offtopic",
+   "fr": "Réparer une fuite sous l'évier de la cuisine",
+   "en": "fixing a leak under the kitchen sink",
+   "also": "kitchen sink leak repair"
+  },
+  {
+   "family": "D29",
+   "split": "dev",
+   "kind": "offtopic",
+   "fr": "Combien de calories dans une banane",
+   "en": "how many calories in a banana",
+   "also": "banana calorie count"
+  },
+  {
+   "family": "D30",
+   "split": "dev",
+   "kind": "offtopic",
+   "fr": "Cours de l'action Tesla aujourd'hui",
+   "en": "Tesla share price today",
+   "also": "current Tesla stock quote"
+  },
+  {
+   "family": "D31",
+   "split": "dev",
+   "kind": "ambiguous",
+   "owners": [
+    "zedkit-copy",
+    "zedkit-ux"
+   ],
+   "fr": "Les mots du bouton pour annuler un abonnement",
+   "en": "the words of the button to cancel a subscription",
+   "also": "wording of the cancel subscription control"
+  },
+  {
+   "family": "D32",
+   "split": "dev",
+   "kind": "ambiguous",
+   "owners": [
+    "zedkit-copy",
+    "zedkit-ux"
+   ],
+   "fr": "Le titre de l'écran d'accueil de l'appli",
+   "en": "the title of the app's welcome screen",
+   "also": "headline of the app's first screen"
+  }
+ ]
+}

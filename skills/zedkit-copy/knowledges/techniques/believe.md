@@ -3,6 +3,7 @@
 Keep about three proofs, each beside the claim it supports.
 
 ## Fact, not adjective
+<!-- aliases: fait plutôt qu'adjectif; chiffre précis; preuve chiffrée; remplacer un compliment; date et nom; se vanter; crédibilité; être cru -->
 Replace praise with a number, a name, a date or a place.
 
 - ❌ Very responsive support.
@@ -13,6 +14,7 @@ Replace praise with a number, a name, a date or a place.
 **Use it when** a claim can be doubted. **Not when** you have no fact: cut the claim.
 
 ## Show it working
+<!-- aliases: démonstration; démo; avant après; preuve visuelle -->
 A capture, a short uncut demo, a before and after framed the same way.
 
 - ❌ A stock photo of a smiling team.
@@ -23,6 +25,7 @@ A capture, a short uncut demo, a before and after framed the same way.
 **Use it when** the result is visible. **Not when** it is staged without saying so.
 
 ## Real voice
+<!-- aliases: témoignage; avis client; citation de client; verbatim; retour d'expérience; recommandation -->
 A specific quote in the customer's words, with permission.
 
 - ❌ Great service!
@@ -33,6 +36,7 @@ A specific quote in the customer's words, with permission.
 **Use it when** a customer has a result to tell. **Not when** you would write it for them.
 
 ## Name the mechanism
+<!-- aliases: nommer le mécanisme; concept nommé -->
 Give the problem or the method a short name, then an everyday case.
 
 - ❌ Tasks often stall for many reasons.
@@ -43,6 +47,7 @@ Give the problem or the method a short name, then an everyday case.
 **Use it when** readers meet it without a word for it. **Not when** the name is only jargon.
 
 ## Owned mistake
+<!-- aliases: avouer une erreur; erreur assumée; reconnaître son tort; échec raconté -->
 Tell what you got wrong and what it cost, before the advice.
 
 - ❌ Here is the right way to launch.
@@ -53,6 +58,7 @@ Tell what you got wrong and what it cost, before the advice.
 **Use it when** it happened and taught something. **Not when** it is staged.
 
 ## Admit a limit
+<!-- aliases: admettre une limite; avouer un défaut; honnêteté; lecteur sceptique; point faible -->
 Say what it does not do.
 
 - ❌ Works for everyone.
@@ -65,6 +71,7 @@ Say what it does not do.
 *Evidence: two-sided messages, [Crowley and Hoyer (1994)](https://econpapers.repec.org/RePEc:oup:jconrs:v:20:y:1994:i:4:p:561-74). Depends on reader and flaw.*
 
 ## Who answers for it
+<!-- aliases: qui est responsable; contact; mentions légales -->
 Name the person, what they have done, and how to reach them.
 
 - ❌ Our expert team.
@@ -75,6 +82,7 @@ Name the person, what they have done, and how to reach them.
 **Use it when** you ask for money or data. **Not when** you would borrow a title.
 
 ## Same everywhere
+<!-- aliases: cohérence; même prix partout; incohérence; mêmes chiffres; contradiction entre pages -->
 Price, delay, figures, "I" or "we" agree across title, body, button and emails.
 
 - ❌ "Free setup" above, a setup fee at checkout.

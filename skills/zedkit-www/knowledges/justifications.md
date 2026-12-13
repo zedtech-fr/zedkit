@@ -15,6 +15,7 @@ A fact is something a person can open: a paragraph, a number, a sentence the rea
 **Use it when** you record a decision. **Not when** the choice is imposed: write the rule instead.
 
 ## Beating the alternatives, including nothing
+<!-- aliases: battre les alternatives; pourquoi cette option; comparer les options; ne rien faire -->
 
 A reason is only half a reason until it says why this beats another option.
 
@@ -26,6 +27,7 @@ A reason is only half a reason until it says why this beats another option.
 **Use it when** two or more options are plausible. **Not when** one option is obviously the only one.
 
 ## Doing nothing is an answer
+<!-- aliases: laisser tel quel -->
 
 Nothing is chosen when what exists already serves the goal, or when the technique's own **Not when** matches. Say so in the record.
 

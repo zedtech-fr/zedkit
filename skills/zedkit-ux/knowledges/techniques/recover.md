@@ -3,6 +3,7 @@
 **Remove first.** A one-off task done well needs no reminder and no streak: a clean ending is the goal.
 
 ## Error at the field
+<!-- aliases: validation -->
 Prevent it first; otherwise say what went wrong and how to fix it, by the field, keeping every answer.
 
 - ❌ "An error occurred", and an empty form.
@@ -26,6 +27,7 @@ A double click, a retry or a lost connection never charges twice, sends twice or
 **Use it when** you build payments, sends, saves or syncs. **Not when** repeating is harmless, like a search.
 
 ## Stop cleanly
+<!-- aliases: fermer l'onglet; interrompre une tâche; reprendre plus tard -->
 Show what is finished, saved, still possible or expired, so they can close calmly and resume at the right place.
 
 - ❌ "Leave? You'll lose everything!", with no detail.
@@ -38,6 +40,7 @@ Show what is finished, saved, still possible or expired, so they can close calml
 *Evidence: [GOV.UK Design System, Complete multiple tasks](https://design-system.service.gov.uk/patterns/complete-multiple-tasks): for long tasks done over several sessions, show what is done at each return, and simplify first.*
 
 ## Come back for a reason
+<!-- aliases: faire revenir; relances; notifications; rappel; e-mail de rappel; réengagement -->
 A return is tied to a real event in their life, chosen by them and easy to switch off.
 
 - ❌ A daily streak for a yearly tax form.
@@ -48,6 +51,7 @@ A return is tied to a real event in their life, chosen by them and easy to switc
 **Use it when** the need really repeats. **Not when** the task is one-off: end it well and send nothing.
 
 ## Critical path for everyone
+<!-- aliases: accessibilité; clavier; zoom; tactile; navigation au clavier; handicap -->
 The main path and its fallback work with a keyboard, a screen reader, zoom and touch.
 
 - ❌ Column matching only by drag and drop.

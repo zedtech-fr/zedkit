@@ -1,6 +1,7 @@
 # Style: the sentences
 
 ## Imperative or infinitive
+<!-- aliases: impératif ou infinitif; tutoiement vouvoiement; consignes à l'impératif; ton des instructions -->
 Choose the form from what the sentence does.
 
 | The sentence | Form | Example |
@@ -28,6 +29,7 @@ Everyday words, active verbs, about twenty words a sentence at most.
 **Use it when** you write any draft. **Not when** the reader uses the technical term daily.
 
 ## Say it straight
+<!-- aliases: style direct; langue de bois; phrase tordue -->
 Drop "maybe", "try to" and the conditional where you mean the statement.
 
 - ❌ This could perhaps help you save time.
@@ -38,6 +40,7 @@ Drop "maybe", "try to" and the conditional where you mean the statement.
 **Use it when** the claim is true and proven. **Not when** the doubt is real: keep it and say why.
 
 ## Rhythm
+<!-- aliases: rythme; cadence; musicalité -->
 Long sentence, short one. Three of a kind, then a break. One line alone for what matters.
 
 - ❌ Five sentences of the same length in a row.
@@ -48,6 +51,7 @@ Long sentence, short one. Three of a kind, then a break. One line alone for what
 **Use it when** the text reads flat. **Not when** it is a procedure.
 
 ## Punchline
+<!-- aliases: chute; phrase choc; formule marquante; slogan; trait d'esprit -->
 Land on the strong word: a reversal, one detail too many, an understatement, a callback, self-mockery.
 
 - ❌ It was funny because I was the blocker myself.
@@ -58,6 +62,7 @@ Land on the strong word: a reversal, one detail too many, an understatement, a c
 **Use it when** a section trails off. **Not when** it needs explaining or carries no information.
 
 ## Return of a word
+<!-- aliases: répétition volontaire; reprise d'un mot; refrain; anaphore -->
 One key word or object comes back until it carries the idea.
 
 - ❌ Quote, estimate, proposal and offer for one thing.
@@ -68,6 +73,7 @@ One key word or object comes back until it carries the idea.
 **Use it when** there is one idea to remember. **Not when** it reads as filler.
 
 ## Your spoken voice
+<!-- aliases: voix parlée; ton naturel; voix personnelle; ton de l'auteur -->
 Write it the way you would tell it to one person.
 
 - ❌ It should be noted that difficulties were encountered.
@@ -78,6 +84,7 @@ Write it the way you would tell it to one person.
 **Use it when** the draft sounds like a brochure. **Not when** the channel requires formal wording.
 
 ## Cut pass
+<!-- aliases: couper; élaguer; raccourcir un texte; passe de coupe; supprimer le superflu -->
 Remove each word; if nothing is lost, leave it out. Aim for a third.
 
 - ❌ We are really very pleased to announce that we now offer

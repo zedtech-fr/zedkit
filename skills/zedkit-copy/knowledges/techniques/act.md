@@ -1,6 +1,7 @@
 # Act: what to do now
 
 ## One action
+<!-- aliases: une seule action; appel à l'action; bouton d'appel; call to action; CTA; verbe d'action -->
 One thing, one verb, one place.
 
 - ❌ Contact us, follow us, subscribe.
@@ -11,6 +12,7 @@ One thing, one verb, one place.
 **Use it when** you want a response. **Not when** it is a neutral notice.
 
 ## Link is the action
+<!-- aliases: texte du lien; lien cliquable; ancre de lien -->
 Put the action in the link text, inside a sentence that leaves a choice.
 
 - ❌ Click here.
@@ -21,6 +23,7 @@ Put the action in the link text, inside a sentence that leaves a choice.
 **Use it when** the action sits in running text. **Not when** a button already says it just above.
 
 ## Reassure first
+<!-- aliases: rassurer; lever les craintes; garantie; rassurance -->
 Before asking, answer: what if I am wrong, will it take long, what happens next?
 
 - ❌ Sign up now.
@@ -31,6 +34,7 @@ Before asking, answer: what if I am wrong, will it take long, what happens next?
 **Use it when** the step feels risky. **Not when** it costs nothing and they know it.
 
 ## Easy to answer
+<!-- aliases: question facile; réponse facile; obtenir une réponse -->
 End on a question a word or a day can answer.
 
 - ❌ Let me know your thoughts.
@@ -41,6 +45,7 @@ End on a question a word or a day can answer.
 **Use it when** you write cold or follow up. **Not when** you need a detailed brief.
 
 ## Callback and takeaway
+<!-- aliases: conclusion; fin de l'article; terminer un texte; chute finale; idée à retenir -->
 End on the point in one or two lines, recalling a detail from the opening.
 
 - ❌ In conclusion, AI will change many things.
@@ -51,6 +56,7 @@ End on the point in one or two lines, recalling a detail from the opening.
 **Use it when** you close a story or article. **Not when** it is a short message.
 
 ## Postscript
+<!-- aliases: post-scriptum; PS; après la signature -->
 After the signature, one reason: a gift, a true date, the guarantee.
 
 - ❌ PS: as I said above, contact us.
@@ -61,6 +67,7 @@ After the signature, one reason: a gift, a true date, the guarantee.
 **Use it when** you write an email or a letter. **Not when** it repeats the message.
 
 ## Invite their story
+<!-- aliases: inviter à répondre; commentaires des lecteurs; demander leur histoire; faire réagir -->
 Close an article on an open, gentle question about their own case.
 
 - ❌ Comment below!
@@ -71,6 +78,7 @@ Close an article on an open, gentle question about their own case.
 **Use it when** you want replies from readers. **Not when** the page sells: use one action.
 
 ## Follow up with something new
+<!-- aliases: relance; relancer; email de suivi; deuxième message -->
 Each message adds an element; the last one closes cleanly.
 
 - ❌ Just checking in.

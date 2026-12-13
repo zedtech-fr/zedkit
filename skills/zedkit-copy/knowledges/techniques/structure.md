@@ -1,6 +1,7 @@
 # Structure: the order of ideas
 
 ## Pick a frame
+<!-- aliases: choisir un plan; structure du texte; trame; cadre de rédaction; plan d'un article -->
 One frame per text, chosen from what the reader must do afterwards.
 
 | Frame | Steps | Fits |
@@ -23,6 +24,7 @@ One frame per text, chosen from what the reader must do afterwards.
 **Use it when** you have the content but not the order. **Not when** the frame forces a step you cannot fill truthfully.
 
 ## The reader's questions
+<!-- aliases: questions du lecteur; anticiper les questions; ordre des questions; FAQ -->
 Answer in order: what I get, how, who says so, for whom, how much, how to start.
 
 - ❌ A page that opens on your history.
@@ -33,6 +35,7 @@ Answer in order: what I get, how, who says so, for whom, how much, how to start.
 **Use it when** you write an offer or landing page. **Not when** the text is a short ad.
 
 ## One idea
+<!-- aliases: une seule idée; idée centrale; trop d'idées -->
 Keep the strongest point and park the others.
 
 - ❌ Faster, cheaper, greener and new.
@@ -43,6 +46,7 @@ Keep the strongest point and park the others.
 **Use it when** a draft argues three things. **Not when** it is a catalogue.
 
 ## Objections
+<!-- aliases: objections; freins; répondre aux doutes; hésitations du client; pourquoi pas -->
 List the doubts (price, time, risk, "I can do it myself") and answer each where it arises.
 
 - ❌ An FAQ nobody reaches.

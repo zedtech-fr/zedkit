@@ -23,7 +23,9 @@ const EXIT = { ok: 0, usage: 2, id: 3, owner: 4, target: 5, read: 6 };
 
 const EN = "a an the of to in on at by for from and or but if as is are was were be been being it its this that these those with without into over under about than then so such after before between during while until since i me my you your we our they their he she his her what which who whom when where why how do does did done not no nor never can could should would will shall may might must have has had there here also just very more most some any each all both few other another again still only own same too up down out off per via vs d t s ll re ve m";
 const FR = "le la les un une des du de d l et ou mais donc or ni car ne pas plus jamais sans ni est sont etait ete etre avoir a ai as avons avez ont au aux en dans sur sous par pour avec chez vers ce cet cette ces se sa son ses leur leurs mon ma mes ton ta tes notre nos votre vos je tu il elle on nous vous ils elles que qui quoi dont ou y qu c s n m j t comment pourquoi quand quel quelle quels quelles apres avant pendant tres peu fait faire peut doit dois faut toujours encore deja aussi meme tout tous toute toutes autre autres si lui eux";
-const STOP = new Set(`${EN} ${FR}`.split(/\s+/));
+// Words that carry no topic in everyday requests: question words, time words, quantities, "thing". Not domain words.
+const WEAK = "many much today really thing things lot lots anything something nothing combien aujourd hui maintenant demain hier plusieurs rien chose choses quelque quelques quelqu vraiment beaucoup";
+const STOP = new Set(`${EN} ${FR} ${WEAK}`.split(/\s+/));
 
 const fold = (s) =>
   s.normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().replace(/[’‘´`']/g, " ");
@@ -39,6 +41,24 @@ export function stem(word) {
   else if (s.endsWith("ed") && s.length > 4) s = s.slice(0, -2);
   if (s.length > 4 && s.endsWith("e")) s = s.slice(0, -1);
   return s;
+}
+
+const EN_SET = new Set(EN.split(/\s+/));
+const FR_ONLY = new Set(FR.split(/\s+/).filter((w) => !EN_SET.has(w)));
+const EN_ONLY = new Set(EN.split(/\s+/).filter((w) => !new Set(FR.split(/\s+/)).has(w)));
+
+/** A request is read as French when it carries accents or more French function words than English ones. */
+export function isFrench(text) {
+  if (/[àâçéèêëîïôùûœ]/i.test(text)) return true;
+  const ws = fold(text).match(/[a-z]+/g) ?? [];
+  return ws.filter((w) => FR_ONLY.has(w)).length > ws.filter((w) => EN_ONLY.has(w)).length;
+}
+
+/** French verb endings the English stemmer does not know: "passent" and "passe" meet, so do "corriger" and "corrige". */
+export function stemFr(word) {
+  if (word.length < 6 || /\d/.test(word)) return word;
+  const s = word.replace(/(ent|er)$/, "");
+  return s.length >= 4 ? s : word;
 }
 
 /** Stems of the meaningful words. A hyphenated compound gives its parts and the joined word. */
@@ -235,7 +255,16 @@ export function chunksOf(owner, path, text) {
 
 const FIELDS = { id: 2, title: 4, alias: 4, parents: 1.5, text: 1, bad: 0.3 };
 /** The knobs of the ranking, exported so an evaluation can switch one off and see what it was worth. */
-export const TUNING = { prior: true, perFile: 2 };
+export const TUNING = {
+  prior: true,
+  perFile: 2,
+  soloTerms: 4, // from this many words, one matching word in a title or alias is enough only if it is rare (below)
+  soloDf: 12, // rare: found in at most this many sections
+  ambRatio: 0.9, // a rival from another owner must score at least this share of the best
+  ambCover: 0.5, // and the best must not already cover this share of the distinctive words
+  ambDf: 5, // the words that tell the two owners apart must be rare: a common word separates nothing
+  ambNamed: false,
+};
 
 /** Read the recognised skills and build the in-memory index. Nothing is written or kept. */
 export function buildIndex(root = SKILLS_ROOT, { aliases = true } = {}) {
@@ -276,7 +305,7 @@ export function buildIndex(root = SKILLS_ROOT, { aliases = true } = {}) {
     d.f = {
       id: tokenize(idWords),
       title: tokenize(d.title),
-      alias: aliases ? tokenize(d.aliases.join(" ")) : [],
+      alias: aliases ? tokenize(d.aliases.join(" ")).flatMap((t) => (stemFr(t) === t ? [t] : [t, stemFr(t)])) : [],
       parents: tokenize(d.parents.join(" ")),
       text: tokenize(plain(d.text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"))),
       bad: tokenize(d.bad),
@@ -322,8 +351,13 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
   const scope = { owners: index.owners, sections: index.docs.length };
   const surface = new Map(); // stem -> a word the person used
   for (const source of [query, also]) {
+    const french = isFrench(source ?? "");
     for (const m of fold(source ?? "").matchAll(/[\p{L}\p{N}]+(?:[-‐‑][\p{L}\p{N}]+)*/gu))
-      for (const t of tokenize(m[0])) if (!surface.has(t)) surface.set(t, m[0]);
+      for (const t of tokenize(m[0])) {
+        if (!surface.has(t)) surface.set(t, m[0]);
+        const f = french ? stemFr(t) : t;
+        if (f !== t && !surface.has(f) && !(index.df.get(t) ?? 0)) surface.set(f, m[0]);
+      }
   }
   const terms = [...surface.keys()];
   const base = { query_terms: terms.map((t) => surface.get(t)), scope, caveat: CAVEAT };
@@ -361,8 +395,9 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
     const solid = hits.filter((h) => discriminative.includes(h.term) && h.fields.some((f) => f !== "bad"));
     // Only the body matched: with three or more words in the request, one stray word is not enough.
     const need = terms.length >= 3 ? 2 : 1;
-    const ok = solid.length >= 1 && (solid.length >= need || solid.some(strong));
-    if (ok) scored.push({ d, score, hits, solid: new Set(solid.map((h) => h.term)) });
+    const lone = (h) => strong(h) && (terms.length < TUNING.soloTerms || (index.df.get(h.term) ?? 0) <= TUNING.soloDf);
+    const ok = solid.length >= 1 && (solid.length >= need || solid.some(lone));
+    if (ok) scored.push({ d, score, hits, solid: new Set(solid.map((h) => h.term)), named: new Set(solid.filter(strong).map((h) => h.term)) });
   }
   if (!scored.length) return none("no section matches the distinctive words of the request");
 
@@ -371,8 +406,8 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
   const top = scored[0];
   let status = "ok";
   let ambiguity = null;
-  if (top.solid.size < discriminative.length) {
-    const rival = scored.find((s) => s.d.owner !== top.d.owner && s.score >= AMBIGUOUS_RATIO * top.score && [...s.solid].some((t) => !top.solid.has(t)) && [...top.solid].some((t) => !s.solid.has(t)));
+  if (top.solid.size < discriminative.length && top.solid.size / discriminative.length < TUNING.ambCover) {
+    const rival = scored.find((s) => s.d.owner !== top.d.owner && s.score >= TUNING.ambRatio * top.score && [...(TUNING.ambNamed ? s.named : s.solid)].some((t) => !top.solid.has(t) && (index.df.get(t) ?? 0) <= TUNING.ambDf) && [...(TUNING.ambNamed ? top.named : top.solid)].some((t) => !s.solid.has(t) && (index.df.get(t) ?? 0) <= TUNING.ambDf));
     if (rival) {
       status = "ambiguous";
       ambiguity = {
@@ -392,10 +427,12 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
     perFile.set(key, (perFile.get(key) ?? 0) + 1);
     return perFile.get(key) <= TUNING.perFile;
   });
+  // --limit is a promise: never more results than asked. The two owners stay named in `ambiguity` whatever the limit,
+  // and with room for two or more the rival's best section takes the last place.
   let picked = spread.slice(0, limit);
-  if (status === "ambiguous" && !picked.some((s) => s.d.owner === ambiguity.owners[1])) {
-    const rival = spread.find((s) => s.d.owner === ambiguity.owners[1]);
-    picked = [...picked.slice(0, Math.max(1, limit - 1)), rival];
+  if (status === "ambiguous" && limit >= 2 && !picked.some((s) => s.d.owner === ambiguity.owners[1])) {
+    const rival = spread.find((s) => s.d.owner === ambiguity.owners[1]) ?? scored.find((s) => s.d.owner === ambiguity.owners[1]);
+    if (rival) picked = [...picked.slice(0, limit - 1), rival];
   }
   const results = picked.map((s, i) => present(s.d, i + 1, s.hits, null, surface));
   return { status, results, ...(ambiguity ? { ambiguity } : {}), ...base };

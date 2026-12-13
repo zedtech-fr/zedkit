@@ -3,6 +3,7 @@
 Reference for the review in [review.md](../../review.md), which holds the steps.
 
 ## Proof by reader
+<!-- aliases: preuve par lecteur; types de relecteurs -->
 
 | Who | Proof before sending | Proof after |
 |---|---|---|
@@ -12,6 +13,7 @@ Reference for the review in [review.md](../../review.md), which holds the steps.
 | machine | parser, schema, build, tests | it runs in production |
 
 ## Panel sizes
+<!-- aliases: taille du panel; combien de relecteurs; nombre de testeurs -->
 
 By what is at stake.
 
@@ -22,6 +24,7 @@ By what is at stake.
 | a launch, a large spend | 50 to 100 |
 
 ## What each reader reports
+<!-- aliases: retours des relecteurs -->
 
 | Moment | They say |
 |---|---|
@@ -33,9 +36,11 @@ By what is at stake.
 | a minute later | the word or picture that stays, or nothing |
 
 ## Real people before sending
+<!-- aliases: faire relire; tester avant d'envoyer -->
 
 Five to ten people from the audience see one variant for five seconds, then answer: what was it about, what stayed, what would you do?
 
 ## What a simulated panel cannot show
+<!-- aliases: panel simulé; limites des personas; relecteur artificiel -->
 
 Simulated readers find friction. They agree with each other more than real people do, and a count of them is not a market. Report counts, never percentages, and label any figure from them as simulated. A simulated review never replaces a human review of a product journey.

@@ -7,6 +7,7 @@ The contract's fields, statuses and verdicts are in [the contract](../../referen
 Each check catches a different false green. A pass on one says nothing about the others.
 
 ### Entry
+<!-- aliases: entrée; premier contact -->
 **Asks.** Do they know what to do, starting from the state they really arrive in?
 **A false green:** tested from a fresh account only, while most people arrive from a link or with data already there.
 **Evidence that counts:** a run from each real arrival state, deep link included.
@@ -27,16 +28,19 @@ Each check catches a different false green. A pass on one says nothing about the
 **Evidence that counts:** a run where the person corrects a suggestion and the correction survives a recalculation.
 
 ### Recovery
+<!-- aliases: reprise après erreur; récupération; erreur ou répétition -->
 **Asks.** Does an error or a repeated action keep their work and avoid doing it twice?
 **A false green:** the happy path passes, but a timeout duplicates the draft.
 **Evidence that counts:** a test that repeats the action and one that loses the answer.
 
 ### Continuity
+<!-- aliases: continuité; fermer et rouvrir -->
 **Asks.** Do closing and resuming do exactly what was announced?
 **A false green:** "Draft saved" appears, and reopening shows the previous version.
 **Evidence that counts:** close, reopen, and compare what is there with what was announced.
 
 ### Access
+<!-- aliases: accessibilité; mode d'accès -->
 **Asks.** Does the critical path, fallback included, work with the access modes it needs?
 **A false green:** the main button works with a mouse; the fallback path needs one.
 **Evidence that counts:** a run of the critical path with the keyboard and with the other modes the audience uses.

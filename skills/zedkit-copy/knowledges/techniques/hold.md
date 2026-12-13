@@ -1,6 +1,7 @@
 # Hold: keep them reading
 
 ## Open loop
+<!-- aliases: boucle ouverte; suspense; garder l'attention; retenir le lecteur -->
 Raise a question, answer it later.
 
 - ❌ Here are three fixes.
@@ -11,6 +12,7 @@ Raise a question, answer it later.
 **Use it when** the middle sags. **Not when** you will not close it, or the answer is urgent.
 
 ## Chained loops
+<!-- aliases: boucles enchaînées; feuilleton; série d'articles; promesses en cascade; enchaîner les questions -->
 Open the next question before closing the current one, two open at most. Across a series, note each promise made.
 
 - ❌ More next time.
@@ -21,6 +23,7 @@ Open the next question before closing the current one, two open at most. Across 
 **Use it when** the text is long or part of a series. **Not when** you cannot deliver what you announce.
 
 ## Pattern break
+<!-- aliases: rupture de rythme; casser la monotonie; texte prévisible; effet de surprise; changer de ton -->
 Break what the reader predicts: length, tone, form, address or direction.
 
 - ❌ Ten tips for better meetings.
@@ -33,6 +36,7 @@ Other breaks: a third item that does not fit the list, a silly subject told like
 **Use it when** every line can be guessed. **Not when** the surprise is unrelated to the subject. Once per screen.
 
 ## Subheads that tell
+<!-- aliases: intertitres; sous-titres; lecture en diagonale; titres de section -->
 Headings alone should carry the argument and leave one thing to find.
 
 - ❌ Our method.
@@ -45,6 +49,7 @@ Headings alone should carry the argument and leave one thing to find.
 *Evidence: [Nielsen Norman Group](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/) on how people scan web pages.*
 
 ## Curiosity bullets
+<!-- aliases: liste à puces; contenu du guide -->
 Name a benefit precisely and hold back how.
 
 - ❌ Tips to improve your checkout.
@@ -55,6 +60,7 @@ Name a benefit precisely and hold back how.
 **Use it when** you list what is inside. **Not when** the content cannot pay each one.
 
 ## Bridge lines
+<!-- aliases: phrase de transition; transition; enchaînement entre paragraphes -->
 End a paragraph or a screen on a line that asks for the next.
 
 - ❌ That is our process.
@@ -65,6 +71,7 @@ End a paragraph or a screen on a line that asks for the next.
 **Use it when** readers stop at section ends. **Not when** every paragraph would do it.
 
 ## Remove the snags
+<!-- aliases: relecture finale; dernier passage; fautes de frappe; jargon; lien mort -->
 Cut what wakes the reader: unexplained jargon, typos, a doubtful figure, a dead link, a second action.
 
 - ❌ Our omnichannel solution (see PDF).

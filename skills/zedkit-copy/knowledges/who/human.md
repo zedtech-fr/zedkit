@@ -3,6 +3,7 @@
 Settle who they are and what they get, then pick techniques from `../techniques/`.
 
 ## One reader
+<!-- aliases: un seul lecteur; une cible précise; persona -->
 Write to one person in one situation: a line for everyone describes nobody's day.
 
 - ❌ For businesses of all sizes.
@@ -13,6 +14,7 @@ Write to one person in one situation: a line for everyone describes nobody's day
 **Use it when** you start a draft. **Not when** the page is a reference many profiles search.
 
 ## Awareness level
+<!-- aliases: niveau de conscience; maturité du prospect; degré de connaissance -->
 Start where the reader is: no problem felt, problem felt, solutions known, your offer known, ready.
 
 - ❌ To a reader who feels no problem: "Our yearly plan is open."
@@ -23,6 +25,7 @@ Start where the reader is: no problem felt, problem felt, solutions known, your 
 **Use it when** you choose the first line or the offer. **Not when** you cannot guess the level: test two openings.
 
 ## Desire or fear
+<!-- aliases: désir ou peur; motivation du lecteur; moteur émotionnel -->
 Name what moves them: a need, a motive, a fear with its way out. The full grid is in [motives](../psychology/motives.md).
 
 - ❌ A better invoicing tool.
@@ -33,6 +36,7 @@ Name what moves them: a need, a motive, a fear with its way out. The full grid i
 **Use it when** several promises are possible. **Not when** it would use a weakness against the reader.
 
 ## Ask why
+<!-- aliases: demander pourquoi; les cinq pourquoi; creuser la motivation; vrai besoin -->
 Ask "why?" until you reach the fear or the wish, then find the fact that answers it.
 
 - ❌ "They want a faster website."
@@ -43,6 +47,7 @@ Ask "why?" until you reach the fear or the wish, then find the fact that answers
 **Use it when** a promise sounds true and flat. **Not when** you would have to invent the answer.
 
 ## Benefit, not feature
+<!-- aliases: avantage client; caractéristiques du produit -->
 Say what the feature changes in the reader's day.
 
 - ❌ Automatic export to CSV.
@@ -53,6 +58,7 @@ Say what the feature changes in the reader's day.
 **Use it when** the text describes the product. **Not when** an expert is comparing specifications.
 
 ## Their words
+<!-- aliases: leurs mots; vocabulaire du client; parler comme eux; verbatim des clients; expressions du public -->
 Reuse the phrases readers use in reviews, emails and calls.
 
 - ❌ Optimise your cash flow.

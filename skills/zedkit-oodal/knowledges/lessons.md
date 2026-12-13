@@ -3,6 +3,7 @@
 A lesson here is something the loop learned about how to do work, not a fact about a product. It informs the next decision. It never replaces a check.
 
 ## From observation to rule
+<!-- aliases: généraliser une leçon; capitaliser -->
 
 1. **Observation**: one run, one case. Write it down as such.
 2. **Tested**: it was applied again, on purpose, and the result held.

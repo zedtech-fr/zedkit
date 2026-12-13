@@ -3,6 +3,7 @@
 When a result fails, the first job is to say which line of the record was wrong. Fixing the wrong line makes it worse.
 
 ## Symptom to fault
+<!-- aliases: diagnostiquer un échec; technique inefficace; trouver la faute -->
 
 | Symptom | Fault | Example |
 |---|---|---|
@@ -15,14 +16,17 @@ When a result fails, the first job is to say which line of the record was wrong.
 | "it passed" but did not work | the proof | a check that did not cover what mattered |
 
 ## Choice or moment
+<!-- aliases: choix ou moment; mauvais emplacement -->
 
 The right technique can fail only because of where it sits. If it works elsewhere in the same text, the fault is When, not What.
 
 ## Context or execution
+<!-- aliases: contexte ou exécution; technique mal appliquée; mauvais lecteur visé -->
 
 A technique that fails for this reader might still be right for another: the context was misread (Why). If the same technique, applied well, would work and the draft is clumsy, the fault is execution. Test: rewrite it well once before changing the choice.
 
 ## Feel or What
+<!-- aliases: émotion ou message; mauvaise émotion visée -->
 
 Right words with the wrong feeling means the emotion or the motive was misjudged. A different technique carrying the same emotion will not help.
 

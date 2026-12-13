@@ -5,6 +5,7 @@
 Pick one emotion per passage. Each card says which techniques carry it and where it can lead next.
 
 ## Curiosity
+<!-- aliases: curiosité; envie de savoir -->
 They want the missing piece, and the text holds it.
 
 - ❌ Our tips for a better garden.
@@ -53,6 +54,7 @@ A smile that carries a fact.
 **Use it when** you open, or before a solution. **Not when** you guess a moment they may not have lived.
 
 ## Worry
+<!-- aliases: inquiétude; anxiété; crainte; souci; angoisse du lecteur -->
 A real risk, named so they want the way out.
 
 - ❌ Disaster awaits your shop!
@@ -65,6 +67,7 @@ A real risk, named so they want the way out.
 **Use it when** the risk is real and you give the way out right after. **Not when** the reader is vulnerable, or the fear would be the end.
 
 ## Frustration
+<!-- aliases: frustration; agacement; exaspération; ras-le-bol -->
 The obstacle they keep hitting, named clearly.
 
 - ❌ Booking can be hard.
@@ -89,6 +92,7 @@ A practice everyone accepts, shown for what it costs.
 **Use it when** the enemy is a practice you have also followed. **Not when** it points at a person or a group.
 
 ## Relief
+<!-- aliases: soulagement; se sentir rassuré; poids qui s'enlève; apaisement -->
 The weight goes: easier, safer, allowed.
 
 - ❌ Our solution solves your problem.
@@ -101,6 +105,7 @@ The weight goes: easier, safer, allowed.
 **Use it when** a worry or a frustration came before. **Not when** the weight is still there after the purchase.
 
 ## Trust
+<!-- aliases: confiance; rassuré; fiable; crédible; sécurité du lecteur -->
 They believe it, and the person behind it.
 
 - ❌ Trusted by thousands.
@@ -125,6 +130,7 @@ They want it, and can picture it.
 **Use it when** the reader already knows the problem. **Not when** the picture is bigger than the product.
 
 ## Pride
+<!-- aliases: fierté; valorisation; se sentir capable -->
 They see themselves doing it right, or being seen.
 
 - ❌ Become the best version of yourself.
@@ -137,6 +143,7 @@ They see themselves doing it right, or being seen.
 **Use it when** the result is visible to others. **Not when** it flatters with nothing behind.
 
 ## Belonging
+<!-- aliases: appartenance; communauté -->
 They are among people like them.
 
 - ❌ Join our amazing community!
@@ -149,6 +156,7 @@ They are among people like them.
 **Use it when** the group is real. **Not when** the number is invented.
 
 ## Hope
+<!-- aliases: espoir; optimisme; envie d'y croire -->
 A way out they had stopped believing in.
 
 - ❌ Anything is possible!

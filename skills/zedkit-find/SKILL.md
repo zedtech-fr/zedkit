@@ -32,9 +32,9 @@ node <skill folder>/scripts/find.mjs --help
 1. Keep their words and their constraints: the product, the language, what they ruled out. Do not replace them.
 2. Read the status:
    - **ok**: open the best passage with `show`, and read its limits before using it.
-   - **ambiguous**: the owners listed mean different things. Ask which one is meant. Do not pick silently.
+   - **ambiguous**: the owners listed may mean different things. If the request already settles which, say which you took and why. Otherwise ask. Do not pick silently. The signal is weak: it rarely fires on a truly ambiguous request, and sometimes on a clear one.
    - **no_match**: say so, and say what was searched (`scope`). Do not invent a passage.
-3. If the first try finds nothing fitting, try **once** more with `--also "<one short reformulation>"`, in English if you can. The corpus is mostly English. Keep the original terms. Then explain the limit.
+3. If the first answer does not fit (nothing found, or the best passage matches fewer than two of their words), try **once** more with `--also "<one short reformulation>"`, in English if you can. The corpus is mostly English. Keep the original terms. Never a third try: explain the limit.
 4. Without Node or the script, use the route tables of the owning skills. Say which scope you actually read.
 
 ## What you hand back

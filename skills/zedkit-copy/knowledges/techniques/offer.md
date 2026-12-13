@@ -1,6 +1,7 @@
 # Offer: price, risk, reason to act
 
 ## Value beside price
+<!-- aliases: afficher le prix; justifier le prix; grille de prix -->
 Show what the price buys, or what the problem costs.
 
 - ❌ 120 €.
@@ -11,6 +12,7 @@ Show what the price buys, or what the problem costs.
 **Use it when** you ask for money. **Not when** the comparison is not true.
 
 ## Clear levels
+<!-- aliases: niveaux d'offre; formules; forfaits; grille tarifaire; plans; comparer les offres -->
 Offer a base, a standard and an accompanied level with plain differences.
 
 - ❌ Seven plans with twenty ticks each.
@@ -21,6 +23,7 @@ Offer a base, a standard and an accompanied level with plain differences.
 **Use it when** readers differ in time or skill. **Not when** one product fits all.
 
 ## Take the risk
+<!-- aliases: prendre le risque; satisfait ou remboursé; garantie de remboursement; essai gratuit; inverser le risque -->
 A plain guarantee, beside the button.
 
 - ❌ Satisfaction guaranteed*
@@ -42,6 +45,7 @@ A date or a limit that exists, with its reason.
 **Use it when** it exists. **Not when** it would reset tomorrow.
 
 ## Small first step
+<!-- aliases: petit premier pas; premier achat; offre d'entrée; essai; démarrer petit; engagement progressif -->
 Offer something easy before the big decision: a sample, an estimate, a short check.
 
 - ❌ Buy the yearly plan.
@@ -52,6 +56,7 @@ Offer something easy before the big decision: a sample, an estimate, a short che
 **Use it when** trust is low or the price high. **Not when** the purchase is cheap and obvious.
 
 ## Gift
+<!-- aliases: cadeau; offrir; bonus; ressource gratuite; lead magnet; contenu offert -->
 A related extra, described in detail and kept even after a refund.
 
 - ❌ Plus free bonuses!
