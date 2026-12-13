@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { runNode } from "./lib/proc.mjs";
 import { CHECKS, review } from "../skills/zedkit-ux/scripts/check-review.mjs";
 
 const UX = join(dirname(fileURLToPath(import.meta.url)), "../skills/zedkit-ux");
@@ -280,12 +281,9 @@ test("the command line exits with the worst verdict", () => {
 // Each case copies the two examples to a temp dir, changes one thing, and runs the real command from another cwd.
 const SCRIPT = join(UX, "scripts/check-review.mjs");
 function cli(files, { json = false, cwd = tmpdir(), strict = true } = {}) {
-  const args = [SCRIPT, ...(strict ? ["--require-delivery"] : []), ...(json ? ["--json"] : []), ...files];
-  try {
-    return { code: 0, out: execFileSync(process.execPath, args, { encoding: "utf8", stdio: "pipe", cwd }) };
-  } catch (error) {
-    return { code: error.status, out: String(error.stdout), err: String(error.stderr) };
-  }
+  const args = [...(strict ? ["--require-delivery"] : []), ...(json ? ["--json"] : []), ...files];
+  const r = runNode(SCRIPT, args, { cwd });
+  return { code: r.code, out: r.stdout, err: r.diagnostics };
 }
 function pair(mutatePlan = () => {}, mutateReady = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), "zedkit-ux-pair-"));

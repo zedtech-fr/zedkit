@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { buildIndex, isFrench, main, parseId, search, show, stem, stemFr, tokenize } from "../skills/zedkit-find/scripts/find.mjs";
 import { evaluate, fits, loadNeeds, rowOf } from "./lib/find-eval.mjs";
 import { walk } from "./lib/inventory.mjs";
+import { runNode, withoutRuntimeNotices } from "./lib/proc.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,8 +27,8 @@ function sandbox(keep = null) {
   return { base, skills, find: join(skills, "zedkit-find/scripts/find.mjs"), done: () => rmSync(base, { recursive: true, force: true }) };
 }
 const find = (script, args, cwd = tmpdir()) => {
-  const r = spawnSync(NODE, [script, ...args], { encoding: "utf8", cwd });
-  return { code: r.status, out: r.stdout, err: r.stderr, json: () => JSON.parse(r.stdout) };
+  const r = runNode(script, args, { cwd });
+  return { code: r.code, out: r.stdout, err: r.diagnostics, json: () => JSON.parse(r.stdout) };
 };
 const REAL = join(SKILLS, "zedkit-find/scripts/find.mjs");
 const FAMILY = "zedkit-ux/knowledges/techniques/control.md";
@@ -668,4 +669,23 @@ test("the adaptive strategy retries at most once and never asks for a third try"
   assert.ok(adaptive.retried <= adaptive.needs + adaptive.offtopic + adaptive.ambiguous);
   assert.ok(adaptive.top3Ok >= rowOf(result, "retained", "FR raw").top3Ok, "a retry never makes the useful score worse than the first try alone");
   assert.ok(always.retried === 0);
+});
+
+// ---- The tests read the script's stderr, not Node's notices ---------------------------------------------------------
+
+test("only Node's own notices are dropped from stderr; the script's diagnostics stay, and the contract stays tested", () => {
+  const notice = "(node:4242) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n";
+  assert.equal(withoutRuntimeNotices(notice), "");
+  assert.equal(withoutRuntimeNotices(`${notice}zedkit-find: 3 is not an id\n`), "zedkit-find: 3 is not an id\n");
+  for (const ours of ["Warning: ours, without a process id\n", "zedkit-find: Warning: not Node's\n", "Error: boom\n"]) assert.equal(withoutRuntimeNotices(ours), ours);
+  // Real run: with a proxy variable and NODE_USE_ENV_PROXY, some Node versions print the notice. The command's own output is unchanged.
+  const env = { ...process.env, NODE_USE_ENV_PROXY: "1", HTTP_PROXY: "http://127.0.0.1:9", HTTPS_PROXY: "http://127.0.0.1:9" };
+  const ok = runNode(REAL, ["search", "--query", "commit message", "--json"], { env });
+  assert.equal(ok.code, 0);
+  assert.equal(JSON.parse(ok.stdout).status, "ok", "stdout is JSON and nothing else");
+  assert.equal(ok.diagnostics, "", "the script itself wrote nothing on stderr");
+  const bad = runNode(REAL, ["show", "--id", "not-an-id", "--json"], { env });
+  assert.equal(bad.code, 3);
+  assert.ok(bad.diagnostics.startsWith("zedkit-find:"), "its own diagnostic is kept and still on stderr");
+  assert.equal(JSON.parse(bad.stdout).status, "error");
 });

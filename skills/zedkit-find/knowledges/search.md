@@ -25,7 +25,7 @@ One reformulation is enough. If it finds nothing fitting, the knowledge may not 
 
 The passages are written in English. A French request matches through words they share (technical terms, cognates) and through the aliases written next to most technique cards: a few French names for the same idea. Nothing is translated for you, so a French request still finds less than an English one on the same need. An English reformulation from the agent that is already working closes much of the gap; keep the French original too.
 
-Aliases are optional lines such as `<!-- aliases: état vide; tableau vide -->` under a passage's title. They name the idea, not the questions people ask about it, and they are not a second, translated bank. Common French verb endings (`passent` and `passe`) are read as one word when the request is French.
+Aliases are optional lines such as `<!-- aliases: état vide; tableau vide -->` under a passage's title. They name the idea, not the questions people ask about it, and they are not a second, translated bank. Common French verb endings are read as one word when the request is French.
 
 ## Read the result
 

@@ -10,6 +10,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { compareWithBaseline } from "./lib/baseline.mjs";
 import { slug } from "./lib/md.mjs";
+import { runNode } from "./lib/proc.mjs";
 import { FALLBACK_MARK, validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,8 +25,8 @@ const copy = () => {
   return dir;
 };
 const run = (dir, script, ...args) => {
-  const r = spawnSync(NODE, [join(dir, "scripts", script), ...args], { encoding: "utf8" });
-  return { code: r.status, out: r.stdout + r.stderr };
+  const r = runNode(join(dir, "scripts", script), args);
+  return { code: r.code, out: r.out };
 };
 const edit = (dir, rel, fn) => {
   const path = join(dir, rel);
@@ -225,8 +226,8 @@ test("a symbolic link inside a skill is refused", () => {
 });
 
 const install = (target, ...names) => {
-  const r = spawnSync(NODE, [join(ROOT, "scripts/install.mjs"), target], { encoding: "utf8", cwd: tmpdir() });
-  return { code: r.status, out: r.stdout + r.stderr, names };
+  const r = runNode(join(ROOT, "scripts/install.mjs"), [target], { cwd: tmpdir() });
+  return { code: r.code, out: r.out, names };
 };
 
 test("a full install works, and a second run refuses to overwrite", () => {
@@ -278,12 +279,12 @@ test("an installed skill runs its scripts and finds its assets from any director
     assert.equal(install(target).code, 0);
     const ux = join(target, "zedkit-ux");
     const where = mkdtempSync(join(tmpdir(), "zedkit-elsewhere-"));
-    const plan = spawnSync(NODE, [join(ux, "scripts/check-review.mjs"), join(ux, "assets/quote-import.plan.json")], { cwd: where, encoding: "utf8" });
-    assert.equal(plan.status, 0, plan.stdout + plan.stderr);
-    const ready = spawnSync(NODE, [join(ux, "scripts/check-review.mjs"), "--require-delivery", join(ux, "assets/quote-import.ready.json")], { cwd: where, encoding: "utf8" });
-    assert.equal(ready.status, 0, ready.stdout + ready.stderr);
-    const measure = spawnSync(NODE, [join(target, "zedkit-copy/scripts/measure.mjs"), join(target, "zedkit-copy/knowledges/examples/ad.md")], { cwd: where, encoding: "utf8" });
-    assert.equal(measure.status, 0, measure.stdout + measure.stderr);
+    const plan = runNode(join(ux, "scripts/check-review.mjs"), [join(ux, "assets/quote-import.plan.json")], { cwd: where });
+    assert.equal(plan.code, 0, plan.out);
+    const ready = runNode(join(ux, "scripts/check-review.mjs"), ["--require-delivery", join(ux, "assets/quote-import.ready.json")], { cwd: where });
+    assert.equal(ready.code, 0, ready.out);
+    const measure = runNode(join(target, "zedkit-copy/scripts/measure.mjs"), [join(target, "zedkit-copy/knowledges/examples/ad.md")], { cwd: where });
+    assert.equal(measure.code, 0, measure.out);
     rmSync(where, { recursive: true, force: true });
   } finally {
     rmSync(dirname(target), { recursive: true, force: true });
