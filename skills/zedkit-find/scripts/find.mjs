@@ -233,6 +233,8 @@ export function chunksOf(owner, path, text) {
 }
 
 const FIELDS = { id: 2, title: 4, alias: 4, parents: 1.5, text: 1, bad: 0.3 };
+/** The knobs of the ranking, exported so an evaluation can switch one off and see what it was worth. */
+export const TUNING = { prior: true, perFile: 2 };
 
 /** Read the recognised skills and build the in-memory index. Nothing is written or kept. */
 export function buildIndex(root = SKILLS_ROOT, { aliases = true } = {}) {
@@ -284,8 +286,6 @@ export function buildIndex(root = SKILLS_ROOT, { aliases = true } = {}) {
       d.len += FIELDS[field] * toks.length;
       for (const t of toks) d.tf.set(t, (d.tf.get(t) ?? 0) + FIELDS[field]);
     }
-    d.titleBigrams = new Set(d.f.title.slice(1).map((t, i) => `${d.f.title[i]} ${t}`));
-    d.textBigrams = new Set(d.f.text.slice(1).map((t, i) => `${d.f.text[i]} ${t}`));
   }
   const df = new Map();
   for (const d of docs) {
@@ -320,16 +320,9 @@ const WHERE = { id: "the identifier", title: "the title", alias: "an alias", par
 export function search(index, { query, also = "", owner = null, kind = null, limit = 3 }) {
   const scope = { owners: index.owners, sections: index.docs.length };
   const surface = new Map(); // stem -> a word the person used
-  const seq = [];
   for (const source of [query, also]) {
-    const run = [];
-    for (const m of fold(source ?? "").matchAll(/[\p{L}\p{N}]+(?:[-‐‑][\p{L}\p{N}]+)*/gu)) {
-      for (const t of tokenize(m[0])) {
-        if (!surface.has(t)) surface.set(t, m[0]);
-        run.push(t);
-      }
-    }
-    seq.push(run);
+    for (const m of fold(source ?? "").matchAll(/[\p{L}\p{N}]+(?:[-‐‑][\p{L}\p{N}]+)*/gu))
+      for (const t of tokenize(m[0])) if (!surface.has(t)) surface.set(t, m[0]);
   }
   const terms = [...surface.keys()];
   const base = { query_terms: terms.map((t) => surface.get(t)), scope, caveat: CAVEAT };
@@ -345,7 +338,6 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
   });
   if (!discriminative.length) return none("no word of the request tells sections apart (too common, or not in the knowledge)");
 
-  const pairs = new Set(seq.flatMap((run) => run.slice(1).map((t, i) => `${run[i]} ${t}`)));
   const asked = new Set(terms);
   const exact = tokenize(String(query)).join(" ");
   const scored = [];
@@ -362,14 +354,8 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
       hits.push({ term: t, fields });
     }
     if (!hits.length) continue;
-    for (const p of pairs) {
-      const [a, b] = p.split(" ");
-      const mean = (idf(index, a) + idf(index, b)) / 2;
-      if (d.titleBigrams.has(p)) score += mean;
-      else if (d.textBigrams.has(p)) score += 0.35 * mean;
-    }
     if (exact && d.f.title.join(" ") === exact) score += 10;
-    score *= PRIOR[d.kind];
+    if (TUNING.prior) score *= PRIOR[d.kind];
     const strong = (h) => h.fields.some((f) => f !== "text" && f !== "bad");
     const solid = hits.filter((h) => discriminative.includes(h.term) && h.fields.some((f) => f !== "bad"));
     // Only the body matched: with three or more words in the request, one stray word is not enough.
@@ -403,7 +389,7 @@ export function search(index, { query, also = "", owner = null, kind = null, lim
   const spread = scored.filter((s) => {
     const key = `${s.d.owner}/${s.d.path}`;
     perFile.set(key, (perFile.get(key) ?? 0) + 1);
-    return perFile.get(key) <= 2;
+    return perFile.get(key) <= TUNING.perFile;
   });
   let picked = spread.slice(0, limit);
   if (status === "ambiguous" && !picked.some((s) => s.d.owner === ambiguity.owners[1])) {
