@@ -60,6 +60,9 @@ export function buildAll(root) {
 
 export const sumsFor = (built) => `${built.map((b) => `${b.sha256}  ${b.fileName}`).join("\n")}\n`;
 
+/** The sum of one package alone, in the format `shasum -a 256 -c` reads. It is published next to the package as <name>.sha256. */
+export const sumFileFor = (b) => `${b.sha256}  ${b.fileName}\n`;
+
 /** Problems between VERSION, the manifests and the marketplace. */
 export function consistency(root) {
   const errors = [];

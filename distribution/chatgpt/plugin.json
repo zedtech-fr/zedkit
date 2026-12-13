@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zedkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Write and review copy, design and review user journeys, choose techniques from observable facts, and find the right passage from a problem. English and French.",
   "author": { "name": "ZedTech" },
   "homepage": "https://github.com/zedtech-fr/zedkit",

@@ -6,13 +6,16 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildAll, consistency, sumsFor, versionOf } from "./lib/dist.mjs";
+import { buildAll, consistency, sumFileFor, sumsFor, versionOf } from "./lib/dist.mjs";
 import { commands, DOCS, render } from "./lib/site.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 import { createZip, readZip, sha256 } from "./lib/zip.mjs";
 import { walk } from "./lib/inventory.mjs";
+import { validate } from "./lib/schema.mjs";
+import { runNode } from "./lib/proc.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const NODE = process.execPath;
@@ -25,8 +28,8 @@ const sandbox = () => {
   return { dir, done: () => rmSync(dir, { recursive: true, force: true }) };
 };
 const run = (script, args, opts = {}) => {
-  const r = spawnSync(NODE, [script, ...args], { encoding: "utf8", ...opts });
-  return { code: r.status, out: r.stdout + r.stderr };
+  const r = runNode(script, args, opts);
+  return { code: r.code, out: r.out };
 };
 const extract = (zip, to) => {
   for (const e of readZip(zip)) {
@@ -75,7 +78,12 @@ test("the build is deterministic: same bytes twice, and the sums match the files
     const r = run(join(ROOT, "scripts/build-plugins.mjs"), ["--out", s.dir]);
     assert.equal(r.code, 0, r.out);
     assert.equal(readFileSync(join(s.dir, "SHA256SUMS"), "utf8"), sumsFor(built));
-    for (const b of built) assert.ok(readFileSync(join(s.dir, b.fileName)).equals(b.zip));
+    for (const b of built) {
+      assert.ok(readFileSync(join(s.dir, b.fileName)).equals(b.zip));
+      assert.equal(readFileSync(join(s.dir, `${b.fileName}.sha256`), "utf8"), sumFileFor(b), "the per-package sum is the line of SHA256SUMS");
+      assert.ok(sumsFor(built).includes(sumFileFor(b)));
+    }
+    assert.deepEqual(readdirSync(s.dir).sort(), [...built.map((b) => b.fileName), ...built.map((b) => `${b.fileName}.sha256`), "SHA256SUMS"].sort());
   } finally {
     s.done();
   }
@@ -131,7 +139,7 @@ test("the packages are valid ZIP files for other tools too", () => {
   assert.throws(() => createZip([{ name: "a", data: Buffer.from("1") }, { name: "a", data: Buffer.from("2") }]), /duplicate/);
 });
 
-test("an unpacked package works: skills validate, find runs from elsewhere, the ChatGPT manifest fits its schema", () => {
+test("an unpacked package works: skills validate, find runs from elsewhere, and the manifest has the fields we check", () => {
   const s = sandbox();
   try {
     for (const key of ["ChatGPT", "Claude", "Skills"]) {
@@ -279,6 +287,7 @@ test("the install page is static, offline and honest about what it links", () =>
     for (const doc of DOCS) assert.ok(html.includes(doc), doc);
     for (const b of built) assert.ok(html.includes(`/releases/download/v${V}/${b.fileName}`), b.fileName);
     assert.ok(html.includes(`/releases/download/v${V}/SHA256SUMS`));
+    for (const b of built) assert.ok(html.includes(`/releases/download/v${V}/${b.fileName}.sha256`), `${b.fileName}.sha256`);
     for (const lines of Object.values(commands(V))) for (const line of lines) assert.ok(html.includes(line.replace(/</g, "&lt;").replace(/>/g, "&gt;")), line);
     assert.ok(html.includes('role="img" aria-label="ZedTech"'));
     assert.ok(!/ZedKit-(ChatGPT|Claude|Skills)-\d/.test(html.replace(new RegExp(`ZedKit-(ChatGPT|Claude|Skills)-${V}\\.zip`, "g"), "")), "no other version");
@@ -315,7 +324,8 @@ test("the release workflow is triggered by a version tag, tests first, and needs
   assert.match(release, /test "\$\{GITHUB_REF_NAME\}" = "v\$\(cat VERSION\)"/);
   const order = ["VERSION", "scripts/check.mjs", "--test scripts/test", "build-plugins.mjs", "build-site.mjs", "gh release create"].map((s) => release.indexOf(s));
   assert.ok(order.every((n) => n > 0) && [...order].sort((a, b) => a - b).join() === order.join(), `steps out of order: ${order}`);
-  assert.match(release, /dist\/\*\.zip dist\/SHA256SUMS/);
+  assert.match(release, /dist\/\*\.zip dist\/\*\.sha256 dist\/SHA256SUMS/);
+  assert.match(release, /checked, not published/);
   assert.match(release, /--verify-tag/);
   assert.match(release, /permissions:\n  contents: write/);
   assert.ok(!/secrets\./.test(release) && !/secrets\./.test(ci));
@@ -335,4 +345,183 @@ test("the README shows each way to install, with the commands that were tested",
   assert.match(agents, /VERSION/);
   assert.match(readFileSync(join(ROOT, "CONTRIBUTING.md"), "utf8"), /git tag v/);
   assert.ok(!/MCP/i.test(readFileSync(join(ROOT, "scripts/install.mjs"), "utf8")), "MCP is out of scope");
+});
+
+// ---- Checking one download ---------------------------------------------------------------------------------------
+
+const SHASUM = spawnSync("sh", ["-c", "command -v shasum"]).status === 0;
+const sh = (line, cwd, env = process.env) => {
+  const r = spawnSync("sh", ["-c", line], { encoding: "utf8", cwd, env });
+  return { code: r.status, out: r.stdout + r.stderr, stdout: r.stdout };
+};
+
+test("the line shown for one package checks that package alone, and refuses a changed, missing or unlisted one", { skip: SHASUM ? false : "shasum is not installed here" }, () => {
+  const c = commands(V);
+  const lines = { Claude: c.verifyClaude[0], ChatGPT: c.verifyChatgpt[0], Skills: c.verifySkills[0] };
+  const s = sandbox();
+  try {
+    for (const [key, line] of Object.entries(lines)) {
+      const b = pkg(key);
+      const put = (name) => {
+        const d = join(s.dir, `${key}-${name}`);
+        mkdirSync(d);
+        return d;
+      };
+      // only this package and its own sum, as the page tells you to download them
+      const ok = put("ok");
+      writeFileSync(join(ok, b.fileName), b.zip);
+      writeFileSync(join(ok, `${b.fileName}.sha256`), sumFileFor(b));
+      const good = sh(line, ok);
+      assert.equal(good.code, 0, `${line}: ${good.out}`);
+      assert.match(good.out, /: OK/);
+      assert.doesNotMatch(good.out, /FAILED/, "no alert for the packages you did not download");
+      // changed
+      const changed = put("changed");
+      writeFileSync(join(changed, b.fileName), Buffer.concat([b.zip, Buffer.from("x")]));
+      writeFileSync(join(changed, `${b.fileName}.sha256`), sumFileFor(b));
+      assert.notEqual(sh(line, changed).code, 0);
+      assert.match(sh(line, changed).out, /FAILED/);
+      // package missing
+      const missing = put("missing");
+      writeFileSync(join(missing, `${b.fileName}.sha256`), sumFileFor(b));
+      assert.notEqual(sh(line, missing).code, 0);
+      // sum file present but listing nothing, or another package
+      const empty = put("empty");
+      writeFileSync(join(empty, b.fileName), b.zip);
+      writeFileSync(join(empty, `${b.fileName}.sha256`), "");
+      assert.notEqual(sh(line, empty).code, 0, "an empty sum file is not a success");
+      const other = built.find((x) => x !== b);
+      const unlisted = put("unlisted");
+      writeFileSync(join(unlisted, b.fileName), b.zip);
+      writeFileSync(join(unlisted, `${b.fileName}.sha256`), sumFileFor(other));
+      assert.notEqual(sh(line, unlisted).code, 0, "a sum for another package does not vouch for this one");
+      // no sum file at all
+      const none = put("none");
+      writeFileSync(join(none, b.fileName), b.zip);
+      assert.notEqual(sh(line, none).code, 0);
+    }
+    // the global file: all three together succeed, one alone reports the others as missing
+    const all = join(s.dir, "all");
+    mkdirSync(all);
+    for (const b of built) writeFileSync(join(all, b.fileName), b.zip);
+    writeFileSync(join(all, "SHA256SUMS"), sumsFor(built));
+    assert.equal(sh(c.verifyAll[0], all).code, 0);
+    const one = join(s.dir, "one");
+    mkdirSync(one);
+    writeFileSync(join(one, built[0].fileName), built[0].zip);
+    writeFileSync(join(one, "SHA256SUMS"), sumsFor(built));
+    const alone = sh(c.verifyAll[0], one);
+    assert.notEqual(alone.code, 0, "the global check is for all three: the page says so");
+    assert.match(alone.out, /FAILED/);
+  } finally {
+    s.done();
+  }
+});
+
+// ---- Moving from an earlier preview --------------------------------------------------------------------------------
+
+/** A fingerprint of a folder tree: names and bytes. */
+const tree = (dir) => {
+  if (!existsSync(dir)) return null;
+  const h = createHash("sha256");
+  for (const p of walk(dir).sort()) h.update(`${p.slice(dir.length)}\0`).update(readFileSync(p));
+  return h.digest("hex");
+};
+
+test("an earlier four-skill install: a conflict changes nothing, the steps on the page move it aside and count five, and going back restores it", () => {
+  for (const [client, skills, installArgs] of [["claude", ".claude/skills", []], ["codex", ".agents/skills", ["--target", "codex"]]]) {
+    const s = sandbox();
+    try {
+      const home = s.dir;
+      const folder = join(home, skills);
+      // the preview: four skills, edited by their owner
+      assert.equal(install(home, installArgs).code, 0);
+      rmSync(join(folder, "zedkit-find"), { recursive: true });
+      for (const name of readdirSync(folder)) writeFileSync(join(folder, name, "MY-NOTE.md"), `my edit in ${name}\n`);
+      assert.equal(readdirSync(folder).length, 4);
+      const before = tree(folder);
+
+      // 1. the installer refuses, and the fifth skill is not installed either
+      const refused = install(home, installArgs);
+      assert.equal(refused.code, 1);
+      assert.match(refused.out, /Nothing installed/);
+      assert.equal(tree(folder), before, "a refused install changes nothing");
+      assert.ok(!existsSync(join(folder, "zedkit-find")));
+
+      // 2. the steps shown on the page, run as shown, with this home and the new sources
+      const steps = commands(V)[client === "claude" ? "migrateClaude" : "migrateCodex"];
+      const env = { ...process.env, HOME: home, USERPROFILE: home };
+      const moved = sh(steps.join(" && "), ROOT, env);
+      assert.equal(moved.code, 0, moved.out);
+      assert.equal(moved.stdout.trim().split("\n").pop().trim(), "5", "five skill folders are installed");
+      assert.deepEqual(readdirSync(folder).sort(), SKILL_NAMES);
+      assert.deepEqual(validateSkills(folder).errors, []);
+      assert.ok(!existsSync(join(folder, "zedkit-copy/MY-NOTE.md")), "the new install is clean");
+      assert.equal(readdirSync(join(home, "zedkit-backup")).length, 4, "the four old folders wait outside the discovery folder");
+
+      // 3. going back
+      const back = sh(commands(V)[client === "claude" ? "migrateClaudeBack" : "migrateCodexBack"].join(" && "), ROOT, env);
+      assert.equal(back.code, 0, back.out);
+      assert.equal(tree(folder), before, "the old install is back, byte for byte");
+      assert.deepEqual(readdirSync(join(home, "zedkit-removed")).sort(), SKILL_NAMES, "the new folders were moved, not deleted");
+    } finally {
+      s.done();
+    }
+  }
+});
+
+// ---- What the documents say ----------------------------------------------------------------------------------------
+
+test("this content has its own number, and the page, README, CONTRIBUTING and the workflow tell one story about what is published", () => {
+  const [major, minor] = V.split(".").map(Number);
+  assert.ok(major > 0 || minor >= 2, `${V} must differ from the four-skill preview 0.1.0`);
+  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  const contributing = readFileSync(join(ROOT, "CONTRIBUTING.md"), "utf8");
+  const release = readFileSync(join(ROOT, ".github/workflows/release.yml"), "utf8");
+  for (const [name, text] of [["README", readme], ["CONTRIBUTING", contributing]]) {
+    assert.match(text, /\.sha256/, `${name}: the per-package sum`);
+    assert.match(text, /SHA256SUMS/, name);
+    assert.match(text, /manual/i, `${name}: putting the page online is manual`);
+    assert.match(text, /does not publish it|not published/i, `${name}: the workflow does not publish the page`);
+    assert.match(text, /main/, `${name}: the marketplace command follows main`);
+    assert.ok(!/v0\.1\.0/.test(text), `${name}: no tag example for the old number`);
+  }
+  assert.match(release, /does not publish it/);
+  assert.match(release, /\.sha256/);
+  assert.match(readme, /\/plugin marketplace add \.\/zedkit/, "the clone form of the marketplace command");
+  assert.match(readme, /migrat|earlier preview/i);
+  assert.match(readme, /have not been tried/, "no client is called tested without evidence");
+  for (const lang of ["en", "fr"]) {
+    const html = render(ROOT, lang);
+    assert.ok(html.includes("/plugin marketplace add ./zedkit"), lang);
+    assert.ok(html.includes("main"), `${lang}: the page says the command reads main`);
+    assert.ok(html.includes(".sha256"), lang);
+  }
+});
+
+// ---- The manifest, the logo ----------------------------------------------------------------------------------------
+
+test("the ChatGPT manifest satisfies the Agent Plugins 1.0.0 schema, checked offline against a local copy of it", () => {
+  const schema = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/agent-plugin.schema.json"), "utf8"));
+  assert.equal(schema.$id, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
+  const manifest = JSON.parse(readFileSync(join(ROOT, "distribution/chatgpt/plugin.json"), "utf8"));
+  assert.deepEqual(validate(manifest, schema), []);
+  // the checker catches what the schema forbids, so the pass above means something
+  assert.ok(validate({ ...manifest, version: 2 }, schema).length);
+  assert.ok(validate({ ...manifest, surprise: true }, schema).length);
+  assert.ok(validate({ ...manifest, name: "Zed Kit" }, schema).length);
+  assert.ok(validate({ ...manifest, name: "x".repeat(65) }, schema).length);
+  assert.ok(validate({ ...manifest, author: { name: "a", nick: "b" } }, schema).length);
+  const { name, ...without } = manifest;
+  assert.ok(validate(without, schema).length);
+  assert.throws(() => validate({}, { type: "object", oneOf: [] }), /not supported/);
+  // What this does not cover: the com.openai interface fields are the product's own and are not in that schema.
+  // Importing the package in ChatGPT and in the Claude app has still to be tried by a person.
+});
+
+test("the ZedTech mark is one self-contained SVG: no script, no outside reference", () => {
+  const svg = readFileSync(join(ROOT, "assets/zedtech.svg"), "utf8");
+  assert.match(svg, /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+  assert.ok(!/<script|<foreignObject|<image|<use|href=|onload|javascript:|@import|url\(\s*['"]?https?:/i.test(svg));
+  assert.match(readFileSync(join(ROOT, "CONTRIBUTING.md"), "utf8"), /The logo[\s\S]*does not say whether the MIT licence/, "the missing licence decision is written down");
 });

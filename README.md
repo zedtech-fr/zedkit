@@ -101,7 +101,7 @@ The first call returns the card "Name the empty state" with the words that match
 | you ask for references | `/zedkit-find` returns the passages with their limits and sources, and starts nothing else |
 | the words tell nothing apart, or two readings clash | it answers `no_match` or `ambiguous`, and the agent asks |
 
-Without Node or without `zedkit-find`, the route tables of each skill still work. To enrich the knowledge, add a card to a family file: it is found at the next call, with no change to any `SKILL.md`. An optional line under its title, `<!-- aliases: état vide; tableau vide -->`, helps a French request meet an English card. To measure the search: `node scripts/eval-find.mjs` (relevance, titles only against full text against the retained method) and `node scripts/bench-find.mjs` (cost).
+Without Node or without `zedkit-find`, the route tables of each skill still work. To enrich the knowledge, add a card to a family file: it is found at the next call, with no change to any `SKILL.md`. An optional line under its title, `<!-- aliases: état vide; tableau vide -->`, helps a French request meet an English card. To measure the search: `node scripts/eval-find.mjs --split tune|held|dev` (the retained method against titles only and full text; it counts apart a target in the first one or three, the same with status `ok`, false ambiguities, real ambiguities found, abstentions and off-topic answers, and an agent that asks once in French then once with a rewording) and `node scripts/bench-find.mjs` (cost). Search is a local lexical match, not a model: a French request finds less than an English one, `ambiguous` is a weak signal, and the families are written by the people who wrote the corpus, with no real user log. A relevant passage is not proof that it is true.
 
 ## User journeys
 
@@ -187,7 +187,22 @@ node zedkit/scripts/install.mjs --only zedkit-copy,zedkit-find --dry-run
 
 The installer never overwrites: if a skill folder is already there, it stops and installs nothing. `--dry-run` says what it would do. Each skill works alone: one that reads another skill's file says what it does when that skill is not installed.
 
-Check a download with `shasum -a 256 -c SHA256SUMS` (the file is on every release). The packages are built, not hand-made: `node scripts/build-plugins.mjs` writes them to `dist/`, the same bytes every time for the same sources and Node. `node scripts/build-site.mjs` builds the static [install page](https://github.com/zedtech-fr/zedkit/tree/main/scripts/lib/site.mjs) (English and French, no script, no tracker). A version tag such as `v0.1.0` runs `.github/workflows/release.yml`, which tests, builds and publishes both on a GitHub Release. The release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Check a download with the `.sha256` file published next to it, in one folder with the package: `shasum -a 256 -c ZedKit-Claude-<version>.zip.sha256` (same for `ChatGPT` and `Skills`). `SHA256SUMS` checks all three at once and reports FAILED for a package that is not in the folder. A sum shows the file arrived intact, not who published it.
+
+**An earlier preview is installed.** Previews had four skills and the number 0.1.0; this version has five and is 0.2.0. Do not unpack over them: the installer refuses to overwrite, and a folder you edited would mix versions. Move the old ones aside, install, count five, and keep the backup until you are sure:
+
+```bash
+mkdir -p ~/zedkit-backup
+mv ~/.claude/skills/zedkit-* ~/zedkit-backup/       # ~/.agents/skills for Codex
+node scripts/install.mjs                            # add --target codex for Codex
+ls -d ~/.claude/skills/zedkit-* | wc -l             # 5
+```
+
+To go back: `mkdir -p ~/zedkit-removed`, move the new `zedkit-*` folders there, and move `~/zedkit-backup/zedkit-*` back. Compare an edited skill with `diff -r` before you drop the backup. For a plugin imported in ChatGPT or the Claude app, the [install page](scripts/lib/site.mjs) says what each client's help describes: update in place where it exists, otherwise a new import and removing the old plugin.
+
+**What a release publishes.** Pushing a tag such as `v0.2.0` runs `.github/workflows/release.yml`: it tests, builds, and publishes the three ZIP files, one `.sha256` for each, and `SHA256SUMS` on a GitHub Release. The same workflow builds the install page into `dist/site/` as a check and does not publish it: putting that page online is a manual step. The Claude Code command `/plugin marketplace add zedtech-fr/zedkit` reads the `main` branch, so it installs this version only after it is merged there; before that, from a clone, use `/plugin marketplace add ./zedkit`. Nothing on this page claims a live URL or a tested client: no release exists until a tag is pushed, and the ChatGPT and Claude app imports have not been tried with these packages.
+
+The packages are built, not hand-made: `node scripts/build-plugins.mjs` writes them to `dist/`, the same bytes every time for the same sources and Node. `node scripts/build-site.mjs` builds the static [install page](https://github.com/zedtech-fr/zedkit/tree/main/scripts/lib/site.mjs) (English and French, no script, no tracker). The release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Installing a skill does not make every assistant use it: say its name, or add a rule to your project.
 
