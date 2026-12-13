@@ -1,0 +1,177 @@
+{
+  "zedkit_review": 1,
+  "example": "Invented product. A counterexample: every line says pass, the tests are green, and a person can still be misled.",
+  "stage": "delivery",
+  "depth": "standard",
+  "task": "A tradesperson turns a spreadsheet of parts into a quote preview they can check.",
+  "context": "First import, on a laptop, after a site visit. The file comes from their supplier; column names vary.",
+  "first_value": {
+    "event": "A quote preview built from their own file is on screen.",
+    "success": "Prices, quantities and the total match the file after the person has confirmed the two suggested columns."
+  },
+  "recurring": true,
+  "return_event": "A new site visit produces a new parts list from the same supplier.",
+  "human_journey": true,
+  "decisions": [
+    {
+      "who_goal": "A tradesperson with a supplier file wants a quote they can trust tonight.",
+      "state": "Observed in the plan: the file is loaded. Inferred: two column names are ambiguous.",
+      "feel": "Wary of retyping, wants to see it worked. A hypothesis.",
+      "what": "Suggest the two matches, editable, instead of confirming them silently or asking to map every column.",
+      "when": "On arrival at the preview, right after the upload succeeds.",
+      "why_here": "The file is already there; asking again for every column repeats work, confirming silently hides errors.",
+      "risk_exit": "A wrong suggestion: each one is marked as suggested, editable by keyboard, and can be rejected.",
+      "proof": "A wrong suggestion is corrected by keyboard, the total changes, and going back keeps the correction."
+    }
+  ],
+  "promises": [
+    {
+      "says": "File imported. Review two suggested matches.",
+      "check": "progress"
+    },
+    {
+      "says": "Draft saved",
+      "check": "continuity"
+    }
+  ],
+  "checks": [
+    {
+      "id": "entry",
+      "status": "pass",
+      "expected": "A first-time user sees the loaded file and knows the next step is to review two matches.",
+      "proof_plan": [
+        "run",
+        "observation"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "status": "pass",
+      "expected": "A correct preview is reached with no field asked twice and no account required.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "status": "pass",
+      "expected": "Only the import is marked done; the two matches show as suggested until confirmed.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "status": "pass",
+      "expected": "Each suggestion can be changed or rejected, another file imported, or the person can start empty.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "status": "pass",
+      "expected": "An unreadable file, a wrong match, a refused save and a network timeout keep the valid lines and say what to do.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "continuity",
+      "status": "pass",
+      "expected": "After closing and reopening, the draft opens at the preview with the manual corrections kept.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "status": "pass",
+      "expected": "Upload, matching and preview work by keyboard and screen reader; status changes are announced.",
+      "proof_plan": [
+        "run",
+        "review"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "status": "pass",
+      "expected": "A second file from the same supplier reuses the confirmed matches, shown as such and editable.",
+      "proof_plan": [
+        "test",
+        "run"
+      ],
+      "observed": "The unit tests for this part of the import pass.",
+      "evidence": [
+        {
+          "type": "test",
+          "ref": "tests/import.test.js"
+        }
+      ]
+    }
+  ],
+  "built": "implementation",
+  "verdict": "READY FOR REVIEW",
+  "limits": "Unit tests only. Nobody ran the journey in a browser.",
+  "field_effect": {
+    "status": "unmeasured"
+  },
+  "claims": {
+    "improvement": false,
+    "user_understanding": true
+  }
+}

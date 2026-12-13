@@ -1,0 +1,110 @@
+{
+  "zedkit_review": 1,
+  "stage": "plan",
+  "depth": "standard",
+  "task": "",
+  "context": "",
+  "first_value": {
+    "event": "",
+    "success": ""
+  },
+  "recurring": false,
+  "return_event": "",
+  "no_reminder_reason": "",
+  "human_journey": true,
+  "decisions": [
+    {
+      "who_goal": "",
+      "state": "",
+      "feel": "",
+      "what": "",
+      "when": "",
+      "why_here": "",
+      "risk_exit": "",
+      "proof": ""
+    }
+  ],
+  "promises": [
+    {
+      "says": "",
+      "check": "continuity",
+      "observed": ""
+    }
+  ],
+  "checks": [
+    {
+      "id": "entry",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "value",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "progress",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "control",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "recovery",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "continuity",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "access",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    },
+    {
+      "id": "return",
+      "status": "unknown",
+      "expected": "",
+      "proof_plan": [],
+      "observed": "",
+      "evidence": []
+    }
+  ],
+  "built": "implementation",
+  "limits": "",
+  "field_effect": {
+    "status": "unmeasured",
+    "note": ""
+  },
+  "claims": {
+    "improvement": false,
+    "user_understanding": false
+  }
+}

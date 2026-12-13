@@ -11,9 +11,11 @@ description: Settle who will read or use a thing, then choose a technique with W
 
 ## Who
 
-Ask it before anything that will be read: **human**, **AI agent**, **search engine** or **machine**. The main reader wins a conflict. What works on one can fail on another.
+Ask it before anything that will be read or used: **human**, **AI agent**, **search engine** or **machine**. The main reader wins a conflict. What works on one can fail on another.
 
-For a human, settle four more things before any technique (`zedkit-copy`, folder `psychology/`):
+A human may read a passage, or act in a product. When they act, also name their role (buyer, user, admin), the **state** they are in, the **action** they take and the exact **moment**: a screen, a trigger, a transition.
+
+For a human, settle four more things before any technique:
 
 1. **Need and motive**: what they lack, what pulls them, what they fear.
 2. **State on arrival**: where they are, what they feel, what they expect to read.
@@ -27,12 +29,14 @@ The technique comes last: the one that carries that emotion for that reader.
 A technique's own card says when it works **in general**. WWW records why it is right **here**.
 
 ```
-Who:   <main reader, and where they meet it>
-Feel:  <state on arrival> to <emotion wanted>  (humans only)
-What:  <technique name, or "nothing">
-When:  <the exact place>
-Why:   <a fact you can point to>, so <why this beats the other options, including nothing>
-Proof: <what will show it worked>
+Who:    <main reader or user, their role, where they meet it>
+State:  <what is already true: observed or inferred>       (when they act)
+Feel:   <state on arrival> to <emotion wanted>             (humans only, a hypothesis)
+What:   <technique, a removal, or "nothing">
+When:   <the exact place, state, trigger or transition>
+Why:    <a fact you can point to>, so <why this beats the other options, including nothing>
+Risk:   <what can go wrong, and how they keep control>     (when they act)
+Proof:  <what will show it worked, and what would show it did not>
 ```
 
 "It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is.

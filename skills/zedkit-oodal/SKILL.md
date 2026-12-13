@@ -26,6 +26,8 @@ Only the person who asked may change the card. If success cannot be written, ask
 | Act | execute, then check each proof | the result and its proofs |
 | Learn | note whether the choices were right | an observation, not yet a rule |
 
+**Visible behaviour.** If the work changes what a user sees, does or gets, even when the request only says "build the CSV import", open `zedkit-ux` at Decide, before building. At Act, run its review before calling it done. An internal change with no visible effect skips it.
+
 One critical unknown is enough to ask a question. Look in the files first. Use a script or a measure rather than a model when one can do the step.
 
 ## End of each turn: is it closer?
@@ -38,11 +40,11 @@ Two "not closer" in a row: stop and hand back, with the log (turn, change, verdi
 
 ## Proof
 
-| Level | Copy | Code |
-|---|---|---|
-| Conformity | length, format, banned words | build, lint, tests |
-| Quality | persona review (deep copy work, `zedkit-copy`) | fits the need, maintainable |
-| Real effect | replies, sales | the user's problem is solved |
+| Level | Copy | Code | User journey |
+|---|---|---|---|
+| Conformity | length, format, banned words | build, lint, tests | transition tests |
+| Quality | persona review (deep copy work, `zedkit-copy`) | fits the need, maintainable | the `zedkit-ux` review contract |
+| Real effect | replies, sales | the user's problem is solved | measured in use, or "unmeasured" |
 
 Say which level you could not check.
 

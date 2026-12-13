@@ -1,0 +1,45 @@
+# Measure: with real people, then in use
+
+Nothing here gives a universal threshold. Fix the population, the window, the baseline and the decision rule before the test. If the volume or the method cannot conclude, keep the doubt.
+
+## A task test
+
+Give a neutral task without saying how to do it, and include a trap. One person explains, another observes.
+
+> Prepare a quote with this file. Check that the amounts suit you. You have to stop halfway. Come back and find your work.
+
+The file holds one column that the product will match wrongly. Note the help needed, whether the result is exact, the hesitations, any lost work, and what they think was saved.
+
+## First value
+
+Define it as an event with a success condition. For a quote import: a usable preview after the needed data was checked. An open screen is not first value.
+
+## Five measures
+
+| Measure | Counted as |
+|---|---|
+| activation | eligible people or journeys that reach first value in the window, over eligible entries, with the same unit and stated exclusions |
+| effort | time to first value, as a distribution, for those who get there, plus failures, abandons, re-entries, corrections and help requests |
+| resumption | among interrupted eligible tasks, those resumed without loss and finished; a new visit is not a resumption |
+| useful return | among activated people with the time and a reason to repeat the task, those who get a second real result in a cycle that fits the need; not for one-off services |
+| guardrails | final errors, false validations, refusals made hard, accidental cancellations, complaints, reminders switched off |
+
+A rise in sign-ups never hides a worse guardrail.
+
+Measure only what is justified: no document contents, tokens, raw personal fields or hidden identifiers. Keep a manual path without individual tracking.
+
+*Evidence: Rodden, Hutchinson and Fu (2010), HEART: go from goals to signals to metrics, normalise raw counts, and combine metrics with research. A short-term gain can cost users over time.*
+
+## A hypothesis you can lose
+
+Write it so that a result can prove it wrong.
+
+```
+Variants   A: the person maps every column. B: they review explicit suggestions and fix the wrong ones.
+Same       features, test data, ambiguous cases included
+Observe    time to a correct preview, correct previews without help, silent errors
+Decide     B is better only if silent errors do not rise
+Give up    pre-filling ambiguous fields if the risk is too high
+```
+
+Faster confirmations with more silent errors disprove "a better experience". This is a protocol. It has no results yet.

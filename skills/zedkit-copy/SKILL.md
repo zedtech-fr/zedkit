@@ -6,7 +6,7 @@ description: Write, rewrite and review anything that will be read - by a person,
 # Copy
 
 **When**: something will be read, and it must work.
-**When not**: legal wording, or a problem that is in the offer and not in the words. Say so.
+**When not**: legal wording, a problem in the offer rather than the words, or the steps of a flow: settle the steps first, then come back for their words.
 **Why**: a text is written for someone. Without knowing who, no rule is right.
 
 ## How far to go
@@ -17,7 +17,7 @@ Pick by what is at stake. The person can force one: "quick", "standard" or "deep
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
 | standard | write, rewrite or analyse a text | the targeting line, choose with `zedkit-www`, then count | the count and the checklist |
-| deep | a campaign, a sales page, a comparison | the full journey, the `zedkit-oodal` loop, several variants | persona review against the journey, then real numbers |
+| deep | a campaign, a sales page, a comparison | the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
 
 At every depth: no invented fact, and nothing in [limits](references/limits.md) crossed.
 
