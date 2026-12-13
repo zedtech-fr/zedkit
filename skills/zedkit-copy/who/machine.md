@@ -1,0 +1,53 @@
+# Who: a machine
+
+For code, config, data, commit messages and anything a program parses. A person will still maintain it.
+
+## Follow the contract
+Syntax, schema, encoding and limits come first. Let the parser or the tests judge.
+
+- ❌ A date written "next Tuesday" in a data file.
+- ✅ 2026-03-09, validated against the schema.
+- ❌ "price": "about ten"
+- ✅ "price": 10.00
+
+**Use it when** a program reads it. **Not when** the text is free prose.
+
+## Names that say intent
+A name tells the next reader what the thing is for.
+
+- ❌ data2, tmpFinal, handleStuff
+- ✅ unpaidInvoices, sendReminder
+- ❌ function doIt(x)
+- ✅ function sendInvoice(order)
+
+**Use it when** you name anything that lasts. **Not when** a convention already fixes the name.
+
+## Errors that say what to do
+Say what failed, where, and the next step.
+
+- ❌ Error: invalid input.
+- ✅ `price` is empty on line 12: add a number.
+- ❌ Something went wrong.
+- ✅ Upload failed: the file is over 10 MB. Compress it.
+
+**Use it when** a person or an agent reads the failure. **Not when** the detail would leak a secret.
+
+## Messages that say why
+The diff shows what changed; the message says why.
+
+- ❌ fix stuff
+- ✅ Retry the payment once: the bank times out on first call.
+- ❌ update file
+- ✅ Raise the timeout: large uploads fail on slow lines.
+
+**Use it when** you commit or log a change. **Not when** the change explains itself in one line.
+
+## Less to maintain
+Every line must be kept working. Remove what nothing reads.
+
+- ❌ A second helper that does what the first does.
+- ✅ One helper, used in both places.
+- ❌ A flag nobody has switched in a year.
+- ✅ Delete the flag and its dead branch.
+
+**Use it when** you add code or config. **Not when** merging would hide two different rules.

@@ -1,0 +1,85 @@
+# Believe: give proof
+
+Keep about three proofs, each beside the claim it supports.
+
+## Fact, not adjective
+Replace praise with a number, a name, a date or a place.
+
+- ❌ Very responsive support.
+- ✅ Answered the same working day, by the person who built it.
+- ❌ A large choice of teas.
+- ✅ Forty-two teas, each sold from 20 g.
+
+**Use it when** a claim can be doubted. **Not when** you have no fact: cut the claim.
+
+## Show it working
+A capture, a short uncut demo, a before and after framed the same way.
+
+- ❌ A stock photo of a smiling team.
+- ✅ The actual report the client receives.
+- ❌ "Our app is very easy to use."
+- ✅ A twenty-second uncut video of one booking.
+
+**Use it when** the result is visible. **Not when** it is staged without saying so.
+
+## Real voice
+A specific quote in the customer's words, with permission.
+
+- ❌ Great service!
+- ✅ "I send quotes the same day now." (name, trade, town)
+- ❌ "Amazing experience, 5 stars" with no name.
+- ✅ "My Tuesday no-shows stopped." (name, salon, town)
+
+**Use it when** a customer has a result to tell. **Not when** you would write it for them.
+
+## Name the mechanism
+Give the problem or the method a short name, then an everyday case.
+
+- ❌ Tasks often stall for many reasons.
+- ✅ The waiting wall: everyone waits for someone else's file.
+- ❌ Sometimes people forget to reply.
+- ✅ The silent quote: sent, opened, never answered.
+
+**Use it when** readers meet it without a word for it. **Not when** the name is only jargon.
+
+## Owned mistake
+Tell what you got wrong and what it cost, before the advice.
+
+- ❌ Here is the right way to launch.
+- ✅ I launched without a test order. The first buyer could not pay.
+- ❌ Always confirm orders.
+- ✅ I baked 40 cakes for the wrong Saturday. Now I confirm in writing.
+
+**Use it when** it happened and taught something. **Not when** it is staged.
+
+## Admit a limit
+Say what it does not do.
+
+- ❌ Works for everyone.
+- ✅ No offline mode. If you work in cellars, pick something else.
+- ❌ We can handle any job.
+- ✅ I do kitchens and wardrobes. For stairs, I give you a name.
+
+**Use it when** the reader is sceptical. **Not when** the flaw is invented to look honest.
+
+*Evidence: two-sided messages, Crowley and Hoyer (1994). Depends on reader and flaw.*
+
+## Who answers for it
+Name the person, what they have done, and how to reach them.
+
+- ❌ Our expert team.
+- ✅ Built and supported by one person. Here is her email.
+- ❌ Contact the support department.
+- ✅ Lina answers the phone and fixes your order herself.
+
+**Use it when** you ask for money or data. **Not when** you would borrow a title.
+
+## Same everywhere
+Price, delay, figures, "I" or "we" agree across title, body, button and emails.
+
+- ❌ "Free setup" above, a setup fee at checkout.
+- ✅ One figure, repeated as it is.
+- ❌ "Delivered in 48 h" in the ad, "within 7 days" at checkout.
+- ✅ "Delivered in 3 days" in both.
+
+**Use it when** you review a full path. **Not when** the text stands alone.

@@ -1,0 +1,129 @@
+# Persuade: lead to agreement
+
+Use one or two per text. Presuppose and assert only what you can source.
+
+## Presupposition
+Word the sentence so the next logical step is taken as given.
+
+- ❌ If you have time, would you look at the new version?
+- ✅ When you have seen the new version, tell me which line stopped you.
+- ❌ Would you like to try a lesson?
+- ✅ At your first lesson, bring the sentence you most want to say.
+
+**Use it when** the step is small and natural: look, read, compare. **Not when** it assumes a purchase or a consent.
+
+## Presupposing question
+Ask why, which, how or when: the fact inside the question is taken as true.
+
+- ❌ Do you lose orders at checkout?
+- ✅ Where in your checkout do most buyers give up?
+- ❌ Is your diary messy?
+- ✅ Which day of the week do your no-shows pile up?
+
+**Use it when** the fact inside is true and sourced in one line. **Not when** it insinuates.
+
+*Evidence: Wegner and colleagues (1981): a headline question alone can plant a belief.*
+
+## No easy "no"
+Ask so that "no" is not an answer.
+
+- ❌ Tired of late payments?
+- ✅ Which of your invoices will be paid late?
+- ❌ Want more clients?
+- ✅ Which slot stays empty week after week?
+
+**Use it when** the question opens the text. **Not when** "no" is the answer you want and give yourself.
+
+## Benefit in the question
+Let the reader picture the gain while answering.
+
+- ❌ This saves you an hour a day.
+- ✅ What would you do with a free hour every evening?
+- ❌ Our boxes replace your shopping trip.
+- ✅ What will you do with your Saturday morning back?
+
+**Use it when** you move to the solution. **Not when** the dream is bigger than what the text delivers.
+
+## Pace, then lead
+State two or three things they already live, then your idea.
+
+- ❌ Buy our audit.
+- ✅ You changed the title, the photos, the price. One place is left to look.
+- ❌ Switch to our tool.
+- ✅ You answer messages at lunch and at night. They could book alone.
+
+**Use it when** the reader doubts. **Not when** a statement may be false for them.
+
+## Because
+Give the reason with the request.
+
+- ❌ Reply before Friday.
+- ✅ Reply before Friday, because the printer closes that evening.
+- ❌ Send me your measurements today.
+- ✅ Send your measurements today, because the wood order leaves at 6.
+
+**Use it when** you ask for something. **Not when** the reason is empty or selfish.
+
+*Evidence: Langer and colleagues (1978), small requests only.*
+
+## Reframe
+Give the same true fact another frame.
+
+- ❌ 360 € a year.
+- ✅ Less than 1 € a day.
+- ❌ The course lasts 20 hours.
+- ✅ Twenty hours: two evenings a week for five weeks.
+
+**Use it when** the first frame hides the value. **Not when** it hides the real cost.
+
+*Evidence: framing effects, Tversky and Kahneman (1981).*
+
+## Anchor
+Give the reference figure before yours.
+
+- ❌ Our plan is 90 €.
+- ✅ A missed appointment costs you 60 €. The plan is 90 € a year.
+- ❌ The service is 80 € a year.
+- ✅ A call-out costs 120 €. The yearly check is 80 €.
+
+**Use it when** the reference is real and comparable. **Not when** it is a made-up "was" price.
+
+## Loss framing
+Say what not acting costs.
+
+- ❌ Win back an evening.
+- ✅ Each week without it costs you an evening.
+- ❌ Check your backups.
+- ✅ Without a tested backup, one stolen laptop takes the client files.
+
+**Use it when** the loss is real and measured. **Not when** the reader is anxious or vulnerable.
+
+## Warn off
+Say what not to do, why, then what to do.
+
+- ❌ Write your terms first.
+- ✅ Don't send a quote without a date on it. Here is the line to add.
+- ❌ Prepare the wall carefully.
+- ✅ Don't sand wet filler: it tears out. Wait one night.
+
+**Use it when** there is a known trap. **Not when** there is no real risk.
+
+## Say who it is not for
+Exclude honestly: those who stay feel concerned.
+
+- ❌ Perfect for everyone.
+- ✅ Not for you if you send fewer than five quotes a month.
+- ❌ A class for everybody.
+- ✅ If you want an exam certificate, this class is not the one.
+
+**Use it when** it truly excludes some readers. **Not when** it is a flattering disguise.
+
+## Shared enemy
+Oppose a practice you have also committed, never a person or a group.
+
+- ❌ Agencies are crooks.
+- ✅ The thirty-page report nobody opens. I have written some.
+- ❌ Other bakers cheat.
+- ✅ Bread that is soft in the morning and stone by noon.
+
+**Use it when** the reader knows the annoyance. **Not when** it targets someone.
