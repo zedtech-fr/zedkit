@@ -33,3 +33,13 @@ Moving a family is allowed if nothing is lost. Run `node scripts/inventory.mjs -
 ## Assets and examples
 
 Templates and runnable data go in `skills/<skill>/assets/`, one copy each. When you move one, update its consumers (`scripts/test-ux.mjs`, the guides that link to it) and the paths in the README.
+
+## Release
+
+1. Change `VERSION` and the same number in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) and `distribution/chatgpt/plugin.json`. `node scripts/check.mjs` tells you if one is missed.
+2. Run the checks and tests, then `node scripts/build-plugins.mjs` and look at `dist/`.
+3. Merge to `main`, then tag that commit and push the tag: `git tag v0.1.0 && git push origin v0.1.0`.
+4. The `release` workflow checks that the tag equals `VERSION`, runs the checks and tests again, builds the packages and publishes them with `SHA256SUMS` on a GitHub Release.
+5. Publish `dist/site/` where the install page lives. That step is not automated.
+
+Never put a secret, a client name, a voice profile or a private link in `skills/`, `assets/` or a manifest: they ship in every package.

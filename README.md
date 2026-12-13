@@ -165,14 +165,31 @@ Installing a skill does not make every assistant load it: the project rule is wh
 
 ## Install
 
-For Claude Code, with Node 18 or later:
+Pick your assistant. Every way below is built from the same `skills/` folder and the same `VERSION`.
+
+| Assistant | How |
+|---|---|
+| Claude Code | `/plugin marketplace add zedtech-fr/zedkit`, then `/plugin install zedkit@zedkit`. Skills appear as `/zedkit:zedkit-copy` and so on |
+| Claude app | download `ZedKit-Claude-<version>.zip` from the [latest release](https://github.com/zedtech-fr/zedkit/releases/latest), then Customize, Plugins, upload |
+| ChatGPT | download `ZedKit-ChatGPT-<version>.zip`, then add it as a plugin ZIP in ChatGPT on the web, where that option exists |
+| Codex | `node scripts/install.mjs --target codex` (copies into `~/.agents/skills`), or unzip `ZedKit-Skills-<version>.zip` there |
+| any agent that reads folders with a `SKILL.md` | `node scripts/install.mjs --dir <its skills folder>`, or unzip `ZedKit-Skills-<version>.zip` into it |
+
+From a clone, with Node 18 or later:
 
 ```bash
 git clone https://github.com/zedtech-fr/zedkit.git
-node zedkit/scripts/install.mjs
+node zedkit/scripts/install.mjs                       # Claude Code skills folder, ~/.claude/skills
+node zedkit/scripts/install.mjs --target codex        # ~/.agents/skills
+node zedkit/scripts/install.mjs --target codex --project   # ./.agents/skills in the current folder
+node zedkit/scripts/install.mjs --only zedkit-copy,zedkit-find --dry-run
 ```
 
-It copies the skill folders into `~/.claude/skills`. It stops if one is already there, so nothing gets overwritten. Give another folder as an argument if you need one. Each skill works alone: one that reads another skill's file says what it does when that skill is not installed.
+The installer never overwrites: if a skill folder is already there, it stops and installs nothing. `--dry-run` says what it would do. Each skill works alone: one that reads another skill's file says what it does when that skill is not installed.
+
+Check a download with `shasum -a 256 -c SHA256SUMS` (the file is on every release). The packages are built, not hand-made: `node scripts/build-plugins.mjs` writes them to `dist/`, the same bytes every time for the same sources and Node. `node scripts/build-site.mjs` builds the static [install page](https://github.com/zedtech-fr/zedkit/tree/main/scripts/lib/site.mjs) (English and French, no script, no tracker). A version tag such as `v0.1.0` runs `.github/workflows/release.yml`, which tests, builds and publishes both on a GitHub Release. The release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Installing a skill does not make every assistant use it: say its name, or add a rule to your project.
 
 Then paste a title and ask: "Use zedkit-copy to improve this." Or type `/zedkit-oodal` and your goal.
 

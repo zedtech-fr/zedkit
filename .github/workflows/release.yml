@@ -1,0 +1,26 @@
+name: release
+# Push a tag such as v0.1.0 (the same number as the VERSION file). The workflow tests, builds the packages and
+# publishes them on a GitHub Release. It needs no secret: the token of the run is enough.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag is the version
+        run: test "${GITHUB_REF_NAME}" = "v$(cat VERSION)"
+      - run: node scripts/check.mjs
+      - run: node --test scripts/test*.mjs
+      - run: node scripts/build-plugins.mjs
+      - run: node scripts/build-site.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS --title "ZedKit $GITHUB_REF_NAME" --generate-notes --verify-tag

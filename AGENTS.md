@@ -32,6 +32,8 @@ skills/zedkit-<job>/
 - Find: `skills/zedkit-find/scripts/find.mjs` searches `knowledges/`, `review.md` and `references/` of the recognised `zedkit-*` folders next to it, in memory, with no write, no network and no dependency. A section's id is `<skill>:<path from its root>#<anchor>`, the same as in the reads above. Never put a real id in backticks inside `zedkit-find`: it would read as a dependency. A card's alias line is optional and sits alone under its title: `<!-- aliases: one; two -->` (at most 8, 2 to 40 characters).
 - The relevance sets live in `scripts/fixtures/find-eval/`, never under `skills/`. Tuning families may change the engine. Held-out families must not: change the engine only from tuning results, and write new held-out families when the old ones have been used.
 
+- Distribution: `VERSION` is the one version. `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (the repository root is the plugin) and `distribution/chatgpt/plugin.json` must carry it; `scripts/check.mjs` refuses a drift. The packages are built from `skills/` by `scripts/build-plugins.mjs` and never edited by hand: nothing private goes in `skills/`, `assets/` or those manifests, because it ships. `dist/` is never committed. Install commands in the README and on the install page must be ones `scripts/test-dist.mjs` runs. A step for a client we cannot try here (ChatGPT, the Claude app, Codex) is written from that client's own documentation and says so. The MCP server is out of scope until it is its own change.
+
 How to add things is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Never commit
@@ -51,6 +53,8 @@ node scripts/sizes.mjs [--ref <sha>]       # what each SKILL.md and its knowledg
 node scripts/inventory.mjs --ref <sha>     # what a commit held, to compare after a move
 node scripts/eval-find.mjs [--split tune|held]   # relevance of find against two plainer methods
 node scripts/bench-find.mjs                # what a search costs, real and synthetic corpus
+node scripts/build-plugins.mjs [--check]   # the ZIP packages into dist/ (--check: deterministic, writes nothing)
+node scripts/build-site.mjs                # the static install page into dist/site/
 ```
 
 The checks refuse: a broken link or anchor, a card without its pairs or its "Not when", a knowledge file nobody routes to, a card list in a `SKILL.md`, an absolute path, a link out of a skill, a cycle, and a symbolic link. `scripts/test-knowledges.mjs` also compares the tree with the inventory kept in `scripts/fixtures/`, so a lost card or family fails.

@@ -1,0 +1,128 @@
+// The install page, as one static HTML file per language. No script that calls out, no font, no tracker, no cookie.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { REPO, versionOf } from "./dist.mjs";
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const T = {
+  en: {
+    lang: "en",
+    title: "Install ZedKit",
+    lede: "ZedKit is five skills for AI assistants: keep a task on its goal, choose a technique from facts, write copy, design user journeys, and find the right passage from a problem. Open source, MIT. Pick your assistant.",
+    claudeCode: "Claude Code",
+    claudeCodeBody: "From a Claude Code session:",
+    claudeCodeNote: "Skills then appear as /zedkit:zedkit-copy, /zedkit:zedkit-ux and so on.",
+    claudeApp: "Claude app",
+    claudeAppBody: "Download the package, then open Customize, Plugins, and upload the file.",
+    chatgpt: "ChatGPT",
+    chatgptBody: "Download the package, then add it as a plugin ZIP in ChatGPT on the web. The option is not on every plan.",
+    codex: "Codex and other agents",
+    codexBody: "Codex reads skills from ~/.agents/skills. Download the skills package and unpack it there:",
+    codexOther: "Another agent that reads folders with a SKILL.md: unpack the same package into its skills folder.",
+    clone: "From a clone",
+    cloneBody: "Needs Node 18 or later. Nothing is overwritten.",
+    download: "Download",
+    verify: "Check a download",
+    verifyBody: "Put the file and SHA256SUMS in one folder, then:",
+    tryIt: "Then try",
+    tryBody: "In your assistant:",
+    tryItems: ["Use zedkit-copy to improve this title: …", "Use zedkit-ux to plan the CSV import.", "Use zedkit-find: the table is empty after a filter."],
+    honest: "This is a preview. Installing a skill does not make every assistant use it: say its name, or add a rule to your project. The techniques are craft rules and a few cited sources; none has been measured with this kit on real readers or users. The ChatGPT, Claude app and Codex steps follow those products' own documentation and may change.",
+    docs: ["Claude plugins", "ChatGPT plugins", "Codex skills"],
+    source: "Source and licence",
+    otherLang: "Français",
+  },
+  fr: {
+    lang: "fr",
+    title: "Installer ZedKit",
+    lede: "ZedKit, ce sont cinq skills pour assistants IA : garder une tâche sur son objectif, choisir une technique à partir de faits, écrire, concevoir des parcours utilisateur, et retrouver le bon passage à partir d'un problème. Open source, MIT. Choisis ton assistant.",
+    claudeCode: "Claude Code",
+    claudeCodeBody: "Dans une session Claude Code :",
+    claudeCodeNote: "Les skills apparaissent ensuite sous /zedkit:zedkit-copy, /zedkit:zedkit-ux, etc.",
+    claudeApp: "Application Claude",
+    claudeAppBody: "Télécharge le paquet, puis ouvre Personnaliser, Plugins, et importe le fichier.",
+    chatgpt: "ChatGPT",
+    chatgptBody: "Télécharge le paquet, puis ajoute-le comme ZIP de plugin dans ChatGPT sur le web. L'option n'est pas disponible sur tous les forfaits.",
+    codex: "Codex et autres agents",
+    codexBody: "Codex lit les skills dans ~/.agents/skills. Télécharge le paquet de skills et décompresse-le là :",
+    codexOther: "Un autre agent qui lit des dossiers contenant un SKILL.md : décompresse le même paquet dans son dossier de skills.",
+    clone: "Depuis un clone",
+    cloneBody: "Demande Node 18 ou plus. Rien n'est écrasé.",
+    download: "Télécharger",
+    verify: "Vérifier un téléchargement",
+    verifyBody: "Mets le fichier et SHA256SUMS dans le même dossier, puis :",
+    tryIt: "Ensuite, essaie",
+    tryBody: "Dans ton assistant :",
+    tryItems: ["Utilise zedkit-copy pour améliorer ce titre : …", "Utilise zedkit-ux pour planifier l'import CSV.", "Utilise zedkit-find : le tableau est vide après un filtre."],
+    honest: "C'est une préversion. Installer un skill ne fait pas que chaque assistant l'utilise : nomme-le, ou ajoute une règle à ton projet. Les techniques sont des règles de métier et quelques sources citées ; aucune n'a été mesurée avec ce kit sur de vrais lecteurs ou utilisateurs. Les étapes pour ChatGPT, l'application Claude et Codex suivent la documentation de ces produits et peuvent changer.",
+    docs: ["Plugins Claude", "Plugins ChatGPT", "Skills Codex"],
+    source: "Source et licence",
+    otherLang: "English",
+  },
+};
+
+export const DOCS = [
+  "https://support.claude.com/en/articles/13837440-use-plugins-in-claude",
+  "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
+  "https://developers.openai.com/codex/skills",
+];
+
+/** Every command shown on the page, so a test can run the ones that are ours. */
+export const commands = (v) => ({
+  claudeCode: [`/plugin marketplace add ${REPO}`, "/plugin install zedkit@zedkit"],
+  codex: [`unzip ZedKit-Skills-${v}.zip -d ~/.agents/skills`],
+  clone: [`git clone https://github.com/${REPO}.git`, "cd zedkit", "node scripts/install.mjs --target claude", "node scripts/install.mjs --target codex", "node scripts/install.mjs --dir <skills folder of your agent>"],
+  verify: ["shasum -a 256 -c SHA256SUMS"],
+});
+
+export function render(root, lang) {
+  const t = T[lang];
+  const v = versionOf(root);
+  const base = `https://github.com/${REPO}/releases/download/v${v}`;
+  const c = commands(v);
+  const logo = readFileSync(join(root, "assets/zedkit.svg"), "utf8").replace(/<svg /, '<svg role="img" aria-label="ZedKit" ');
+  const pre = (lines) => `<pre tabindex="0"><code>${lines.map(esc).join("\n")}</code></pre>`;
+  const dl = (name) => `<p><a class="btn" href="${base}/${name}">${t.download} ${name}</a></p>`;
+  const other = lang === "en" ? "../fr/install/" : "../../install/";
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="${esc(t.lede)}">
+<title>${esc(t.title)}</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f8f4;--fg:#122329;--mut:#4a5b60;--card:#fff;--line:#d5ddd7;--acc:#0f6b52}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b1f;--fg:#f3f6f1;--mut:#a9b9b4;--card:#16262b;--line:#2b3f45;--acc:#66e2ba}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+header{display:flex;gap:.75rem;align-items:center;justify-content:space-between}header svg{width:2.5rem;height:2.5rem}
+h1{font-size:1.8rem;line-height:1.2;margin:1rem 0 .5rem}h2{font-size:1.15rem;margin:0 0 .5rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem;margin:1rem 0}
+p{margin:.5rem 0}.mut{color:var(--mut)}
+pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.75rem;margin:.5rem 0;font-size:.9rem}
+a{color:var(--acc)}.btn{display:inline-block;min-height:2.75rem;padding:.6rem 1rem;border:1px solid var(--acc);border-radius:.5rem;text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>${logo}<a href="${other}" hreflang="${lang === "en" ? "fr" : "en"}">${t.otherLang}</a></header>
+<h1>${esc(t.title)} <span class="mut">${v}</span></h1>
+<p>${esc(t.lede)}</p>
+<section aria-labelledby="cc"><h2 id="cc">${esc(t.claudeCode)}</h2><p>${esc(t.claudeCodeBody)}</p>${pre(c.claudeCode)}<p class="mut">${esc(t.claudeCodeNote)}</p></section>
+<section aria-labelledby="ca"><h2 id="ca">${esc(t.claudeApp)}</h2><p>${esc(t.claudeAppBody)}</p>${dl(`ZedKit-Claude-${v}.zip`)}</section>
+<section aria-labelledby="gp"><h2 id="gp">${esc(t.chatgpt)}</h2><p>${esc(t.chatgptBody)}</p>${dl(`ZedKit-ChatGPT-${v}.zip`)}</section>
+<section aria-labelledby="cx"><h2 id="cx">${esc(t.codex)}</h2><p>${esc(t.codexBody)}</p>${dl(`ZedKit-Skills-${v}.zip`)}${pre(c.codex)}<p class="mut">${esc(t.codexOther)}</p></section>
+<section aria-labelledby="cl"><h2 id="cl">${esc(t.clone)}</h2><p>${esc(t.cloneBody)}</p>${pre(c.clone)}</section>
+<section aria-labelledby="vf"><h2 id="vf">${esc(t.verify)}</h2><p>${esc(t.verifyBody)}</p><p><a href="${base}/SHA256SUMS">SHA256SUMS</a></p>${pre(c.verify)}</section>
+<section aria-labelledby="tr"><h2 id="tr">${esc(t.tryIt)}</h2><p>${esc(t.tryBody)}</p>${pre(t.tryItems)}</section>
+<p class="mut">${esc(t.honest)}</p>
+<p class="mut">${t.docs.map((d, i) => `<a href="${DOCS[i]}">${esc(d)}</a>`).join(" · ")} · <a href="https://github.com/${REPO}">${esc(t.source)}</a></p>
+</main>
+</body>
+</html>
+`;
+}

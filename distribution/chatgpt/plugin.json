@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zedkit",
+  "version": "0.1.0",
+  "description": "Write and review copy, design and review user journeys, choose techniques from observable facts, and find the right passage from a problem. English and French.",
+  "author": { "name": "ZedTech" },
+  "homepage": "https://github.com/zedtech-fr/zedkit",
+  "repository": "https://github.com/zedtech-fr/zedkit",
+  "license": "MIT",
+  "keywords": ["copywriting", "ux", "skills", "evidence"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ZedKit",
+        "shortDescription": "Copywriting and user journeys, with proof",
+        "longDescription": "Rewrite a message, review a user journey or choose a technique that fits the situation. ZedKit separates facts from assumptions and says which checks are missing. It answers in French or English. The knowledge files are in English. Its automated checks need a Node.js environment.",
+        "developerName": "ZedTech",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Rewrite my text keeping only facts I can check. Give the text first.",
+          "Review this user journey. Find the first difficulty, suggest a fix and explain how to test it.",
+          "Help me choose a technique for my goal. Say why it fits here and when it is better to do nothing."
+        ],
+        "logo": "./assets/zedkit.svg",
+        "composerIcon": "./assets/zedkit.svg"
+      }
+    }
+  }
+}
