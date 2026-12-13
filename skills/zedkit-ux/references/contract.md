@@ -2,7 +2,7 @@
 
 One JSON file per feature, written twice: before building (`"stage": "plan"`) and after (`"stage": "delivery"`). An empty observation is normal in a plan and not enough at delivery. Quick changes need no file: one targeted proof in the PR is enough.
 
-Copy [the template](review-template.json), or start from [a filled plan](../examples/quote-import.plan.json). [A complete fictional delivery](../examples/quote-import.ready.json) shows the shape of a contract ready for review. If an acceptance criterion changes on the way, say so in `limits` and have it approved.
+Copy [the template](../assets/review-template.json), or start from [a filled plan](../assets/quote-import.plan.json). [A complete fictional delivery](../assets/quote-import.ready.json) shows the shape of a contract ready for review. If an acceptance criterion changes on the way, say so in `limits` and have it approved.
 
 ## Fields
 
@@ -39,15 +39,9 @@ A check is `pass`, `fail`, `unknown` or `na`. Each `na` gives a concrete reason 
 
 Each applicable check states its `expected` result and its `proof_plan` before building. At delivery a pass adds `observed` and `evidence`: a type and a reference someone can open. A human review names the reviewer's role (`by`). A failure names the smallest `fix` and the `retest`.
 
-## Three levels of proof
+## Evidence
 
-| Level | Accepted evidence | What it does not show |
-|---|---|---|
-| behaviour | `test`: a transition, the data and what is rendered; a reproduced failure or resumption | that anyone understands what to do next |
-| journey | `run` on the target surfaces, failure branches included; `review` by a named role; `observation` of representative people | how a population behaves |
-| effect | `field`: a defined population and period, a protocol, its limits | nothing before release: write "unmeasured" |
-
-`simulation` and `expert` evidence help find problems. On their own they never make a pass.
+Accepted types: `test`, `run`, `review`, `observation`, `field`. `simulation` and `expert` help find problems and never make a pass on their own. A check that someone must see on a screen (entry, progress, control, continuity) needs a `run`, a `review` or an `observation`. What each level shows, and what it does not, is in [criteria](../knowledges/references/criteria.md#three-levels-of-proof).
 
 The contract is for journeys where a person does something. A change with no person involved needs no contract, and `human_journey: false` is refused.
 
@@ -73,10 +67,7 @@ Keep the plan file as it was approved. At delivery, `plan_file` points to it. Th
 
 ## What the script cannot see
 
-It reads the file, not the product. A reference can point to a test that proves nothing, and an observation can be wrong. So:
-
-- `READY FOR REVIEW` means a person now opens each reference and reproduces at least one promise themselves.
-- The script never says "validated", and its verdict is never a human review.
+It reads the file, not the product. `READY FOR REVIEW` means a person now opens each reference and reproduces at least one promise themselves. The script never says "validated", and its verdict is never a human review. Why: [criteria](../knowledges/references/criteria.md#what-the-script-cannot-see).
 
 ## In a project's CI
 

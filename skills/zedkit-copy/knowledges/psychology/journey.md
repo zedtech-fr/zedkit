@@ -42,7 +42,7 @@ Invented example: an article for freelancers who discount their quotes.
 
 | When | How | Compare |
 |---|---|---|
-| before sending | [persona review](../review.md): each reader says what they felt at each passage | felt against wanted, passage by passage |
+| before sending | [persona review](../../review.md): each reader says what they felt at each passage | felt against wanted, passage by passage |
 | after sending | replies and comments: which words do people quote back? where do they stop? | the passage that lost them against the plan |
 
 Fix the first passage where felt and wanted differ, then rerun the readers it lost. Write down the prediction, and later the real result.

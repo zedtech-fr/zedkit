@@ -41,7 +41,7 @@ An invented bike shop, rewritten with the kit.
 | filler | none | none |
 <!-- /demo -->
 
-See also [a cold email](skills/zedkit-copy/examples/cold-email.md) and [the top of a landing page](skills/zedkit-copy/examples/landing.md).
+See also [a cold email](skills/zedkit-copy/knowledges/examples/cold-email.md) and [the top of a landing page](skills/zedkit-copy/knowledges/examples/landing.md).
 
 ## The four skills
 
@@ -52,9 +52,30 @@ See also [a cold email](skills/zedkit-copy/examples/cold-email.md) and [the top 
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | writes, rewrites and reviews what gets read |
 | [zedkit-ux](skills/zedkit-ux/SKILL.md) | designs and reviews what a user can do, from arrival to leaving and coming back |
 
-Copy asks who reads first: a [human](skills/zedkit-copy/who/human.md), an [AI agent](skills/zedkit-copy/who/agent.md), a [search engine](skills/zedkit-copy/who/search.md) or a [machine](skills/zedkit-copy/who/machine.md). For a human, it then asks why they would read on. What moves them: [motives](skills/zedkit-copy/psychology/motives.md). What they should feel: [emotions](skills/zedkit-copy/psychology/emotions.md). How that changes from the first line to the action: the [journey](skills/zedkit-copy/psychology/journey.md). The technique comes last.
+Copy asks who reads first: a [human](skills/zedkit-copy/knowledges/who/human.md), an [AI agent](skills/zedkit-copy/knowledges/who/agent.md), a [search engine](skills/zedkit-copy/knowledges/who/search.md) or a [machine](skills/zedkit-copy/knowledges/who/machine.md). For a human, it then asks why they would read on. What moves them: [motives](skills/zedkit-copy/knowledges/psychology/motives.md). What they should feel: [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md). How that changes from the first line to the action: the [journey](skills/zedkit-copy/knowledges/psychology/journey.md). The technique comes last.
 
-It works at three depths: quick for a title, standard for a text, deep for a campaign. The [skill](skills/zedkit-copy/SKILL.md) lists every technique by name, and the [basics](skills/zedkit-copy/techniques/basics.md) show what to count.
+It works at three depths: quick for a title, standard for a text, deep for a campaign. The [skill](skills/zedkit-copy/SKILL.md) routes to the right family of techniques, and the [basics](skills/zedkit-copy/knowledges/techniques/basics.md) show what to count.
+
+## Method here, knowledge there
+
+Each skill separates three things:
+
+| Where | Holds |
+|---|---|
+| `SKILL.md` | the method: when to use it, the steps, the limits, the proof, the final answer, and a short table of routes |
+| `knowledges/` | what is known about a subject: techniques, examples, limits, evidence. Read on demand |
+| `scripts/`, `assets/` | the checks that run, and the templates and data they use |
+
+A skill opens a knowledge file only when a decision is still open, and then the one family that fits. The same file answers a direct question without starting the skill's method. What it says is knowledge: a fact about your project comes from your project.
+
+| The request | What happens |
+|---|---|
+| "Fix the typo in this title." | nothing is opened: the fix is made |
+| "Write the commit message for this diff." | `zedkit-copy` opens [who/machine.md](skills/zedkit-copy/knowledges/who/machine.md#messages-that-say-why), and follows the repository's own format |
+| "When should a form not be pre-filled?" | `zedkit-ux` answers from [control.md](skills/zedkit-ux/knowledges/techniques/control.md); no contract is started |
+| "Build a CSV import and write its confirmation labels." | `zedkit-ux` for the journey, with [control.md](skills/zedkit-ux/knowledges/techniques/control.md) for suggestion against confirmation; `zedkit-copy` for the words; one final report |
+
+A skill reads another skill's file by its owner and path, such as `zedkit-copy:knowledges/who/machine.md`, without running that skill. If the owner is not installed, it says what it could not read. To add a card or a family, see [CONTRIBUTING.md](CONTRIBUTING.md). To list every card with its id: `node scripts/catalog.mjs`.
 
 ## User journeys
 
@@ -62,7 +83,7 @@ It works at three depths: quick for a title, standard for a text, deep for a cam
 
 Before: a new import screen shows 30% progress on arrival, ticks three steps at once, and says "Saved" before the server answers. The unit tests are green.
 
-After: only "File imported" is ticked. Two column matches are marked "Suggested" until the person confirms them. "Saved at 14:02" appears once it is true, and a refused save keeps the work. See [the quote import](skills/zedkit-ux/examples/quote-import.md).
+After: only "File imported" is ticked. Two column matches are marked "Suggested" until the person confirms them. "Saved at 14:02" appears once it is true, and a refused save keeps the work. See [the quote import](skills/zedkit-ux/knowledges/examples/quote-import.md).
 
 Which skill, at which depth:
 
@@ -125,7 +146,7 @@ git clone https://github.com/zedtech-fr/zedkit.git
 node zedkit/scripts/install.mjs
 ```
 
-It copies the skill folders into `~/.claude/skills`. It stops if one is already there, so nothing gets overwritten. Give another folder as an argument if you need one.
+It copies the skill folders into `~/.claude/skills`. It stops if one is already there, so nothing gets overwritten. Give another folder as an argument if you need one. Each skill works alone: one that reads another skill's file says what it does when that skill is not installed.
 
 Then paste a title and ask: "Use zedkit-copy to improve this." Or type `/zedkit-oodal` and your goal.
 

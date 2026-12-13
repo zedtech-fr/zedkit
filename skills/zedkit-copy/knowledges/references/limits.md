@@ -16,6 +16,10 @@ Not legal advice. Check the current rule, and say so when a case is borderline.
 
 Test: would the person accept the technique if you explained it to them?
 
+## Why these limits
+
+Each refusal protects the reader's ability to check what they are told. A made-up number, deadline or story cannot be checked, and a figure from simulated readers describes the simulation, not the market. A pre-ticked box or a guilt button takes the choice away while pretending to leave it. Fear aimed at someone vulnerable wins attention against their interest. When a case is borderline, the explanation test above settles it: if you would not say the technique aloud, do not use it.
+
 ## Legal floor
 
 - **Meta ads**: never assert or imply a personal attribute (health, weight, age, money, religion, orientation). Talk about the benefit: "Are you in debt?" → "Check your budget in 20 minutes."
