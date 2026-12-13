@@ -120,6 +120,10 @@ const BREAKS = [
   ["an empty knowledge folder", (d) => mkdirSync(join(d, "skills/zedkit-www/knowledges/empty")), /empty folder/],
   ["a file path in a code span that does not exist", (d) => edit(d, "skills/zedkit-www/SKILL.md", (t) => t.replace("## Choose", "Read `knowledges/missing.md`.\n\n## Choose")), /does not exist/],
   ["a file over the word budget", (d) => appendFileSync(join(d, "skills/zedkit-www/knowledges/confusions.md"), `\n## Padding\n${"word ".repeat(1500)}\n`), /over 1400 words/],
+  ["an alias line that is not on a line of its own", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\nText <!-- aliases: one; two -->\n")), /aliases go on a line of their own/],
+  ["too many aliases", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: a1; a2; a3; a4; a5; a6; a7; a8; a9 -->\n")), /at most 8 aliases/],
+  ["an alias that is too short", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: x; fine alias -->\n")), /2 to 40 characters/],
+  ["two alias lines under one title", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: one; two -->\n<!-- aliases: three -->\n")), /a second aliases line/],
   ["a JSON asset that does not parse", (d) => writeFileSync(join(d, "skills/zedkit-ux/assets/broken.json"), "{"), /invalid JSON/],
 ];
 for (const [name, mutate, expected] of BREAKS) {
@@ -174,7 +178,7 @@ test("ids follow the heading, not its position", () => {
 test("no skill links into a sibling folder or to an absolute path, and the graph has no cycle", () => {
   const { errors, edges } = validateSkills(SKILLS);
   assert.deepEqual(errors, []);
-  const order = { "zedkit-oodal": 3, "zedkit-ux": 2, "zedkit-copy": 1, "zedkit-www": 0 };
+  const order = { "zedkit-oodal": 4, "zedkit-ux": 3, "zedkit-copy": 2, "zedkit-www": 1, "zedkit-find": 0 }; // find is optional and a leaf
   for (const [from, targets] of edges) for (const to of targets) assert.ok(order[from] > order[to], `${from} -> ${to} points back up`);
 });
 
@@ -245,7 +249,7 @@ test("a full install works, and a second run refuses to overwrite", () => {
 test("each skill works alone, and with an optional owner absent it says what it does", () => {
   const base = mkdtempSync(join(tmpdir(), "zedkit-alone-"));
   try {
-    for (const name of ["zedkit-oodal", "zedkit-www", "zedkit-copy", "zedkit-ux"]) {
+    for (const name of ["zedkit-oodal", "zedkit-www", "zedkit-copy", "zedkit-ux", "zedkit-find"]) {
       const only = join(base, name);
       mkdirSync(only);
       cpSync(join(SKILLS, name), join(only, name), { recursive: true });
@@ -253,7 +257,7 @@ test("each skill works alone, and with an optional owner absent it says what it 
       assert.deepEqual(r.errors, [], `${name} alone`);
       // the same folder, checked as if everything had to be there, names the missing owner
       const strict = validateSkills(only);
-      if (name !== "zedkit-www") assert.ok(strict.errors.some((e) => e.includes("no skill named")), `${name}: ${strict.errors.join("; ")}`);
+      if (!["zedkit-www", "zedkit-find"].includes(name)) assert.ok(strict.errors.some((e) => e.includes("no skill named")), `${name}: ${strict.errors.join("; ")}`);
     }
     // ux with copy but without www, copy without www: partial sets
     const pair = join(base, "pair");
@@ -298,5 +302,5 @@ test("every Markdown example is reachable and every JSON asset has a consumer or
 
 test("the checker runs on every Node it supports", () => {
   const r = execFileSync(NODE, [join(ROOT, "scripts/check.mjs")], { encoding: "utf8" });
-  assert.match(r, /4 skills, \d+ cards, 0 errors/);
+  assert.match(r, /5 skills, \d+ cards, 0 errors/);
 });

@@ -17,6 +17,15 @@ A family is a file of related cards or sections. It needs a new route.
 2. Add one row to the table in that skill's `SKILL.md`: when you would open it (something observable), a relative link to the file, and what you look for.
 3. Run the checks. A knowledge file without a route, or that no link reaches, fails.
 
+## Enrich a family so it can be found
+
+Nothing to register: the finder reads the titles and the text of every section. To help a request that uses other words:
+
+1. Write the card with the words a person would use, in the sentence and the examples.
+2. Optional: one line under its title, `<!-- aliases: état vide; tableau vide -->`, for words the card cannot carry (another language, a synonym). Keep it to a few, only where a request would miss the card.
+3. `node scripts/catalog.mjs` lists the id it will have. `node skills/zedkit-find/scripts/find.mjs search --query "<a request>"` should return it.
+4. Add a need to `scripts/fixtures/find-eval/needs.json` if you can say what a good answer is. A tuning family can guide a change to the engine; a held-out family cannot.
+
 ## Move or rename
 
 Moving a family is allowed if nothing is lost. Run `node scripts/inventory.mjs --ref <sha>` on the parent, compare, and update `scripts/fixtures/` with the reason. Keep script paths: other projects call them.

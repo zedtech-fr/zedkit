@@ -139,7 +139,7 @@ function parseHeadings(lines) {
 }
 
 const BAD = /^\s*[-*]\s*❌/;
-const ALIASES = /<!--\s*aliases:\s*([^>]*?)\s*-->/i;
+const ALIAS_LINE = /^\s*<!--\s*aliases:\s*(.*?)\s*-->\s*$/i; // a whole line of its own, never in running text
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 
 function kindOf(path, title, body) {
@@ -186,10 +186,11 @@ export function chunksOf(owner, path, text) {
   const take = (start, end, title, anchor, level, parents) => {
     const slice = lines.slice(start - 1, end);
     const body = slice.slice(start === 1 || level === 1 ? 0 : 1).join("\n");
-    const alias = [...body.matchAll(new RegExp(ALIASES, "gi"))].flatMap((m) => m[1].split(";").map((a) => a.trim()).filter(Boolean));
+    const alias = slice.flatMap((l) => (l.match(ALIAS_LINE)?.[1] ?? "").split(";").map((a) => a.trim()).filter(Boolean));
+    const shown = slice.filter((l) => !ALIAS_LINE.test(l));
     const bad = [];
     const good = [];
-    for (const l of slice.slice(level === 1 ? 0 : 1)) (BAD.test(l) ? bad : good).push(l.replace(ALIASES, ""));
+    for (const l of shown.slice(level === 1 ? 0 : 1)) (BAD.test(l) ? bad : good).push(l);
     const goodText = good.join("\n");
     out.push({
       id: `${owner}:${path}${anchor ? `#${anchor}` : ""}`,
@@ -207,7 +208,7 @@ export function chunksOf(owner, path, text) {
       text: goodText,
       bad: bad.join("\n"),
       preview: previewOf(good.slice(level === 1 ? 1 : 0)),
-      raw: slice.map((l) => l.replace(ALIASES, "")).join("\n").trimEnd(),
+      raw: shown.join("\n").trimEnd(),
     });
   };
 
@@ -563,9 +564,9 @@ function textShow(r) {
 
 export function main(argv, { out = (s) => process.stdout.write(`${s}\n`), err = (s) => process.stderr.write(`${s}\n`), root = SKILLS_ROOT } = {}) {
   const json = argv.includes("--json");
-  const fail = (error, message, exit) => {
+  const fail = (error, message, exit, extra = {}) => {
     err(`zedkit-find: ${message}`);
-    if (json) out(JSON.stringify({ status: "error", error, message, exit }, null, 2));
+    if (json) out(JSON.stringify({ status: "error", error, message, exit, ...extra }, null, 2));
     return exit;
   };
   if (!argv.length || argv[0] === "--help" || argv[0] === "-h" || argv.includes("--help")) {
@@ -602,7 +603,7 @@ export function main(argv, { out = (s) => process.stdout.write(`${s}\n`), err = 
     const maxChars = opts["max-chars"] === undefined ? 4000 : int("max-chars", opts["max-chars"], 200, 100_000);
     const index = buildIndex(root);
     const result = show(index, id, { offset, maxChars });
-    if (result.error) return fail(result.error, result.message, result.exit);
+    if (result.error) return fail(result.error, result.message, result.exit, result.sections ? { sections: result.sections } : {});
     out(json ? JSON.stringify(result, null, 2) : textShow(result));
     return EXIT.ok;
   } catch (e) {

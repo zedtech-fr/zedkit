@@ -43,7 +43,7 @@ An invented bike shop, rewritten with the kit.
 
 See also [a cold email](skills/zedkit-copy/knowledges/examples/cold-email.md) and [the top of a landing page](skills/zedkit-copy/knowledges/examples/landing.md).
 
-## The four skills
+## The skills
 
 | Skill | Does |
 |---|---|
@@ -51,6 +51,7 @@ See also [a cold email](skills/zedkit-copy/knowledges/examples/cold-email.md) an
 | [zedkit-www](skills/zedkit-www/SKILL.md) | asks who reads or acts, then what, when, why |
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | writes, rewrites and reviews what gets read |
 | [zedkit-ux](skills/zedkit-ux/SKILL.md) | designs and reviews what a user can do, from arrival to leaving and coming back |
+| [zedkit-find](skills/zedkit-find/SKILL.md) | optional: finds the right passage of the other four from a problem in your own words |
 
 Copy asks who reads first: a [human](skills/zedkit-copy/knowledges/who/human.md), an [AI agent](skills/zedkit-copy/knowledges/who/agent.md), a [search engine](skills/zedkit-copy/knowledges/who/search.md) or a [machine](skills/zedkit-copy/knowledges/who/machine.md). For a human, it then asks why they would read on. What moves them: [motives](skills/zedkit-copy/knowledges/psychology/motives.md). What they should feel: [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md). How that changes from the first line to the action: the [journey](skills/zedkit-copy/knowledges/psychology/journey.md). The technique comes last.
 
@@ -76,6 +77,31 @@ A skill opens a knowledge file only when a decision is still open, and then the 
 | "Build a CSV import and write its confirmation labels." | `zedkit-ux` for the journey, with [control.md](skills/zedkit-ux/knowledges/techniques/control.md) for suggestion against confirmation; `zedkit-copy` for the words; one final report |
 
 A skill reads another skill's file by its owner and path, such as `zedkit-copy:knowledges/who/machine.md`, without running that skill. If the owner is not installed, it says what it could not read. To add a card or a family, see [CONTRIBUTING.md](CONTRIBUTING.md). To list every card with its id: `node scripts/catalog.mjs`.
+
+## Find a passage from a problem
+
+You may not know the term, the file or the skill that owns it. The optional [zedkit-find](skills/zedkit-find/SKILL.md) searches the knowledge of the other skills from your own words. It says why it proposes a passage, what its limits are and where it comes from. It is local and offline: no model, no key, no network, no dependency, and it keeps no query.
+
+Before: someone writes "the table is empty after a filter". The route tables say "empty state". Nothing links the two, and they open the wrong file or none.
+
+After:
+
+```bash
+node skills/zedkit-find/scripts/find.mjs search --query "Le tableau est vide après un filtre" --also "empty results after filtering" --limit 3
+node skills/zedkit-find/scripts/find.mjs show --id "zedkit-ux:knowledges/techniques/start.md#name-the-empty-state"
+```
+
+The first call returns the card "Name the empty state" with the words that matched, its id and its lines. The second reads it with its "Not when" and its evidence. A match means the passage is related to your words. It is not proof that it is true, nor a fact about your project.
+
+| Situation | What happens |
+|---|---|
+| nothing missing, a simple correction | no search |
+| a file, an id or a family is known | the passage is opened directly by its route |
+| the need is in your words, the source unknown, or it crosses skills | the search runs, scoped to one skill as soon as it is known |
+| you ask for references | `/zedkit-find` returns the passages with their limits and sources, and starts nothing else |
+| the words tell nothing apart, or two readings clash | it answers `no_match` or `ambiguous`, and the agent asks |
+
+Without Node or without `zedkit-find`, the route tables of each skill still work. To enrich the knowledge, add a card to a family file: it is found at the next call, with no change to any `SKILL.md`. An optional line under its title, `<!-- aliases: état vide; tableau vide -->`, helps a French request meet an English card. To measure the search: `node scripts/eval-find.mjs` (relevance, titles only against full text against the retained method) and `node scripts/bench-find.mjs` (cost).
 
 ## User journeys
 

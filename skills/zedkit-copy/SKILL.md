@@ -64,6 +64,8 @@ Open the one family that matches. A card says when a technique works in general;
 | write in someone's voice | [brand](knowledges/references/brand.md) | how to build a profile, where it lives |
 | see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md) | a rewrite and the cards behind it |
 
+No row fits, or you only have the person's words? If `zedkit-find` is installed, run its `scripts/find.mjs search --query "<their words>" --owner zedkit-copy` (read only, local); without it, use the table and say what you read.
+
 Without a profile, write plainly and invent no biography or opinion.
 
 To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledges/justifications.md`. **If it is not installed**, write the reason from the facts you have and say what you could not read.
