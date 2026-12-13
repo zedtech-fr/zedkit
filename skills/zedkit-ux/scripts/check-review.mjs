@@ -2,6 +2,8 @@
 // Check a UX review contract and derive its verdict. Never trusts a declared verdict. No dependency.
 //   node check-review.mjs review.json [more.json ...] [--json] [--require-delivery]
 // Exit codes: 0 PLAN OK or READY FOR REVIEW · 1 INVALID or bad usage · 2 BLOCKED · 3 UNVERIFIED (the worst file wins).
+// A delivery that points to its plan (plan_file) is compared with it: the plan must itself be valid, and nothing it
+// promised may be weakened without a matching entry in changes[].
 // --require-delivery: for CI before shipping. A plan is not enough; only a batch where every file is READY FOR REVIEW exits 0.
 // It checks the structure and the logic of the evidence. It cannot tell whether the evidence is true:
 // a person must open every reference.
@@ -26,7 +28,7 @@ const sentence = (x) => filled(x) && x.trim().split(/\s+/).length >= 3;
 const hasScore = (x) =>
   x && typeof x === "object" && Object.entries(x).some(([k, v]) => /score|grade|rating/i.test(k) || hasScore(v));
 
-export function review(r, { plan = null, requireDelivery = false } = {}) {
+export function review(r, { plan = null, planError = null, requireDelivery = false } = {}) {
   const issues = [];
   const add = (level, where, message) => issues.push({ level, where, message });
   const bad = (where, message) => add("INVALID", where, message);
@@ -52,6 +54,8 @@ export function review(r, { plan = null, requireDelivery = false } = {}) {
   if (r.human_journey === false)
     bad("human_journey", "zedkit-ux reviews what a person can do; a change with no person involved needs no contract");
   const human = true; // entry, value, control and access always apply
+  // The depth the plan chose is a floor: a delivery may ask for more, never for less.
+  const deep = r.depth === "deep" ? "deep" : r.stage === "delivery" && plan && typeof plan === "object" && plan.depth === "deep" ? "plan" : null;
   // What the screens claim ("Saved", "Imported", "Cancelled") is listed up front, so nobody can drop it later.
   const promises = Array.isArray(r.promises) ? r.promises : null;
   if (!promises || (!promises.length && !sentence(r.no_promises_reason)))
@@ -83,7 +87,7 @@ export function review(r, { plan = null, requireDelivery = false } = {}) {
       if (!sentence(c.reason)) bad(id, "na needs a concrete reason");
       if (Array.isArray(c.evidence) && c.evidence.length) bad(id, "evidence on a check that does not apply proves nothing: move it to the check it supports");
       if (human && HUMAN_ALWAYS.includes(id)) bad(id, "always applies to a human journey");
-      if (id === "recovery" && r.depth === "deep") bad(id, "always applies at deep depth: test the error path");
+      if (id === "recovery" && deep) bad(id, deep === "plan" ? "the plan was deep: the error path always applies, test it" : "always applies at deep depth: test the error path");
       if (id === "return" && r.recurring === true) bad(id, "the task repeats: say how the return helps");
       continue;
     }
@@ -127,12 +131,13 @@ export function review(r, { plan = null, requireDelivery = false } = {}) {
     if (!sentence(r.limits)) bad("limits", "say what this review did not cover");
     // Only evidence on applicable checks that pass can satisfy a requirement.
     const all = [...byId.values()].filter((c) => c.status === "pass").flatMap((c) => (Array.isArray(c.evidence) ? c.evidence : []));
-    if (r.depth === "deep") {
+    if (deep) {
+      const from = deep === "plan" ? "the plan was deep and the delivery says otherwise; " : "";
       if (!all.some((e) => e?.type === "review" && filled(e?.by) && filled(e?.ref)))
-        add("UNVERIFIED", "depth", "deep: a human review, with its reference and the reviewer's role, on a check that applies");
+        add("UNVERIFIED", "depth", `${from}deep: a human review, with its reference and the reviewer's role, on a check that applies`);
       const rec = byId.get("recovery");
       if (rec?.status === "pass" && !(rec.evidence ?? []).some((e) => ["test", "run"].includes(e?.type)))
-        add("UNVERIFIED", "recovery", "deep: the error path must be exercised, by a test or a run");
+        add("UNVERIFIED", "recovery", `${from}deep: the error path must be exercised, by a test or a run`);
     }
     // Every promise the screens make must have been seen holding, on the real journey.
     for (const [i, p] of (promises ?? []).entries()) {
@@ -155,37 +160,83 @@ export function review(r, { plan = null, requireDelivery = false } = {}) {
       add("UNVERIFIED", "claims", "understanding by users is claimed: only observing representative people shows it");
   }
   if (requireDelivery && r.stage !== "delivery") add("UNVERIFIED", "stage", "a plan is not a delivery: complete the contract before shipping");
-  if (delivery) compare(r, plan, requireDelivery, add, bad);
+  if (delivery) compare(r, plan, planError, requireDelivery, add, bad);
   return finish(issues, r);
 }
 
 // What the plan promised and the delivery dropped must be visible, recorded and approved.
-function compare(r, plan, requireDelivery, add, bad) {
+// Three separate things are told apart: a change the script found, an approval the file declares, and a check the script ran.
+// The script only ever does the first and the third; it prints the second without verifying it.
+const norm = (x) => (typeof x === "string" ? x.trim().replace(/\s+/g, " ") : "");
+const list = (x) => (Array.isArray(x) ? x : []);
+const escape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const has = (text, term) => new RegExp(`(^|[^\\p{L}\\p{N}])${escape(norm(term))}($|[^\\p{L}\\p{N}])`, "iu").test(norm(text));
+
+function compare(r, plan, planError, requireDelivery, add, bad) {
+  if (planError) return bad("plan_file", planError);
   if (!plan) {
     if (requireDelivery) add("UNVERIFIED", "plan_file", "keep the plan and point to it with plan_file, so changes since the plan can be reviewed");
     return;
   }
+  // The plan is read with the same rules as any plan. A plan that cannot stand alone cannot be a baseline.
+  if (typeof plan !== "object" || Array.isArray(plan)) return bad("plan_file", "the linked plan is not a JSON object");
   if (plan.stage !== "plan") return bad("plan_file", "does not point to a plan-stage contract");
-  const changes = Array.isArray(r.changes) ? r.changes : [];
-  for (const [i, c] of changes.entries())
-    if (!sentence(c?.change) || !sentence(c?.reason) || !filled(c?.approved_by)) bad(`changes[${i}]`, "each change gives what changed, why, and who approved it");
-  const recorded = (needle) => changes.find((c) => typeof c?.change === "string" && c.change.toLowerCase().includes(needle.toLowerCase()));
-  const report = (key, what) => {
-    const c = recorded(key);
-    if (c) add("NOTE", "changes", `${what}; recorded, approved by ${c.approved_by} (not checked by this script)`);
-    else add("UNVERIFIED", "changes", `${what} since the plan, and not recorded in changes`);
-  };
-  const now = new Map((Array.isArray(r.checks) ? r.checks : []).map((c) => [c?.id, c]));
-  for (const p of Array.isArray(plan.promises) ? plan.promises : [])
-    if (!(r.promises ?? []).some((q) => q?.says === p?.says)) report(p.says, `promise "${p.says}" removed`);
-  for (const c of Array.isArray(plan.checks) ? plan.checks : []) {
+  const own = review(plan);
+  if (own.verdict !== "PLAN OK") {
+    const first = own.issues.slice(0, 3).map((i) => `${i.where}: ${i.message}`).join("; ");
+    return bad("plan_file", `the linked plan is not a valid plan (${own.issues.length} issue${own.issues.length === 1 ? "" : "s"}: ${first})`);
+  }
+
+  const changes = list(r.changes);
+  const entries = changes.map((c, i) => {
+    const ok = sentence(c?.change) && sentence(c?.reason) && filled(c?.approved_by);
+    if (!ok) bad(`changes[${i}]`, "each change gives what changed, why, and who approved it");
+    if (c?.target !== undefined && !filled(c.target)) bad(`changes[${i}].target`, "a string naming what changed, as printed by the script");
+    return { i, ok, by: c?.approved_by, target: filled(c?.target) ? norm(c.target).toLowerCase() : null, text: typeof c?.change === "string" ? c.change : "" };
+  });
+
+  // Everything the plan fixed that the delivery now says differently. key: the exact target to write in changes[].target.
+  // terms: the words an older, untargeted entry must all contain (only for the kinds that existed before targets).
+  const found = [];
+  const drift = (key, what, terms) => found.push({ key, what, terms });
+  const planDepth = plan.depth;
+  if (planDepth === "deep" && r.depth !== "deep") drift("depth", `depth lowered from deep to ${r.depth}; the deep requirements still apply`);
+  if (plan.recurring !== r.recurring) drift("recurring", `recurring changed from ${plan.recurring} to ${r.recurring}`);
+  for (const k of ["event", "success"])
+    if (norm(plan.first_value?.[k]) !== norm(r.first_value?.[k])) drift(`first_value.${k}`, `first value ${k} rewritten`);
+
+  const nowPromises = list(r.promises);
+  for (const p of list(plan.promises)) {
+    const same = nowPromises.filter((q) => norm(q?.says) === norm(p?.says));
+    if (!same.length) drift(`promise:${norm(p.says)}`, `promise "${p.says}" removed`, [p.says]);
+    else if (!same.some((q) => q?.check === p?.check))
+      drift(`promise-check:${norm(p.says)}`, `promise "${p.says}" moved from ${p.check} to ${same.map((q) => q?.check).join(", ")}`);
+  }
+  const now = new Map(list(r.checks).map((c) => [c?.id, c]));
+  for (const c of list(plan.checks)) {
     const d = now.get(c?.id);
     if (!d || c.status === "na") continue;
-    if (d.status === "na") report(c.id, `${c.id} became na`);
-    const dropped = (c.proof_plan ?? []).filter((t) => !(d.proof_plan ?? []).includes(t));
-    if (dropped.length) report(c.id, `${c.id} dropped planned ${dropped.join(", ")} evidence`);
-    if (c.expected !== d.expected) report(c.id, `${c.id} expected result rewritten`);
+    if (d.status === "na") drift(`check:${c.id}:na`, `${c.id} became na`, [c.id, "na"]);
+    for (const t of list(c.proof_plan).filter((t) => !list(d.proof_plan).includes(t)))
+      drift(`check:${c.id}:proof:${t}`, `${c.id} dropped planned ${t} evidence`, [c.id, t]);
+    if (norm(c.expected) !== norm(d.expected)) drift(`check:${c.id}:expected`, `${c.id} expected result rewritten`, [c.id, "expected"]);
   }
+
+  // One approval covers one change. A targeted entry matches the exact key. An older free-text entry matches only when it
+  // names every term of the change, and is refused when it could cover several or when several could cover it.
+  const covers = (e, f) => (e.target !== null ? e.target === f.key.toLowerCase() : !!f.terms && f.terms.every((t) => has(e.text, t)));
+  const used = new Set();
+  for (const f of found) {
+    const cands = entries.filter((e) => e.ok && covers(e, f));
+    const exact = cands.length > 0 && cands.every((e) => e.target !== null);
+    const sole = cands.length === 1 && (cands[0].target !== null || found.filter((g) => covers(cands[0], g)).length === 1);
+    if (exact || sole) {
+      cands.forEach((e) => used.add(e.i));
+      add("NOTE", "changes", `${f.what}; declared in changes[${cands[0].i}], approval declared by ${cands[0].by} (not checked by this script)`);
+    } else if (cands.length) add("UNVERIFIED", "changes", `${f.what}, and ${cands.length === 1 ? "the matching entry also covers other changes" : "several entries could cover it"}: give each its own entry with "target": "${f.key}"`);
+    else add("UNVERIFIED", "changes", `${f.what} since the plan, and not recorded in changes (write "target": "${f.key}")`);
+  }
+  for (const e of entries) if (e.ok && e.target !== null && !found.some((f) => f.key.toLowerCase() === e.target)) add("NOTE", `changes[${e.i}]`, `target "${e.target}" matches nothing the script compares; it covers nothing`);
 }
 
 function finish(issues, r) {
@@ -233,10 +284,22 @@ if (process.argv[1] && same(process.argv[1], fileURLToPath(import.meta.url))) {
   const results = files.map((file) => {
     try {
       const r = JSON.parse(readFileSync(file, "utf8"));
-      const plan = typeof r?.plan_file === "string" && r.plan_file ? JSON.parse(readFileSync(resolve(dirname(file), r.plan_file), "utf8")) : null;
-      return { file, ...review(r, { plan, requireDelivery }) };
+      let plan = null;
+      let planError = null;
+      if (r?.plan_file !== undefined && (typeof r.plan_file !== "string" || !r.plan_file.trim())) planError = "plan_file is a path to the plan, as a string";
+      else if (typeof r?.plan_file === "string") {
+        const path = resolve(dirname(file), r.plan_file);
+        try {
+          plan = JSON.parse(readFileSync(path, "utf8"));
+          if (!plan || typeof plan !== "object" || Array.isArray(plan)) planError = `the linked plan ${r.plan_file} is not a JSON object`;
+        } catch (error) {
+          planError = `the linked plan ${r.plan_file} cannot be used: ${error instanceof SyntaxError ? `not valid JSON (${error.message})` : error.message}`;
+        }
+      }
+      return { file, ...review(r, { plan, planError, requireDelivery }) };
     } catch (error) {
-      return { file, ...finish([{ level: "INVALID", where: "file", message: error.message }], null) };
+      const message = error instanceof SyntaxError ? `not valid JSON (${error.message})` : error instanceof Error && "code" in error ? error.message : `the file has an unexpected shape (${error?.message ?? error})`;
+      return { file, ...finish([{ level: "INVALID", where: "file", message }], null) };
     }
   });
   const worst = results.reduce((w, x) => ((LEVELS[x.verdict] ?? 0) > (LEVELS[w.verdict] ?? 0) ? x : w));

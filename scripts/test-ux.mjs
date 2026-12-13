@@ -275,3 +275,235 @@ test("the command line exits with the worst verdict", () => {
   assert.equal(run(ex("quote-import.ready.json")), 0);
   assert.equal(CHECKS.length, 8);
 });
+
+// ---- Delivery against its plan: no silent weakening -------------------------------------------------------------
+// Each case copies the two examples to a temp dir, changes one thing, and runs the real command from another cwd.
+const SCRIPT = join(UX, "scripts/check-review.mjs");
+function cli(files, { json = false, cwd = tmpdir(), strict = true } = {}) {
+  const args = [SCRIPT, ...(strict ? ["--require-delivery"] : []), ...(json ? ["--json"] : []), ...files];
+  try {
+    return { code: 0, out: execFileSync(process.execPath, args, { encoding: "utf8", stdio: "pipe", cwd }) };
+  } catch (error) {
+    return { code: error.status, out: String(error.stdout), err: String(error.stderr) };
+  }
+}
+function pair(mutatePlan = () => {}, mutateReady = () => {}) {
+  const dir = mkdtempSync(join(tmpdir(), "zedkit-ux-pair-"));
+  const p = load("quote-import.plan.json");
+  const d = load("quote-import.ready.json");
+  mutatePlan(p);
+  mutateReady(d);
+  writeFileSync(join(dir, "quote-import.plan.json"), JSON.stringify(p));
+  writeFileSync(join(dir, "ready.json"), JSON.stringify(d));
+  return { dir, ready: join(dir, "ready.json"), plan: join(dir, "quote-import.plan.json") };
+}
+const messages = (res) => JSON.parse(res.out)[0].issues.map((i) => `${i.level} ${i.where}: ${i.message}`).join("\n");
+
+test("the untouched examples stay ready, from any cwd, in text and JSON", () => {
+  const { ready } = pair();
+  assert.equal(cli([ready]).code, 0);
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 0);
+  assert.equal(JSON.parse(res.out)[0].verdict, "READY FOR REVIEW");
+});
+
+test("a plan reduced to its stage cannot be a baseline", () => {
+  const { ready, plan } = pair((p) => { for (const k of Object.keys(p)) if (k !== "stage") delete p[k]; });
+  assert.equal(cli([plan], { strict: false }).code, 1, "alone it is invalid");
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 1);
+  assert.match(messages(res), /INVALID plan_file: the linked plan is not a valid plan/);
+});
+
+test("a missing, unreadable, malformed or mistyped plan is an INVALID file, never a crash", () => {
+  const dir = mkdtempSync(join(tmpdir(), "zedkit-ux-bad-plan-"));
+  const ready = (plan_file) => {
+    const d = load("quote-import.ready.json");
+    d.plan_file = plan_file;
+    const f = join(dir, `ready-${Math.random().toString(36).slice(2)}.json`);
+    writeFileSync(f, JSON.stringify(d));
+    return f;
+  };
+  writeFileSync(join(dir, "broken.plan.json"), "{");
+  writeFileSync(join(dir, "array.plan.json"), "[]");
+  writeFileSync(join(dir, "null.plan.json"), "null");
+  writeFileSync(join(dir, "delivery.plan.json"), JSON.stringify(load("quote-import.ready.json")));
+  for (const target of ["missing.json", "broken.plan.json", "array.plan.json", "null.plan.json", "delivery.plan.json", 12, "", ["x"]]) {
+    const res = cli([ready(target)], { json: true });
+    assert.equal(res.code, 1, String(target));
+    assert.doesNotMatch(res.err ?? "", /at |Error:/, "no raw stack");
+    assert.match(messages(res), /INVALID plan_file/, String(target));
+  }
+});
+
+test("a deep plan cannot be delivered as standard and skip its protections", () => {
+  const { ready } = pair((p) => { p.depth = "deep"; }, (d) => {
+    const access = d.checks.find((c) => c.id === "access");
+    access.proof_plan = ["run"];
+    access.evidence = access.evidence.filter((e) => e.type === "run");
+    const recovery = d.checks.find((c) => c.id === "recovery");
+    recovery.evidence = recovery.evidence.filter((e) => e.type === "test");
+    recovery.proof_plan = ["test"];
+  });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 3);
+  const text = messages(res);
+  assert.match(text, /UNVERIFIED changes: depth lowered from deep to standard/);
+  assert.match(text, /UNVERIFIED depth: the plan was deep and the delivery says otherwise; deep: a human review/);
+  // A plan that was deep keeps its error path: marking recovery na is refused, not negotiated.
+  const na = pair((p) => { p.depth = "deep"; }, (d) => {
+    const r = d.checks.find((c) => c.id === "recovery");
+    Object.assign(r, { status: "na", reason: "Nothing can fail in this flow at all.", evidence: [] });
+  });
+  assert.match(messages(cli([na.ready], { json: true })), /INVALID recovery: the plan was deep/);
+});
+
+test("a justification line never replaces the deep proofs", () => {
+  const { ready } = pair(
+    (p) => { p.depth = "deep"; },
+    (d) => {
+      d.changes = [{ target: "depth", change: "Delivered as standard depth.", reason: "The change is small.", approved_by: "product owner" }];
+      d.checks.find((c) => c.id === "access").evidence = d.checks.find((c) => c.id === "access").evidence.filter((e) => e.type !== "review");
+      d.checks.find((c) => c.id === "access").proof_plan = ["run"];
+    },
+  );
+  const out = messages(cli([ready], { json: true }));
+  assert.match(out, /NOTE changes: depth lowered/, "the change is declared");
+  assert.match(out, /UNVERIFIED depth: .*a human review/, "but the human review is still required");
+});
+
+test("a deep plan with its deep proofs and a deep delivery stays ready", () => {
+  const { ready } = pair((p) => { p.depth = "deep"; }, (d) => { d.depth = "deep"; });
+  assert.equal(cli([ready]).code, 0);
+});
+
+test("rewriting the first-value success or event is a change to record", () => {
+  for (const key of ["success", "event"]) {
+    const { ready } = pair(undefined, (d) => { d.first_value[key] = "The invoice was sent successfully to the customer."; });
+    const res = cli([ready], { json: true });
+    assert.equal(res.code, 3, key);
+    assert.match(messages(res), new RegExp(`UNVERIFIED changes: first value ${key} rewritten.*first_value\\.${key}`), key);
+  }
+});
+
+test("moving a promise to another check, text unchanged, is a change to record", () => {
+  const { ready } = pair(undefined, (d) => { d.promises[0].check = "entry"; });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 3);
+  assert.match(messages(res), /UNVERIFIED changes: promise "File imported\. Review two suggested matches\." moved from progress to entry/);
+});
+
+test("the four silent passes together exit non-zero and name each change", () => {
+  const { ready } = pair(
+    (p) => { p.depth = "deep"; },
+    (d) => {
+      d.first_value.success = "The invoice was sent.";
+      d.promises[0].check = "entry";
+    },
+  );
+  const text = messages(cli([ready], { json: true }));
+  for (const needle of ["depth lowered", "first value success rewritten", "moved from progress to entry"]) assert.ok(text.includes(needle), needle);
+});
+
+test("a targeted entry covers exactly its change and says the approval is not checked", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.first_value.success = "The invoice was sent.";
+    d.changes = [{ target: "first_value.success", change: "The success criterion now concerns the invoice.", reason: "The scope moved.", approved_by: "product owner" }];
+  });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 0);
+  assert.match(messages(res), /NOTE changes: first value success rewritten; declared in changes\[0\], approval declared by product owner \(not checked by this script\)/);
+});
+
+test("an unrelated approval does not cover a removal", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.promises = d.promises.slice(0, 1);
+    d.changes = [{ change: "Access to the staging server was granted.", reason: "Needed for the run.", approved_by: "tech lead" }];
+  });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 3);
+  assert.match(messages(res), /UNVERIFIED changes: promise "Draft saved" removed/);
+});
+
+test("an approval that only mentions the check id does not cover a dropped proof", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.checks.find((c) => c.id === "access").proof_plan = ["run"];
+    d.changes = [{ change: "Access to the staging server was granted.", reason: "Needed for the run.", approved_by: "tech lead" }];
+  });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 3);
+  assert.match(messages(res), /UNVERIFIED changes: access dropped planned review evidence/);
+});
+
+test("one generic approval cannot cover several removals", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.promises = [];
+    d.no_promises_reason = "The screens promise nothing now.";
+    d.checks.find((c) => c.id === "access").proof_plan = ["run"];
+    d.changes = [{ change: "Draft saved, File imported. Review two suggested matches. and the access review were removed.", reason: "Simplified.", approved_by: "product owner" }];
+  });
+  const out = messages(cli([ready], { json: true }));
+  assert.match(out, /UNVERIFIED changes: .*removed/);
+  assert.doesNotMatch(out, /NOTE changes: promise/, "an entry naming several changes approves none of them");
+});
+
+test("an older free-text entry still covers the single change it names", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.promises = d.promises.slice(0, 1);
+    d.changes = [{ change: "Removed the promise Draft saved: drafts are no longer kept.", reason: "Guests asked for nothing to be stored.", approved_by: "product owner" }];
+  });
+  assert.equal(cli([ready]).code, 0);
+});
+
+test("a targeted entry that matches nothing covers nothing, and says so", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.promises = d.promises.slice(0, 1);
+    d.changes = [{ target: "promise:Something else", change: "Removed another promise.", reason: "It is no longer needed.", approved_by: "product owner" }];
+  });
+  const out = messages(cli([ready], { json: true }));
+  assert.match(out, /UNVERIFIED changes: promise "Draft saved" removed/);
+  assert.match(out, /NOTE changes\[0\]: target "promise:something else" matches nothing/);
+});
+
+test("a malformed change entry is invalid, not approving", () => {
+  const { ready } = pair(undefined, (d) => {
+    d.promises = d.promises.slice(0, 1);
+    d.changes = [{ target: "promise:Draft saved", change: "ok", approved_by: "" }, "text", null, { target: 4 }];
+  });
+  const res = cli([ready], { json: true });
+  assert.equal(res.code, 1);
+});
+
+test("the command never throws on mistyped plans and deliveries", () => {
+  const junk = ["x", 3, null, [], {}, { stage: "plan" }];
+  for (const field of ["promises", "checks", "changes", "first_value", "depth", "recurring"]) {
+    for (const value of junk) {
+      const p = pair((plan) => { plan[field] = value; }, (d) => { d[field] = value; });
+      const res = cli([p.ready], { json: true });
+      assert.ok(res.code >= 1 || res.code === 0, `${field}=${JSON.stringify(value)}`);
+      assert.doesNotThrow(() => JSON.parse(res.out), `${field}=${JSON.stringify(value)}`);
+      assert.doesNotMatch(res.err ?? "", /TypeError|at /, `${field}=${JSON.stringify(value)}`);
+    }
+  }
+  for (const value of junk) assert.doesNotThrow(() => review(value, { plan: value }));
+});
+
+test("a batch mixes ready and weakened deliveries and exits with the worst", () => {
+  const good = pair();
+  const weak = pair(undefined, (d) => { d.promises[0].check = "entry"; });
+  const res = cli([good.ready, weak.ready], { json: true });
+  const [a, b] = JSON.parse(res.out);
+  assert.equal(a.verdict, "READY FOR REVIEW");
+  assert.equal(b.verdict, "UNVERIFIED");
+  assert.equal(res.code, 3);
+});
+
+test("the plan is read relative to the delivery file, from another cwd, and the verdict keeps its meaning", () => {
+  const { dir, ready } = pair();
+  const res = cli([ready], { cwd: dir });
+  assert.equal(res.code, 0);
+  assert.match(res.out, /READY FOR REVIEW/);
+  assert.match(res.out, /not "UX validated"/);
+  assert.match(res.out, /It is not a human review/);
+  assert.equal(JSON.parse(cli([ready], { json: true }).out)[0].field_effect, "unmeasured");
+});
