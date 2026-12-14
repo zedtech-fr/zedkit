@@ -15,6 +15,8 @@ import { MissingParser, loadYaml, strictFront, validateStrict } from "./lib/stri
 import { createZip, readZip, sha256 } from "./lib/zip.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const V = readFileSync(join(ROOT, "VERSION"), "utf8").trim(); // the packages are named after it
+
 const SCRIPT = join(ROOT, "scripts/validate-skills-yaml.mjs");
 const YAML = await loadYaml().catch((e) => {
   if (e instanceof MissingParser) throw new Error(e.message);
@@ -209,7 +211,7 @@ const MUTATIONS = [
   ],
 ];
 
-for (const fileName of ["ZedKit-ChatGPT-0.2.0.zip", "ZedKit-Claude-0.2.0.zip", "ZedKit-Skills-0.2.0.zip"]) {
+for (const fileName of [`ZedKit-ChatGPT-${V}.zip`, `ZedKit-Claude-${V}.zip`, `ZedKit-Skills-${V}.zip`]) {
   test(`the strict check reads the bytes of ${fileName}: each mutation is refused, with the sums kept consistent`, () => {
     const root = copyRepo();
     try {
@@ -243,7 +245,7 @@ test("a duplicated entry, a stale sum, an extra artifact and a missing package a
     };
     // Two entries with one name: rename the copy skill to the find skill in the central directory and in the local headers.
     const dup = work("dup");
-    const path = join(dup, "ZedKit-Claude-0.2.0.zip");
+    const path = join(dup, `ZedKit-Claude-${V}.zip`);
     const zip = readFileSync(path);
     const from = Buffer.from("skills/zedkit-copy/");
     const to = Buffer.from("skills/zedkit-find/");
@@ -255,7 +257,7 @@ test("a duplicated entry, a stale sum, an extra artifact and a missing package a
     assert.match(a.stdout, /skills\/zedkit-copy\/SKILL\.md is missing/);
     // A package that no longer matches its sum.
     const stale = work("stale");
-    const claude = join(stale, "ZedKit-Claude-0.2.0.zip");
+    const claude = join(stale, `ZedKit-Claude-${V}.zip`);
     const buf = readFileSync(claude);
     buf[40] ^= 0xff;
     writeFileSync(claude, buf);
@@ -270,10 +272,10 @@ test("a duplicated entry, a stale sum, an extra artifact and a missing package a
     assert.match(c.stdout, /ZedKit-Old-0\.1\.0\.zip: not an expected artifact/);
     // A package that was not built.
     const gone = work("gone");
-    rmSync(join(gone, "ZedKit-Skills-0.2.0.zip"));
+    rmSync(join(gone, `ZedKit-Skills-${V}.zip`));
     const d = validate(root, "--dist", gone, "--require-dist");
     assert.equal(d.code, 1);
-    assert.match(d.stdout, /ZedKit-Skills-0\.2\.0\.zip: missing/);
+    assert.match(d.stdout, new RegExp(`ZedKit-Skills-${V.replaceAll(".", "\\.")}\\.zip: missing`));
     // No dist folder at all, when one is required, is not a pass.
     const e = validate(root, "--dist", join(root, "no-such-dist"), "--require-dist");
     assert.equal(e.code, 1);

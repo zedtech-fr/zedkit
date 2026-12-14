@@ -15,6 +15,7 @@ import { validateSkills } from "./lib/skills.mjs";
 import { readZip } from "./lib/zip.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const V = readFileSync(join(ROOT, "VERSION"), "utf8").trim(); // the packages are named after it
 const YAML = await loadYaml();
 const NAMES = ["zedkit-copy", "zedkit-find", "zedkit-oodal", "zedkit-ux", "zedkit-www"];
 const temp = (label) => mkdtempSync(join(tmpdir(), `zedkit-${label}-`));
@@ -204,7 +205,7 @@ for (const [label, form, eol] of FORMS) {
       const checked = runNode(join(root, "scripts/validate-skills-yaml.mjs"), ["--dist", dist, "--require-dist"]);
       assert.equal(checked.code, 0, checked.out);
 
-      for (const [pkg, prefix] of [["ZedKit-Skills-0.2.0.zip", ""], ["ZedKit-Claude-0.2.0.zip", "skills/"], ["ZedKit-ChatGPT-0.2.0.zip", "skills/"]]) {
+      for (const [pkg, prefix] of [[`ZedKit-Skills-${V}.zip`, ""], [`ZedKit-Claude-${V}.zip`, "skills/"], [`ZedKit-ChatGPT-${V}.zip`, "skills/"]]) {
         const target = join(out, pkg.replace(/\W/g, "-"));
         for (const e of readZip(readFileSync(join(dist, pkg)))) {
           if (!e.name.startsWith(prefix) || e.name === prefix) continue;

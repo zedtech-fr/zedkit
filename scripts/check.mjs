@@ -5,9 +5,10 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyse } from "../skills/zedkit-copy/scripts/analyse.mjs";
-import { headings, links } from "./lib/md.mjs";
 import { consistency } from "./lib/dist.mjs";
 import { validateSkills } from "./lib/skills.mjs";
+import { facts } from "./lib/facts.mjs";
+import { READMES, docErrors, linkErrors, withInventory } from "./lib/docs.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (path) => relative(ROOT, path).replaceAll("\\", "/");
@@ -16,22 +17,8 @@ const errors = [...result.errors.map((e) => `skills/${e}`)];
 const { skills, cards } = result;
 errors.push(...consistency(ROOT));
 
-// The repo's own documents: every link and anchor must resolve.
-for (const name of ["README.md", "AGENTS.md", "CONTRIBUTING.md"]) {
-  const path = join(ROOT, name);
-  if (!existsSync(path)) continue;
-  const text = readFileSync(path, "utf8");
-  for (const link of links(text)) {
-    if (/^(https?:|mailto:)/.test(link.target)) continue;
-    const target = link.path ? resolve(dirname(path), link.path) : path;
-    if (!existsSync(target)) {
-      errors.push(`${name}:${link.line}: broken link ${link.target}`);
-      continue;
-    }
-    if (link.hash && target.endsWith(".md") && !headings(readFileSync(target, "utf8")).some((h) => h.anchor === link.hash))
-      errors.push(`${name}:${link.line}: no heading for anchor #${link.hash} in ${rel(target)}`);
-  }
-}
+// The public documents (both READMEs, docs/, AGENTS.md, CONTRIBUTING.md): every link and anchor must resolve.
+errors.push(...linkErrors(ROOT));
 
 // Counts shown in the examples and the README come from the texts beside them.
 const WRITE = process.argv.includes("--write");
@@ -72,15 +59,26 @@ for (const name of readdirSync(EXAMPLES)) {
 const ad = readFileSync(join(EXAMPLES, "ad.md"), "utf8");
 const [before, after] = [section(ad, "❌ Before"), section(ad, "✅ After")];
 const demo = `**Before**\n\n${before}\n\n**After**\n\n${after}\n\n${counts(before, after)}`;
-const readme = join(ROOT, "README.md");
+const cyclecare = join(ROOT, "docs", "examples", "cyclecare.md");
 const DEMO = /(<!-- demo -->\n)[\s\S]*?(<!-- \/demo -->)/;
-const front = readFileSync(readme, "utf8");
-if (!DEMO.test(front)) errors.push("README.md: the demo markers are missing");
-refresh(readme, front.replace(DEMO, (_, head, tail) => `${head}${demo}\n${tail}`));
+const front = readFileSync(cyclecare, "utf8");
+if (!DEMO.test(front)) errors.push("docs/examples/cyclecare.md: the demo markers are missing");
+refresh(cyclecare, front.replace(DEMO, (_, head, tail) => `${head}${demo}\n${tail}`));
 
-// Every skill is in the README.
-const listing = readFileSync(join(ROOT, "README.md"), "utf8");
-for (const skill of skills) if (!listing.includes(`(skills/${skill}/SKILL.md)`)) errors.push(`README.md: ${skill} is not listed`);
+// The inventory of each README is counted from the files, never typed.
+// Counts from a corpus that already fails a check are not worth comparing: the failure above says what to fix first.
+const counted = facts(ROOT);
+for (const [lang, name] of Object.entries(READMES)) {
+  if (errors.length) break;
+  const path = join(ROOT, name);
+  if (!existsSync(path)) continue;
+  const text = readFileSync(path, "utf8");
+  const next = withInventory(text, lang, counted);
+  if (next !== null) refresh(path, next);
+}
+
+// Both READMEs: sections, language links, tagline, install commands, skills listed, docs linked.
+errors.push(...docErrors(ROOT, skills));
 
 errors.forEach((e) => console.log(e));
 console.log(`${skills.length} skills, ${cards} cards, ${errors.length} errors`);

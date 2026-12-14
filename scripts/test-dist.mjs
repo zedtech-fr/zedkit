@@ -16,6 +16,7 @@ import { createZip, readZip, sha256 } from "./lib/zip.mjs";
 import { walk } from "./lib/inventory.mjs";
 import { validate } from "./lib/schema.mjs";
 import { runNode } from "./lib/proc.mjs";
+import { INSTALL_DOC_COMMANDS, README_COMMANDS } from "./lib/docs.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const NODE = process.execPath;
@@ -339,8 +340,10 @@ test("the release workflow is triggered by a version tag, tests first, and needs
 // ---- Documents -----------------------------------------------------------------------------------------------------
 
 test("the README shows each way to install, with the commands that were tested", () => {
-  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
-  for (const line of ["/plugin marketplace add zedtech-fr/zedkit", "/plugin install zedkit@zedkit", "--target codex", "--dir", "--dry-run", "scripts/build-plugins.mjs", "scripts/build-site.mjs", "SHA256SUMS"]) assert.ok(readme.includes(line), line);
+  // The short path is in both READMEs, the rest in docs/installation.md.
+  for (const name of ["README.md", "README.fr.md"]) for (const line of README_COMMANDS) assert.ok(readFileSync(join(ROOT, name), "utf8").includes(line), `${name}: ${line}`);
+  const installDoc = readFileSync(join(ROOT, "docs/installation.md"), "utf8");
+  for (const line of INSTALL_DOC_COMMANDS) assert.ok(installDoc.includes(line), line);
   const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
   assert.match(agents, /VERSION/);
   assert.match(readFileSync(join(ROOT, "CONTRIBUTING.md"), "utf8"), /git tag v/);
@@ -475,7 +478,7 @@ test("an earlier four-skill install: a conflict changes nothing, the steps on th
 test("this content has its own number, and the page, README, CONTRIBUTING and the workflow tell one story about what is published", () => {
   const [major, minor] = V.split(".").map(Number);
   assert.ok(major > 0 || minor >= 2, `${V} must differ from the four-skill preview 0.1.0`);
-  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  const readme = readFileSync(join(ROOT, "README.md"), "utf8") + readFileSync(join(ROOT, "docs/installation.md"), "utf8");
   const contributing = readFileSync(join(ROOT, "CONTRIBUTING.md"), "utf8");
   const release = readFileSync(join(ROOT, ".github/workflows/release.yml"), "utf8");
   for (const [name, text] of [["README", readme], ["CONTRIBUTING", contributing]]) {

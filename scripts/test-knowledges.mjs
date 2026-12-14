@@ -99,9 +99,12 @@ test("a new card in an existing family is found and checked without touching any
   withCopy((dir) => {
     const before = readFileSync(join(dir, "skills/zedkit-ux/SKILL.md"), "utf8");
     appendFileSync(join(dir, FAMILY), card("Probe card"));
-    const checked = run(dir, "check.mjs");
+    // A new card changes the README inventory: the plain check says so, and --write refreshes it.
+    assert.match(run(dir, "check.mjs").out, /README\.md: stale counts/);
+    const checked = run(dir, "check.mjs", "--write");
     assert.equal(checked.code, 0, checked.out);
     assert.match(checked.out, /133 cards/);
+    assert.equal(run(dir, "check.mjs").code, 0, "after the refresh the plain check passes");
     const catalog = run(dir, "catalog.mjs", "--skill", "zedkit-ux", "--json");
     assert.ok(JSON.parse(catalog.out).some((c) => c.id === "zedkit-ux:knowledges/techniques/control.md#probe-card"));
     assert.equal(readFileSync(join(dir, "skills/zedkit-ux/SKILL.md"), "utf8"), before);
@@ -147,7 +150,7 @@ test("a new family needs a route; with one it passes, and the method needs no ot
     assert.equal(unrouted.code, 1);
     assert.match(unrouted.out, /probe\.md: (unreachable|not routed)/);
     edit(dir, "skills/zedkit-ux/SKILL.md", (t) => t.replace("| a test with people", "| something new | [probe](knowledges/techniques/probe.md) | the probe |\n| a test with people"));
-    const routed = run(dir, "check.mjs");
+    const routed = run(dir, "check.mjs", "--write"); // the new cards also move the README inventory
     assert.equal(routed.code, 0, routed.out);
     assert.match(routed.out, /134 cards/);
   });
@@ -294,8 +297,8 @@ test("an installed skill runs its scripts and finds its assets from any director
 test("every Markdown example is reachable and every JSON asset has a consumer or a link", () => {
   const r = validateSkills(SKILLS);
   assert.deepEqual(r.errors, []);
-  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
-  assert.match(readme, /knowledges\/examples\/quote-import\.md/);
+  const architecture = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
+  assert.match(architecture, /knowledges\/examples\/quote-import\.md/);
   const contract = readFileSync(join(SKILLS, "zedkit-ux/references/contract.md"), "utf8");
   for (const f of ["review-template.json", "quote-import.plan.json", "quote-import.ready.json"]) assert.ok(contract.includes(`../assets/${f}`), f);
   assert.ok(readFileSync(join(SKILLS, "zedkit-ux/knowledges/examples/quote-import.md"), "utf8").includes("../../assets/quote-import.false-green.json"));
