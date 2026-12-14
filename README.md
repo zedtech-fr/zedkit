@@ -72,9 +72,20 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 ## Example
 
-> **You:** What would make a visitor hesitate on this product page? *(text pasted)*
->
-> **ZedKit:** [TODO: paste a real `zedkit-oodal` answer on the "Ships within 48 hours" page, cut to 5 or 6 lines]
+> **You:** Here’s my product page. Hardly anyone orders. Could you show me a new mobile version and explain what you’d change?
+
+The page offers a birthday gift box for **€14.90**. Delivery is free on orders of **€45** or more.
+
+**Three boxes come to €44.70.** That’s 30 cents short of free delivery. And if I only want one box, how much will I pay in total?
+
+The screenshot doesn’t say. ZedKit suggests showing the delivery fee next to the price and making two changes to the order form:
+
+- If the message is optional, collapse the field and label it “Add a message (optional)”.
+- If “Continue” adds the box to the cart, rename it “Add to cart · €14.90”.
+
+A screenshot alone can’t tell you where shoppers drop off. Compare visits, adds to cart, checkout starts and completed orders to find out.
+
+[See the fictional product page, proposed design and original conversation with Claude Sonnet 5.5 in French](https://github.com/zedtech-fr/zedkit/pull/9)
 
 On every request, ZedKit tries to:
 

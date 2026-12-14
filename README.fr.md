@@ -75,9 +75,20 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 ## Exemple
 
-> **Vous :** Qu'est-ce qui pourrait faire hésiter un visiteur sur cette fiche produit ? *(texte collé)*
->
-> **ZedKit :** [TODO : coller une vraie réponse de `zedkit-oodal` sur la fiche « Expédition sous 48 h », coupée à 5 ou 6 lignes]
+> **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux me proposer une nouvelle version mobile et m’expliquer ce que tu changerais ?
+
+La fiche présente un coffret anniversaire à **14,90 €**. La livraison est offerte dès **45 €**.
+
+**Trois coffrets, ça fait 44,70 €.** Il manque 30 centimes pour profiter de la livraison offerte. Et si je n’en achète qu’un, combien vais-je payer au total ?
+
+Sur la capture, impossible de le savoir. ZedKit propose d’afficher les frais de livraison près du prix, puis de simplifier la commande :
+
+- Replier le champ « Votre message » et préciser qu’il est facultatif, si c’est le cas.
+- Remplacer « Continuer » par « Ajouter au panier · 14,90 € » si c’est bien ce que fait le bouton.
+
+La capture seule ne dit pas où les visiteurs abandonnent. Pour le vérifier, comparez les visites, les ajouts au panier, les passages au paiement et les commandes.
+
+[Voir la fiche fictive, la proposition et l’échange avec Claude Sonnet 5.5](https://github.com/zedtech-fr/zedkit/pull/9)
 
 À chaque demande, ZedKit essaie de :
 
