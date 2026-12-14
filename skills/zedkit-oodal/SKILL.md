@@ -22,9 +22,9 @@ Read the message and what came with it: this exchange, a link, a file, the proje
 
 **The test for a question.** Ask only if two plausible answers change the deliverable, the scope or a committing action, and the exchange, the files and the project have not settled it. Otherwise go on. Naming a journey is not enough to know the intent; an actionable request does not need every line of the card filled. An old unrelated goal, a prospecting history or a known contact is not a mandate. With no one to ask, never wait: take the safest reading, return the blocker to the parent, or deliver what can be verified without committing to anything uncertain.
 
-Never a form: one question, with options, answerable in a few words. A question before work starts can be the whole answer ([clarification](knowledges/clarification.md)).
+Never a form: one question, with options ([clarification](knowledges/clarification.md)).
 
-A deliverable asked alone ("fix only this typo") with enough to do it: give it, with no menu and no account of the method. A voice to set up with no sample: ask for one representative text. Never invent a voice, promise it will be kept, or store a profile in this repository.
+A voice to set up with no sample: ask for one representative text. Never invent a voice, promise it will be kept, or store a profile in this repository.
 
 ## Start: the goal card
 
@@ -70,10 +70,10 @@ A one-word confirmation that triggers something irreversible is deep.
 
 ## Nested loops
 
-Split only when the parts have different goals or expertise, or can proceed apart. One part: no loop, do it ([decomposition](knowledges/decomposition.md)). A loop receives its own goal, scope, end condition and expected proof, plus the constraints and context it needs and no personal data it does not ([delegation](knowledges/delegation.md)).
+Split only when the parts have different goals or expertise, or can proceed apart ([decomposition](knowledges/decomposition.md)). A loop receives its own goal, scope, end condition and expected proof, plus the context it needs and no personal data it does not ([delegation](knowledges/delegation.md)).
 
 - **With sub-agents**: what they report is a claim until the parent has read it.
-- **Without**: run the loops one after another, reread the card before each, and never present the result as an independent review.
+- **Without**: one loop after another, the card reread before each; never an independent review.
 - **Either way the parent is responsible.** It keeps the one card, settles contradictions ([consolidation](knowledges/consolidation.md)), checks the output and answers for it. "All loops finished" is not "goal reached".
 
 ## End of each turn: is it closer?
@@ -100,17 +100,21 @@ Two "not closer" in a row: stop and hand back, with the log (turn, change, verdi
 
 ## Every exit ends with an answer
 
-Keep this check inside: status (reached, blocked, stalled, limit reached), result, proof, what is missing, the one next step. Show it only when you stop without the deliverable, or when asked. A delivered result is the deliverable plus the proof and the limits its reader needs: no goal card, log, loop names or Status/Proof/Next block unless they help that reader. Fewer findings than asked, because fewer were proven, is stated in one line, never padded.
+**Output order**, under the host's own rules: truth, safety, privacy and authorisation; then the person's latest explicit output constraint; then one essential question, if the task cannot responsibly be finished without it; then the audience and the deliverable; then a skill's default report; then optional explanation. A default report never overrides "only the email".
+
+**Asked for the deliverable alone**, with enough to make it: return exactly it, ready to use. No introduction, closing line, explanation, alternatives, summary, method, status, specialist report or wrapper the format does not need. The checks and the loops stay inside; several loops give one coherent deliverable, never presented as an independent validation. A missing optional detail gets a neutral form, not a question and not an invented value. A fact the deliverable cannot be true without is never invented and never slipped in: say it is missing in one short line apart from the copy-ready text, or ask the one essential question.
+
+**Otherwise**, keep this check inside: status (reached, blocked, stalled, limit reached), result, proof, what is missing, the one next step. Show it only when you stop without the deliverable, or when asked. A delivered result is the deliverable plus the proof and the limits its reader needs; fewer findings than asked, because fewer were proven, is one line, never padded. Explain, compare or justify when asked to; the latest instruction about the format wins.
 
 Before work starts, one question may be the whole answer. Once it has started and an essential decision is missing, keep what is done and ask only that decision. A final delivery never ends silently, and never suggests a human review, a field measure or a real test that was not done.
 
 ## Proof
 
-Three levels: **conformity** (build, tests, format), **quality** (a review, a contract) and **real effect** (the problem solved, measured). Say which level you could not check. A green conformity check never stands in for the level the goal needs.
+Say which level you could not check: **conformity** (build, tests), **quality** (a review, a contract) or **real effect** (measured). A green conformity check never stands in for the level the goal needs.
 
 ## Learn
 
-Ask first whether the right thing was done, then whether it was done well ([learning](knowledges/learning.md)). A lesson becomes a rule only after it held.
+Ask whether the right thing was done, then whether it was done well ([learning](knowledges/learning.md)).
 
 ## Knowledge, on demand
 

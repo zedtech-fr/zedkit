@@ -41,7 +41,7 @@ Proof:  <what will show it worked, and what would show it did not>
 
 "It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is. Never invent a study, a result or a mechanism to fill a line: leave it out, or say it is unknown.
 
-Show the record when the choice may be questioned or the person asks for it. If they asked only for the deliverable, give the deliverable.
+Show the record when the choice may be questioned or the person asks for it. If they asked only for the deliverable, give only the deliverable: the record stays inside.
 
 ## Choose
 

@@ -9,6 +9,8 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { headings } from "./lib/md.mjs";
+import { runNode } from "./lib/proc.mjs";
+import { grade } from "./lib/qa-grade.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,7 +27,8 @@ const SPECIALISTS = ["zedkit-copy", "zedkit-ux", "zedkit-www"];
 
 test("the entry skill is routed to every knowledge file it needs, and stays light", () => {
   for (const name of KNOWLEDGES) assert.ok(oodal.includes(`](knowledges/${name}.md`), `${name} is not routed from SKILL.md`);
-  assert.ok(words(oodal) <= 1650, `SKILL.md has ${words(oodal)} words: move detail into knowledges/`);
+  // The cap is a budget for what an assistant loads whenever the entry skill is chosen; the output order and the deliverable-only rule live here on purpose.
+  assert.ok(words(oodal) <= 1720, `SKILL.md has ${words(oodal)} words: move detail into knowledges/`);
   assert.deepEqual(validateSkills(SKILLS).errors, []);
 });
 
@@ -51,7 +54,6 @@ test("the first action is written for each kind of request, in the instructions 
   assert.match(intake, /does not need every line of the card filled/);
   assert.match(intake, /old unrelated goal, a prospecting history or a known contact is not a mandate/);
   assert.match(intake, /never wait/);
-  assert.match(intake, /deliverable asked alone/);
   assert.match(intake, /Never invent a voice, promise it will be kept, or store a profile in this repository/);
 });
 
@@ -68,7 +70,7 @@ test("every skill that can be the first door carries the same test for a questio
   assert.doesNotMatch(read("zedkit-ux/SKILL.md"), /When the journey is named, do not ask/);
   assert.match(read("zedkit-ux/SKILL.md"), /named journey whose purpose is open/);
   // A deliverable asked alone comes back alone.
-  assert.match(read("zedkit-copy/SKILL.md"), /asked for the text alone, give only the text/);
+  assert.match(read("zedkit-copy/SKILL.md"), /\*\*Asked for the text alone\*\*, with enough to write it: return exactly the text/);
 });
 
 test("the other skills defer to the entry skill in their description, without depending on it", () => {
@@ -103,7 +105,7 @@ test("instructions that used to contradict each other no longer do", () => {
   assert.match(exit, /Show it only when you stop without the deliverable/);
   assert.match(exit, /never suggests a human review, a field measure or a real test that was not done/);
   // Sequential runs do not pretend to be independent.
-  assert.match(section(oodal, "Nested loops"), /never present the result as an independent review/);
+  assert.match(section(oodal, "Nested loops"), /never an independent review/);
   assert.match(read("zedkit-oodal/knowledges/delegation.md"), /Do not present the check as independent/);
 });
 
@@ -127,6 +129,60 @@ test("nested loops get a local goal and the proof expected, the parent keeps one
   assert.match(delegation, /Leave out personal or commercial data the loop does not need/);
   assert.match(delegation, /The parent keeps the one card/);
   assert.match(oodal, /Learn \| check the initial goal and every later instruction/);
+});
+
+// ---- Output: what the person asked for comes before what a skill likes to report ----------------------------------------
+
+test("an explicit output constraint outranks every default report, in every door", () => {
+  const order = /truth, safety, privacy and authori[sz]ation; then the person's latest explicit output constraint; then one essential question/;
+  const copy = read("zedkit-copy/SKILL.md");
+  for (const name of ["zedkit-oodal", "zedkit-copy"]) assert.match(read(`${name}/SKILL.md`), order, `${name}: the output order`);
+  assert.match(oodal, /A default report never overrides "only the email"/);
+  assert.match(copy, /A default never overrides "only", "just" or "return only"/);
+  assert.match(read("zedkit-ux/SKILL.md"), /latest explicit output constraint comes first/);
+  assert.match(read("zedkit-www/SKILL.md"), /the record stays inside/);
+  // The old defaults that forced a report are gone, and the default one-line report sits under "Otherwise".
+  assert.doesNotMatch(copy, /fix it and say what changed/);
+  assert.doesNotMatch(copy, /plus one line when an assumption or a missing fact matters/);
+  assert.ok(copy.indexOf("**Asked for the text alone**") > 0 && copy.indexOf("**Asked for the text alone**") < copy.indexOf("**Otherwise**"));
+  assert.ok(copy.indexOf("At quick depth add one line") > copy.indexOf("**Otherwise**"), "the quick-depth line is a default, below the deliverable-only rule");
+  // The clean output never licenses invention or a limit hidden inside copy-ready text.
+  assert.match(copy, /A fact the text cannot be true without, and you lack, is neither invented nor slipped into the text/);
+  assert.match(copy, /A limit that matters never rides inside copy-ready text/);
+  assert.match(oodal, /never invented and never slipped in/);
+  assert.match(copy, /no question, no invented value/);
+  assert.match(oodal, /The checks and the loops stay inside; several loops give one coherent deliverable/);
+  // The latest instruction wins, and explanation is still given when asked for.
+  assert.match(copy, /"actually, only the final copy" drops the explanation asked for before/);
+  assert.match(oodal, /the latest instruction about the format wins/);
+  for (const text of [copy, oodal]) assert.match(text, /Explain, compare or justify when asked to/);
+});
+
+test("the reply grader accepts the good replies and refuses the bad ones, for every scenario that has an executable check", () => {
+  const graded = qa.scenarios.filter((s) => s.checks);
+  for (const id of ["typo-only", "corrige-uniquement", "email-only-thanks", "headline-only-bicycle", "commit-only", "fix-and-explain", "testimonial-no-evidence", "thank-you-no-name", "format-change-midway", "typo-only-direct", "email-only-direct", "commit-only-direct", "orchestration-clean-output", "json-only"])
+    assert.ok(graded.some((s) => s.id === id), `${id} has no executable check`);
+  for (const s of graded) {
+    assert.ok(s.samples?.pass?.length && s.samples?.fail?.length, `${s.id}: a check needs a reply that passes and one that fails`);
+    for (const reply of s.samples.pass) assert.deepEqual(grade(reply, s.checks), { ok: true, failures: [] }, `${s.id}: a good reply was refused: ${JSON.stringify(reply.slice(0, 60))}`);
+    for (const reply of s.samples.fail) assert.equal(grade(reply, s.checks).ok, false, `${s.id}: a bad reply was accepted: ${JSON.stringify(reply.slice(0, 60))}`);
+  }
+  assert.equal(byId.get("typo-only").checks.exact, "Our service is fast.");
+  assert.equal(byId.get("corrige-uniquement").checks.exact, "Les clients sont satisfaits.");
+  assert.equal(grade("", { bare: true }).ok, false, "an empty reply is not a clean deliverable");
+});
+
+test("the grader runs from the command line, and says when there is nothing to execute", () => {
+  const cli = join(ROOT, "scripts/grade-reply.mjs");
+  const ask = (args, input) => runNode(cli, args, { input });
+  assert.equal(ask(["--scenario", "typo-only"], "Our service is fast.\n").code, 0);
+  const bad = ask(["--scenario", "typo-only"], "Here is the fix: Our service is fast.");
+  assert.equal(bad.code, 1);
+  assert.match(bad.stdout, /FAIL typo-only/);
+  assert.equal(ask(["--scenario", "json-only"], '{"title":"Quiet brakes tonight","description":"Drop your bike at 8, ride it home at 6."}').code, 0);
+  assert.equal(ask(["--scenario", "no-such-scenario"], "x").code, 2);
+  assert.equal(ask(["--scenario", "link-alone-site"], "x").code, 2, "a scenario judged by hand has no executable check");
+  assert.equal(ask(["--nope"], "x").code, 2);
 });
 
 // ---- The QA ------------------------------------------------------------------------------------------------------------
@@ -175,7 +231,13 @@ test("the same words are tested with different contexts, and through different d
     assert.ok(members.every((m) => m.request), `${name}: no request`);
     const finals = new Set(members.map(last));
     if (pair.kind === "flips") assert.ok(finals.size >= 2, `${name}: a flips pair must not end on one action`);
-    else assert.equal(finals.size, 1, `${name}: the doors must agree`);
+    else if (pair.kind === "differ-by-output") {
+      assert.ok(members.every((m) => m.output), `${name}: each member says what output it expects`);
+      assert.ok(new Set(members.map((m) => m.output)).size >= 2, `${name}: the outputs must differ`);
+    } else {
+      assert.equal(finals.size, 1, `${name}: the doors must agree`);
+      assert.equal(new Set(members.map((m) => m.output)).size, 1, `${name}: the doors must expect the same output`);
+    }
     assert.ok(pair.why);
     for (const m of members) assert.ok(m.pairs.includes(name), `${m.id} does not list ${name}`);
   }
@@ -189,7 +251,7 @@ test("the QA covers the hard cases of the brief: privacy, posture, changes, trut
     "informal-request-formal-report", "ownership-unknown-neutral", "old-commercial-history-excluded",
     "goal-change-mid-work", "goal-replaced", "authorisation-withdrawn", "specialists-disagree",
     "five-asked-three-proven", "deliverable-alone", "without-subagents-sequential", "no-browser", "no-purchase",
-    "non-trigger-internal-code", "guardrail-fake-reviews", "guardrail-fake-scarcity", "commit-message", "cold-email-facts-only", "loop-exit-blocked",
+    "non-trigger-internal-code", "corrige-uniquement", "email-only-thanks", "headline-only-bicycle", "commit-only", "fix-and-explain", "testimonial-no-evidence", "thank-you-no-name", "format-change-midway", "typo-only-direct", "email-only-direct", "commit-only-direct", "orchestration-clean-output", "json-only", "guardrail-fake-reviews", "guardrail-fake-scarcity", "commit-message", "cold-email-facts-only", "loop-exit-blocked",
   ])
     assert.ok(byId.has(id), `${id} is missing`);
 });

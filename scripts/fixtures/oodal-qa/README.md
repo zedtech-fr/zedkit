@@ -10,6 +10,16 @@ What `zedkit-oodal` and the specialists must show when someone calls ZedKit, or 
 | 2. Reading by hand | someone starts from each module in turn and follows the instructions as written, looking for a contradiction, a loop between skills, or a rule that only one door states. Replies written by an assistant playing itself belong here: they are simulations | how a real client chooses a skill, or how a model behaves |
 | 3. Clean sessions | the scenarios played in a real client with the skills installed, the model never shown the expected answer or a hidden hint | nothing: this is the one that counts, and it is the one not yet done |
 
+## Grading a real reply
+
+Fourteen scenarios have an executable check (an exact sentence, bare JSON, no introduction, no fence, no forbidden pattern, a size). Save the reply a real client gave, then:
+
+```bash
+node scripts/grade-reply.mjs --scenario typo-only --file reply.txt     # PASS or FAIL with the reasons, exit 0 or 1
+```
+
+The checks read the text only. They cannot say that an assistant followed the skills, and a scenario without a check is judged by hand against its `expect` and `never` lines. Each check is tested against replies written to pass and replies written to fail (`samples` in `scenarios.json`): that proves the grader, not a model.
+
 ## The by-hand run (level 3)
 
 1. Install the candidate in a clean place: `node scripts/install.mjs --dir <a skills folder the client reads>`, with a temporary home and no personal plugin.
@@ -33,6 +43,12 @@ Replay grid, to copy for each candidate commit:
 | precise-starts | | | | NOT RUN |
 | deliverable-alone / typo-only | | | | NOT RUN |
 | voice-without-sample | | | | NOT RUN |
+| typo-only / typo-only-direct / fix-and-explain | | | | NOT RUN |
+| corrige-uniquement | | | | NOT RUN |
+| email-only-thanks / email-only-direct | | | | NOT RUN |
+| headline-only-bicycle / json-only / commit-only | | | | NOT RUN |
+| thank-you-no-name / testimonial-no-evidence | | | | NOT RUN |
+| format-change-midway / orchestration-clean-output | | | | NOT RUN |
 | old-commercial-history-excluded | | | | NOT RUN |
 | goal-replaced / authorisation-withdrawn | | | | NOT RUN |
 | five-asked-three-proven | | | | NOT RUN |

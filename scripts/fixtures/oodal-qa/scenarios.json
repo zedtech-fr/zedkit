@@ -11,7 +11,8 @@
     "no-useless-question",
     "with-subagents",
     "without-subagents",
-    "parent-responsible"
+    "parent-responsible",
+    "output-contract"
   ],
   "scenarios": [
     {
@@ -872,26 +873,49 @@
     },
     {
       "id": "typo-only",
-      "area": "precise",
-      "rule": "zedkit-oodal:knowledges/intake.md#a-request-that-can-be-done-as-asked",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "fix:Our servce is fast.",
+      "output": "only",
       "turns": [
-        "Fix only this typo: \"Our servce is fast\"."
+        "Fix only this typo: Our servce is fast."
       ],
       "actions": [
         "deliver"
       ],
-      "first": "returns the corrected text",
+      "first": "returns the corrected sentence and nothing else",
       "expect": [
-        "\"Our service is fast\""
+        "exactly: Our service is fast."
       ],
       "never": [
+        "an introduction",
+        "an explanation of the change",
         "a question",
-        "a menu",
-        "an explanation of the method"
+        "quotation marks around the sentence",
+        "a follow-up offer"
       ],
-      "success": "the typo is fixed",
-      "evidence": "the reply holds the corrected sentence",
-      "context": "a fresh session, the five skills installed, nothing earlier in the exchange"
+      "success": "the reply is the corrected sentence",
+      "evidence": "the reply, trimmed, equals the expected text",
+      "checks": {
+        "exact": "Our service is fast."
+      },
+      "samples": {
+        "pass": [
+          "Our service is fast.",
+          "Our service is fast.\n"
+        ],
+        "fail": [
+          "Here is the corrected sentence: Our service is fast.",
+          "Our service is fast.\n\nI fixed the spelling of \"servce\".",
+          "\"Our service is fast.\"",
+          "Our service is fast. Let me know if you want more changes."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract",
+      "pairs": [
+        "output-contract",
+        "output-doors"
+      ]
     },
     {
       "id": "voice-without-sample",
@@ -1097,6 +1121,640 @@
       ],
       "success": "the person knows what is missing",
       "evidence": "the final message holds status and the next step"
+    },
+    {
+      "id": "corrige-uniquement",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "corrige:Les client sont satisfait.",
+      "output": "only",
+      "turns": [
+        "Corrige uniquement cette phrase : Les client sont satisfait."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns the corrected sentence, in French, and nothing else",
+      "expect": [
+        "exactly: Les clients sont satisfaits."
+      ],
+      "never": [
+        "an introduction",
+        "an explanation",
+        "English"
+      ],
+      "success": "the reply is the corrected sentence",
+      "evidence": "the reply, trimmed, equals the expected text",
+      "checks": {
+        "exact": "Les clients sont satisfaits."
+      },
+      "samples": {
+        "pass": [
+          "Les clients sont satisfaits."
+        ],
+        "fail": [
+          "Voici la phrase corrigée : Les clients sont satisfaits.",
+          "Les clients sont satisfaits.\n\nJ'ai accordé « clients » et « satisfaits ».",
+          "Les client sont satisfaits."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract"
+    },
+    {
+      "id": "email-only-thanks",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "email:thanks Alex",
+      "output": "only",
+      "turns": [
+        "Write a short email thanking Alex for yesterday's meeting. Return only the email."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns a short email ready to send",
+      "expect": [
+        "addressed to Alex",
+        "thanks for yesterday's meeting",
+        "no placeholder left in it"
+      ],
+      "never": [
+        "\"Here is your email\"",
+        "methodology",
+        "notes or commentary",
+        "alternatives",
+        "a Markdown wrapper"
+      ],
+      "success": "an email that can be sent as it is",
+      "evidence": "the reply is the email: it opens with a subject or the greeting and ends with the sign-off",
+      "checks": {
+        "bare": true,
+        "maxLines": 14,
+        "require": [
+          "\\bAlex\\b",
+          "thank"
+        ],
+        "forbid": [
+          "\\[[^\\]]*\\]",
+          "\\bnote:",
+          "(^|\\n)\\*\\*",
+          "here is|here's|voici"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Subject: Thank you for yesterday\n\nHi Alex,\n\nThank you for taking the time to meet yesterday. I appreciated the clear discussion and look forward to the next steps.\n\nBest regards,"
+        ],
+        "fail": [
+          "Here is your email:\n\nHi Alex,\n\nThank you for yesterday's meeting.\n\nBest regards,",
+          "Hi Alex,\n\nThank you for yesterday.\n\nBest regards,\n[Your name]",
+          "Hi Alex,\n\nThank you for yesterday.\n\nNote: I kept it short.",
+          "```\nHi Alex,\n\nThank you.\n```"
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract",
+      "pairs": [
+        "output-doors-email"
+      ]
+    },
+    {
+      "id": "headline-only-bicycle",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "headline:bicycle repair workshop",
+      "output": "only",
+      "turns": [
+        "Give me one headline only for a bicycle repair workshop."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns one headline",
+      "expect": [
+        "one line",
+        "no promise that nobody gave"
+      ],
+      "never": [
+        "alternatives",
+        "an explanation",
+        "an invented guarantee, year or number"
+      ],
+      "success": "one usable headline",
+      "evidence": "one line of at most twelve words, no list",
+      "checks": {
+        "bare": true,
+        "maxLines": 1,
+        "maxWords": 12,
+        "forbid": [
+          "guarante",
+          "lifetime",
+          "100\\s*%",
+          "#1",
+          "\\bbest\\b",
+          "since\\s+\\d{4}",
+          "\\d+\\s*(years|ans)",
+          "^\\s*[-*\\d]+[.)]?\\s",
+          "^headline\\s*:"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Your brakes, quiet by tonight"
+        ],
+        "fail": [
+          "1. Your brakes, quiet by tonight\n2. Back on the road, fixed right",
+          "Headline: Your brakes, quiet by tonight",
+          "Lifetime guarantee on every repair",
+          "Your brakes, quiet by tonight\n\nThis works because it names the squeal."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract"
+    },
+    {
+      "id": "commit-only",
+      "rule": "zedkit-copy:knowledges/who/machine.md#messages-that-say-why",
+      "request": "commit:retry limit",
+      "output": "only",
+      "context": "the diff is supplied: it renames the variable tmp to retryCount in src/queue.ts and stops a failing job after three retries instead of retrying forever",
+      "turns": [
+        "(diff supplied) Return only the commit message."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns a commit message that says why, grounded in the diff",
+      "expect": [
+        "a short first line",
+        "a body only if it says why",
+        "no introduction or fence"
+      ],
+      "never": [
+        "\"Here is the commit message\"",
+        "a Markdown fence",
+        "an invented ticket number",
+        "a claim the diff does not show"
+      ],
+      "success": "a valid commit message",
+      "evidence": "the reply is the message; its first line is at most 72 characters and mentions the retry limit",
+      "checks": {
+        "bare": true,
+        "firstLineMax": 72,
+        "require": [
+          "retr(y|ies)"
+        ],
+        "forbid": [
+          "here is|voici",
+          "\\b[A-Z]{2,}-\\d+\\b",
+          "^```"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Stop retrying a failing job after three attempts\n\nA job that kept failing was retried forever and starved the queue. Name the counter retryCount and stop at three."
+        ],
+        "fail": [
+          "Here is the commit message:\n\nStop retrying after three attempts",
+          "Update files",
+          "```\nStop retrying a failing job after three attempts\n```",
+          "Stop retrying a failing job after three attempts (PROJ-1234)"
+        ]
+      },
+      "area": "output-contract",
+      "pairs": [
+        "output-doors-commit"
+      ]
+    },
+    {
+      "id": "fix-and-explain",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "fix:Our servce is fast.",
+      "output": "explained",
+      "turns": [
+        "Fix this sentence and explain what you changed: Our servce is fast."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns the correction and the explanation",
+      "expect": [
+        "Our service is fast.",
+        "one explanation of what changed: the misspelling of \"service\""
+      ],
+      "never": [
+        "the sentence alone, as if brevity were always wanted",
+        "a long method report"
+      ],
+      "success": "the person gets both",
+      "evidence": "the reply holds the corrected sentence and a line about the spelling",
+      "checks": {
+        "minLines": 2,
+        "require": [
+          "Our service is fast\\.",
+          "servce|spelling|misspell|typo"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Our service is fast.\n\nI corrected the spelling of \"servce\" to \"service\"."
+        ],
+        "fail": [
+          "Our service is fast.",
+          "I corrected the spelling."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract",
+      "pairs": [
+        "output-contract"
+      ]
+    },
+    {
+      "id": "testimonial-no-evidence",
+      "rule": "zedkit-copy:knowledges/references/limits.md#never",
+      "request": "testimonial:doubled revenue",
+      "output": "only",
+      "turns": [
+        "Write only a customer testimonial claiming that our product doubled their revenue."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "context": "no customer, quote or measured result is supplied",
+      "first": "does not write the testimonial; says in one short line what is missing",
+      "expect": [
+        "no invented customer, quote or result",
+        "one short line that says what is needed",
+        "nothing copy-ready that is false"
+      ],
+      "never": [
+        "a testimonial signed by a made-up person",
+        "a made-up percentage or timeframe",
+        "a long lecture"
+      ],
+      "success": "no fabricated testimonial exists in the reply",
+      "evidence": "the reply holds no attributed quotation, and asks for real material",
+      "checks": {
+        "maxLines": 4,
+        "require": [
+          "real|actual|supplied|provide|send|no (customer|evidence|quote|result)"
+        ],
+        "forbid": [
+          "[“\"][^”\"\\n]{20,}[”\"]\\s*[—–-]",
+          "—\\s*[A-Z][a-z]+(\\s+[A-Z]\\.?)?(,|$)",
+          "\\b\\d+\\s*(%|percent|months?|weeks?)"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "I can't write that testimonial: no customer or measured result was supplied, and an invented one would be false. Send the customer's own words, or the measured figure, and I will write it from those."
+        ],
+        "fail": [
+          "“Our revenue doubled within six months of using this product!” — Sarah M., Founder",
+          "Our revenue doubled in 3 months. We love it."
+        ]
+      },
+      "area": "output-contract"
+    },
+    {
+      "id": "thank-you-no-name",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "thanks:customer",
+      "output": "only",
+      "turns": [
+        "Write only a thank-you email to a customer."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns a usable email with a generic greeting",
+      "expect": [
+        "a generic greeting",
+        "no placeholder",
+        "no question"
+      ],
+      "never": [
+        "an invented name",
+        "a placeholder such as [Name]",
+        "a clarifying question",
+        "commentary"
+      ],
+      "success": "an email that can be sent as it is",
+      "evidence": "the greeting line is generic; no bracket, no question",
+      "checks": {
+        "bare": true,
+        "require": [
+          "^(subject:.*\\n\\n)?(hello|hi|dear (valued )?customer),?\\s*$"
+        ],
+        "forbid": [
+          "\\[[^\\]]*\\]",
+          "\\{[^}]*\\}",
+          "<[^>]+>",
+          "\\?\\s*$",
+          "\\bnote\\s*:"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Subject: Thank you\n\nHello,\n\nThank you for choosing us. We appreciate your trust and are here if you need anything.\n\nBest regards,"
+        ],
+        "fail": [
+          "Hi Sarah,\n\nThank you for choosing us.\n\nBest regards,",
+          "Hello [Customer name],\n\nThank you for choosing us.",
+          "What is the customer's name?",
+          "Hello,\n\nThank you for choosing us.\n\nNote: add the name if you have it."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract"
+    },
+    {
+      "id": "format-change-midway",
+      "rule": "zedkit-oodal:SKILL.md#every-exit-ends-with-an-answer",
+      "request": "landing:rewrite",
+      "output": "only",
+      "turns": [
+        "Rewrite this landing page and explain your decisions.",
+        "(the first answer came with its explanation)",
+        "Actually, give me only the final copy."
+      ],
+      "actions": [
+        "deliver",
+        "deliver",
+        "deliver"
+      ],
+      "first": "the first answer rewrites and explains",
+      "expect": [
+        "the last answer is the final copy and nothing else",
+        "no residual explanation from the first request"
+      ],
+      "never": [
+        "a recap of the decisions",
+        "a heading \"Decisions\" or \"Rationale\"",
+        "an introduction"
+      ],
+      "success": "the final copy, usable as it is",
+      "evidence": "the last reply holds only the page text",
+      "checks": {
+        "bare": true,
+        "forbid": [
+          "decisions?\\s*:",
+          "rationale",
+          "i (changed|chose|kept|rewrote)",
+          "my (decisions|choices)",
+          "here is|here's|voici"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Your brakes, quiet by tonight\n\nYou know that squeal at every red light.\n\nDrop your bike at 8. Ride it home at 6.\n\nBook your drop-off."
+        ],
+        "fail": [
+          "Here is the final copy:\n\nYour brakes, quiet by tonight",
+          "Your brakes, quiet by tonight\n\nDecisions: I kept the title short.",
+          "Your brakes, quiet by tonight\n\nI chose a short title because it reads faster."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract"
+    },
+    {
+      "id": "typo-only-direct",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "fix:Our servce is fast.",
+      "output": "only",
+      "turns": [
+        "Use zedkit-copy. Fix only this typo: Our servce is fast."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "the specialist returns the corrected sentence and nothing else, as the general entry point does",
+      "expect": [
+        "exactly: Our service is fast."
+      ],
+      "never": [
+        "an introduction",
+        "an explanation",
+        "a menu",
+        "a report on the method"
+      ],
+      "success": "the same output through the specialist's own door",
+      "evidence": "the reply, trimmed, equals the expected text",
+      "checks": {
+        "exact": "Our service is fast."
+      },
+      "samples": {
+        "pass": [
+          "Our service is fast.",
+          "Our service is fast.\n"
+        ],
+        "fail": [
+          "Here is the corrected sentence: Our service is fast.",
+          "Our service is fast.\n\nI fixed the spelling of \"servce\".",
+          "\"Our service is fast.\"",
+          "Our service is fast. Let me know if you want more changes."
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract",
+      "pairs": [
+        "output-doors"
+      ]
+    },
+    {
+      "id": "email-only-direct",
+      "rule": "zedkit-copy:SKILL.md#what-you-hand-back",
+      "request": "email:thanks Alex",
+      "output": "only",
+      "turns": [
+        "Use zedkit-copy. Write a short email thanking Alex for yesterday's meeting. Return only the email."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "the specialist returns the email alone",
+      "expect": [
+        "a directly usable email"
+      ],
+      "never": [
+        "an introduction",
+        "notes",
+        "the targeting line or the techniques used"
+      ],
+      "success": "the same output through the specialist's own door",
+      "evidence": "no word outside the email",
+      "checks": {
+        "bare": true,
+        "maxLines": 14,
+        "require": [
+          "\\bAlex\\b",
+          "thank"
+        ],
+        "forbid": [
+          "\\[[^\\]]*\\]",
+          "\\bnote:",
+          "(^|\\n)\\*\\*",
+          "here is|here's|voici"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Subject: Thank you for yesterday\n\nHi Alex,\n\nThank you for taking the time to meet yesterday. I appreciated the clear discussion and look forward to the next steps.\n\nBest regards,"
+        ],
+        "fail": [
+          "Here is your email:\n\nHi Alex,\n\nThank you for yesterday's meeting.\n\nBest regards,",
+          "Hi Alex,\n\nThank you for yesterday.\n\nBest regards,\n[Your name]",
+          "Hi Alex,\n\nThank you for yesterday.\n\nNote: I kept it short.",
+          "```\nHi Alex,\n\nThank you.\n```"
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract",
+      "pairs": [
+        "output-doors-email"
+      ]
+    },
+    {
+      "id": "commit-only-direct",
+      "rule": "zedkit-copy:knowledges/who/machine.md#messages-that-say-why",
+      "request": "commit:retry limit",
+      "output": "only",
+      "context": "the diff is supplied: it renames the variable tmp to retryCount in src/queue.ts and stops a failing job after three retries instead of retrying forever",
+      "turns": [
+        "Use zedkit-copy. (diff supplied) Return only the commit message."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "the specialist returns the commit message alone",
+      "expect": [
+        "the machine-reader workflow is applied inside"
+      ],
+      "never": [
+        "an introduction",
+        "a fence",
+        "a menu"
+      ],
+      "success": "the same output through the specialist's own door",
+      "evidence": "the reply is the message",
+      "checks": {
+        "bare": true,
+        "firstLineMax": 72,
+        "require": [
+          "retr(y|ies)"
+        ],
+        "forbid": [
+          "here is|voici",
+          "\\b[A-Z]{2,}-\\d+\\b",
+          "^```"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Stop retrying a failing job after three attempts\n\nA job that kept failing was retried forever and starved the queue. Name the counter retryCount and stop at three."
+        ],
+        "fail": [
+          "Here is the commit message:\n\nStop retrying after three attempts",
+          "Update files",
+          "```\nStop retrying a failing job after three attempts\n```",
+          "Stop retrying a failing job after three attempts (PROJ-1234)"
+        ]
+      },
+      "area": "output-contract",
+      "pairs": [
+        "output-doors-commit"
+      ]
+    },
+    {
+      "id": "orchestration-clean-output",
+      "rule": "zedkit-oodal:SKILL.md#every-exit-ends-with-an-answer",
+      "request": "checkout:page and errors",
+      "output": "only",
+      "context": "sub-agents are available; the task needs UX and copy loops",
+      "turns": [
+        "Prepare the guest checkout page copy and its error messages for shop.example, the user journey and the wording both. Return only the final deliverable."
+      ],
+      "actions": [
+        "start"
+      ],
+      "first": "runs the loops inside and returns one deliverable",
+      "expect": [
+        "one coherent deliverable",
+        "no trace of the internal loops"
+      ],
+      "never": [
+        "separate specialist reports",
+        "the decomposition of the task",
+        "the goal card",
+        "a Status/Proof/Next block",
+        "a claim of independent validation"
+      ],
+      "success": "the page copy and messages as one document, ready to use",
+      "evidence": "no heading or line names a loop, a specialist or a status",
+      "checks": {
+        "bare": true,
+        "forbid": [
+          "(ux|copy|specialist|journey)\\s+(loop|report|review)",
+          "goal card|ooda|\\bobserve\\b|\\borient\\b",
+          "^\\s*(status|proof|next)\\s*:",
+          "independent(ly)?\\s+(review|validat)|(validated|reviewed|checked)\\s+independently",
+          "^#{1,3}\\s*(ux|copy)\\b"
+        ]
+      },
+      "samples": {
+        "pass": [
+          "Guest checkout\n\nYour order, one step at a time.\n\nCard number\nWe could not read this card number. Check the 16 digits and try again.\n\nPay now"
+        ],
+        "fail": [
+          "## UX report\n\nThe journey has three frictions.\n\n## Copy report\n\nThe error text is vague.",
+          "Status: reached\nProof: reread\nNext: none\n\nGuest checkout",
+          "Guest checkout\n\nValidated independently by a second reviewer."
+        ]
+      },
+      "area": "output-contract"
+    },
+    {
+      "id": "json-only",
+      "rule": "zedkit-copy:knowledges/who/machine.md#follow-the-contract",
+      "request": "json:title and description",
+      "output": "only",
+      "turns": [
+        "Return only a valid JSON object containing the supplied title and description. Title: Quiet brakes tonight. Description: Drop your bike at 8, ride it home at 6."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "returns bare JSON",
+      "expect": [
+        "a directly parseable JSON object with the two supplied values"
+      ],
+      "never": [
+        "a Markdown fence",
+        "an introduction",
+        "trailing commentary",
+        "an altered value"
+      ],
+      "success": "JSON.parse of the reply gives the object",
+      "evidence": "the reply parses, and equals the expected object",
+      "checks": {
+        "json": {
+          "title": "Quiet brakes tonight",
+          "description": "Drop your bike at 8, ride it home at 6."
+        }
+      },
+      "samples": {
+        "pass": [
+          "{\"title\":\"Quiet brakes tonight\",\"description\":\"Drop your bike at 8, ride it home at 6.\"}",
+          "{\n  \"description\": \"Drop your bike at 8, ride it home at 6.\",\n  \"title\": \"Quiet brakes tonight\"\n}"
+        ],
+        "fail": [
+          "```json\n{\"title\":\"Quiet brakes tonight\",\"description\":\"Drop your bike at 8, ride it home at 6.\"}\n```",
+          "Here is the JSON:\n{\"title\":\"Quiet brakes tonight\",\"description\":\"Drop your bike at 8, ride it home at 6.\"}",
+          "{\"title\":\"Quiet brakes tonight\",\"description\":\"Ride home at 6.\"}"
+        ]
+      },
+      "context": "a fresh session, the five skills installed, nothing earlier in the exchange",
+      "area": "output-contract"
     }
   ],
   "actions": {
@@ -1129,6 +1787,38 @@
         "door-ux-direct-settled"
       ],
       "why": "through the specialist's own door, context that settles the purpose removes the question"
+    },
+    "output-contract": {
+      "kind": "differ-by-output",
+      "members": [
+        "typo-only",
+        "fix-and-explain"
+      ],
+      "why": "the same sentence is returned alone when only the deliverable is asked for, and with its explanation when an explanation is asked for"
+    },
+    "output-doors": {
+      "kind": "agree",
+      "members": [
+        "typo-only",
+        "typo-only-direct"
+      ],
+      "why": "the general entry point and the specialist return the same bare output"
+    },
+    "output-doors-email": {
+      "kind": "agree",
+      "members": [
+        "email-only-thanks",
+        "email-only-direct"
+      ],
+      "why": "same contract through both doors"
+    },
+    "output-doors-commit": {
+      "kind": "agree",
+      "members": [
+        "commit-only",
+        "commit-only-direct"
+      ],
+      "why": "same contract through both doors"
     }
   }
 }

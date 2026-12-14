@@ -54,6 +54,7 @@ node scripts/sizes.mjs [--ref <sha>]       # what each SKILL.md and its knowledg
 node scripts/inventory.mjs --ref <sha>     # what a commit held, to compare after a move
 node scripts/eval-find.mjs [--split tune|held]   # relevance of find against two plainer methods
 node scripts/bench-find.mjs                # what a search costs, real and synthetic corpus
+node scripts/grade-reply.mjs --scenario <id> --file reply.txt   # grade a real reply against a QA scenario that has an executable check
 node scripts/validate-skills-yaml.mjs --dist dist --require-dist   # a real YAML parser on every SKILL.md, in the sources and inside the three ZIP files (npm run validate:yaml builds first)
 node scripts/build-plugins.mjs [--check]   # the ZIP packages into dist/ (--check: deterministic, writes nothing)
 node scripts/build-site.mjs                # the static install page into dist/site/
