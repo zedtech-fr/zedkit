@@ -2,6 +2,7 @@
 // whole or partial. No dependency.
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
+import { parseFrontMatter } from "./frontmatter.mjs";
 import { headings, links, lines, prose, sections, skillRefs, slug } from "./md.mjs";
 
 export const MAX_WORDS = 1400; // past this, split the file
@@ -43,11 +44,6 @@ export function loadSkills(skillsDir) {
   return skills;
 }
 
-const frontMatter = (text) => {
-  const head = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
-  return Object.fromEntries(head.split("\n").map((l) => [l.split(": ")[0], l.slice(l.indexOf(": ") + 2)]));
-};
-
 export const isKnowledge = (rel) => rel.startsWith("knowledges/") && rel.endsWith(".md");
 export const isExample = (rel) => rel.startsWith("knowledges/examples/");
 export const isCardFamily = (rel, text) =>
@@ -76,10 +72,12 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
       errors.push(`${name}: SKILL.md is missing`);
       continue;
     }
-    const meta = frontMatter(index);
+    const front = parseFrontMatter(index);
+    for (const problem of front.errors) err("SKILL.md", problem);
+    const meta = front.meta;
     if (!name.startsWith("zedkit-")) errors.push(`${name}: the name must start with zedkit-, so it overwrites nobody's skill`);
     if (meta.name !== name) err("SKILL.md", "name must match the folder");
-    if (!meta.description || meta.description.length > 1024 || /[<>]/.test(meta.description))
+    if (!front.errors.length && (!meta.description || meta.description.length > 1024 || /[<>]/.test(meta.description)))
       err("SKILL.md", "description is required, 1024 characters at most, no angle brackets");
 
     for (const link of skill.symlinks) err(link, "symbolic link: a skill folder holds real files only");

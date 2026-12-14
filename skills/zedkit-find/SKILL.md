@@ -1,6 +1,6 @@
 ---
 name: zedkit-find
-description: Find the ZedKit knowledge that fits a problem described in someone's own words, when the technical term, the file or the owning skill is unknown, or when asked to look up references. It returns passages with why they match, their limits and their sources, from local files only. Not for a task that needs no lookup, and not for doing the work a passage describes.
+description: Find the ZedKit knowledge that fits a problem described in someone's own words, when the technical term, the file or the owning skill is unknown, or when asked to look up references. It returns passages with why they match, their limits and their sources, from local files only. Not for a task that needs no lookup, not for doing the work a passage describes, and not for working out what the person wants. An unclear goal is a question for them.
 ---
 
 # Find: the right passage, from the problem
@@ -19,6 +19,7 @@ Find reads data and starts no other skill. It informs a decision; it does not ma
 | a file, an id or a family is already known | open that passage by its route, or `show --id` |
 | the need is in the person's words, the source unknown, or it crosses skills | search, scoped with `--owner` as soon as the owner is known |
 | the person asks to look for references | search, then return what was found, with limits and sources. No audit, no campaign, no code change, no UX contract |
+| the goal itself is unclear (a link alone, no purpose) | do not search: say the goal is unclear, and ask the one question that settles it |
 | the evidence is thin, or two readings cannot both be right | abstain, or ask the one question that separates them |
 
 ## Search
