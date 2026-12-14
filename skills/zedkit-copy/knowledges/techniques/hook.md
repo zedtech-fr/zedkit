@@ -23,6 +23,7 @@ Complete a proven start: How, Why, What to do when, Before you, 7 ways to, To th
 **Use it when** you need fifteen drafts fast. **Not when** the formula promises more than the text holds.
 
 ## Qualify the reader
+<!-- aliases: à qui s'adresse; cibler le lecteur; public visé; se reconnaître; cible -->
 Name who it is for, so the right people recognise themselves.
 
 - ❌ Fewer abandoned carts.
@@ -33,6 +34,7 @@ Name who it is for, so the right people recognise themselves.
 **Use it when** the audience is mixed. **Not when** naming them points at health, age, money or religion.
 
 ## Curiosity gap
+<!-- aliases: curiosité; manque d'information; teaser -->
 Show that something is missing and why it matters to them.
 
 - ❌ About our invoicing.
@@ -45,6 +47,7 @@ Show that something is missing and why it matters to them.
 *Evidence: Loewenstein (1994), information gap. About curiosity, not sales.*
 
 ## Scene first
+<!-- aliases: anecdote d'ouverture; histoire d'entrée; storytelling; moment vécu -->
 One moment, in the present, with one detail.
 
 - ❌ Admin is a burden for tradespeople.
@@ -55,6 +58,7 @@ One moment, in the present, with one detail.
 **Use it when** the reader has lived it. **Not when** they came for one fact.
 
 ## Striking fact
+<!-- aliases: fait marquant; chiffre surprenant; statistique frappante; idée reçue contredite -->
 Open on a true figure or idea that contradicts what they expect.
 
 - ❌ Page speed matters.
@@ -65,6 +69,7 @@ Open on a true figure or idea that contradicts what they expect.
 **Use it when** you can prove it at once. **Not when** the number is rounded up or borrowed.
 
 ## Unexpected confession
+<!-- aliases: confession; aveu; transparence inattendue -->
 Say first what a seller would hide, then turn it into your reason.
 
 - ❌ We are experts in quotes.
@@ -75,6 +80,7 @@ Say first what a seller would hide, then turn it into your reason.
 **Use it when** it is true and followed by a concrete turn. **Not when** it only asks for pity.
 
 ## Conclusion first
+<!-- aliases: conclusion d'abord; verdict en premier; lecteurs pressés; résumé en tête; pyramide inversée -->
 Give the verdict, then the reasons.
 
 - ❌ We looked at several options over three weeks.
@@ -85,6 +91,7 @@ Give the verdict, then the reasons.
 **Use it when** readers are busy. **Not when** the tension of a story is the point.
 
 ## Preview zone
+<!-- aliases: aperçu; zone d'aperçu; boîte de réception; fil d'actualité; extrait visible -->
 Make title, subtitle and first two lines promise the payoff together.
 
 - ❌ A title, then two lines of background.

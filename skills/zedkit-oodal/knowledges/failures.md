@@ -16,6 +16,7 @@ Patterns seen when a goal does not get reached. They help you read your own log.
 **Limit.** A first failure is usually an execution slip. Going back to Orient after one failed run costs more than one more try in Act.
 
 ## Telling the causes apart
+<!-- aliases: distinguer les causes; diagnostic d'un échec; cause de l'échec -->
 
 The step to go back to is in the retry table of `SKILL.md`. These are the signs that point to each cause.
 
@@ -38,6 +39,7 @@ The step to go back to is in the retry table of `SKILL.md`. These are the signs 
 **Example.** The code compiles and the tests pass, but nobody tested resuming after an interruption. The answer is not "ready": status blocked or limit reached, with "resumption untested" under Missing and the test to run under Next.
 
 ## The goal that moved
+<!-- aliases: objectif qui bouge; cible déplacée; succès redéfini -->
 
 **Sign.** The success sentence in turn 4 differs from the one in turn 1, and it is easier to meet.
 
@@ -46,6 +48,7 @@ The step to go back to is in the retry table of `SKILL.md`. These are the signs 
 **Do.** Restore the original criterion, show the gap, and ask if a change is wanted.
 
 ## A retry for a proof you cannot get
+<!-- aliases: demande d'accès répétée; réessayer en vain -->
 
 **Sign.** The same access request, data pull or question is repeated.
 
@@ -54,6 +57,7 @@ The step to go back to is in the retry table of `SKILL.md`. These are the signs 
 **Do.** Record it as missing, carry on with what can be proven, and report it in the final answer.
 
 ## Fixing what the run broke
+<!-- aliases: régression; effet de bord -->
 
 **Sign.** A turn ends with the same number of failing checks as it started with, but different ones.
 

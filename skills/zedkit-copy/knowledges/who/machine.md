@@ -3,6 +3,7 @@
 For code, config, data, commit messages and anything a program parses. A person will still maintain it.
 
 ## Follow the contract
+<!-- aliases: respecter le contrat; format attendu; schéma; interface; API; convention de l'outil -->
 Syntax, schema, encoding and limits come first. Let the parser or the tests judge.
 
 - ❌ A date written "next Tuesday" in a data file.
@@ -13,6 +14,7 @@ Syntax, schema, encoding and limits come first. Let the parser or the tests judg
 **Use it when** a program reads it. **Not when** the text is free prose.
 
 ## Names that say intent
+<!-- aliases: nommer une variable; noms explicites; nom de fonction; nommage; lisibilité du code -->
 A name tells the next reader what the thing is for.
 
 - ❌ data2, tmpFinal, handleStuff
@@ -23,6 +25,7 @@ A name tells the next reader what the thing is for.
 **Use it when** you name anything that lasts. **Not when** a convention already fixes the name.
 
 ## Errors that say what to do
+<!-- aliases: message d'erreur technique; erreur de l'API; log; erreur lisible -->
 Say what failed, where, and the next step.
 
 - ❌ Error: invalid input.
@@ -44,6 +47,7 @@ The diff shows what changed; the message says why. Follow the repository's own f
 **Use it when** you write a commit message or log a change. **Not when** the change explains itself in one line.
 
 ## Less to maintain
+<!-- aliases: moins de code; maintenance; dette technique -->
 Every line must be kept working. Remove what nothing reads.
 
 - ❌ A second helper that does what the first does.

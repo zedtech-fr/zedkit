@@ -3,6 +3,7 @@
 The proof depends on who reads, and on the depth chosen in `SKILL.md`: the panel is for deep work. What counts as proof for each kind of reader is in [panels](knowledges/references/panels.md).
 
 ## Persona review
+<!-- aliases: relecture par persona -->
 
 Readers who match the real ones meet the text where they would meet it, and say what they do and think.
 
@@ -27,6 +28,7 @@ Harsh by default: a stop counts only if they can name the word that stopped them
 **8. Note the prediction**, then check it against real results. Keep that log private.
 
 ## Real people and real numbers
+<!-- aliases: test A/B; résultats réels -->
 
 Once sent, change one thing at a time and count the action; the protocol with five to ten people is in [panels](knowledges/references/panels.md#real-people-before-sending).
 
@@ -35,6 +37,7 @@ node <skill folder>/scripts/ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
 ```
 
 ## Before you ship
+<!-- aliases: avant de publier; dernière vérification; prêt à publier -->
 
 - [ ] Every number, name, delay and result comes from the facts given; otherwise mark `[to confirm]`.
 - [ ] The title's promise is kept by the text.

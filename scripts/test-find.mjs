@@ -7,8 +7,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildIndex, main, parseId, search, show, stem, tokenize } from "../skills/zedkit-find/scripts/find.mjs";
+import { buildIndex, isFrench, main, parseId, search, show, stem, stemFr, tokenize } from "../skills/zedkit-find/scripts/find.mjs";
+import { evaluate, fits, loadNeeds, rowOf } from "./lib/find-eval.mjs";
 import { walk } from "./lib/inventory.mjs";
+import { runNode, withoutRuntimeNotices } from "./lib/proc.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,8 +27,8 @@ function sandbox(keep = null) {
   return { base, skills, find: join(skills, "zedkit-find/scripts/find.mjs"), done: () => rmSync(base, { recursive: true, force: true }) };
 }
 const find = (script, args, cwd = tmpdir()) => {
-  const r = spawnSync(NODE, [script, ...args], { encoding: "utf8", cwd });
-  return { code: r.status, out: r.stdout, err: r.stderr, json: () => JSON.parse(r.stdout) };
+  const r = runNode(script, args, { cwd });
+  return { code: r.code, out: r.stdout, err: r.diagnostics, json: () => JSON.parse(r.stdout) };
 };
 const REAL = join(SKILLS, "zedkit-find/scripts/find.mjs");
 const FAMILY = "zedkit-ux/knowledges/techniques/control.md";
@@ -502,4 +504,188 @@ test("floors on the evaluation: a regression in ranking or abstention is caught"
   assert.ok(tuneEn.top3 >= 15 && heldEn.top3 >= 7, JSON.stringify({ tuneEn, heldEn }));
   assert.ok(heldFrAlso.top3 >= 10 && heldFrAlso.top1 >= 9, JSON.stringify(heldFrAlso));
   for (const r of [tuneEn, heldEn, heldFrAlso]) assert.ok(r.off <= 1, `off-topic results: ${r.off}`);
+});
+
+// ---- --limit is a promise ---------------------------------------------------------------------------------------
+
+/** Two owners that each answer half of a request, plus filler so no word is common. */
+function twoOwners() {
+  const base = mkdtempSync(join(tmpdir(), "zedkit-find-amb-"));
+  const make = (name, files) => {
+    mkdirSync(join(base, name, "knowledges"), { recursive: true });
+    writeFileSync(join(base, name, "SKILL.md"), `---\nname: ${name}\ndescription: test\n---\n# ${name}\n`);
+    for (const [file, body] of Object.entries(files)) writeFileSync(join(base, name, "knowledges", file), body);
+  };
+  const sec = (title) => `\n## ${title}\nA short passage about ${title.toLowerCase()} for the test corpus here.\n\n**Use it when** testing. **Not when** shipping.\n`;
+  make("zedkit-aaa", { "one.md": `# One\n${sec("Qalpha qbravo first")}${sec("Qalpha qbravo second")}${sec("Qalpha qbravo third")}` });
+  make("zedkit-bbb", { "two.md": `# Two\n${sec("Qcharlie qdelta first")}${sec("Qcharlie qdelta second")}${sec("Qcharlie qdelta third")}` });
+  make("zedkit-ccc", { "three.md": `# Three\n${sec("Qecho filler")}${Array.from({ length: 24 }, (_, i) => sec(`Zfill${String.fromCharCode(97 + (i % 26))}${i} filler`)).join("")}` });
+  return base;
+}
+const AMB = { query: "qalpha qbravo qcharlie qdelta qecho" };
+
+test("an ambiguous search keeps both owners in `ambiguity` and obeys --limit, for limits 1, 2, 3 and 10", () => {
+  const base = twoOwners();
+  try {
+    const index = buildIndex(base);
+    let reference = null;
+    for (const limit of [1, 2, 3, 10]) {
+      const out = search(index, { ...AMB, limit });
+      assert.equal(out.status, "ambiguous", `limit ${limit}`);
+      assert.deepEqual([...out.ambiguity.owners].sort(), ["zedkit-aaa", "zedkit-bbb"], `limit ${limit}`);
+      assert.ok(out.results.length >= 1 && out.results.length <= limit, `limit ${limit}: ${out.results.length} results`);
+      assert.ok(out.results.every(Boolean), "no null result");
+      assert.equal(new Set(out.results.map((r) => r.id)).size, out.results.length, "no duplicate");
+      assert.deepEqual(out.results.map((r) => r.rank), out.results.map((_, i) => i + 1), "ranks are 1..n");
+      assert.deepEqual(out, search(index, { ...AMB, limit }), "same input, same output");
+      if (limit >= 2) assert.ok(out.results.some((r) => r.owner === "zedkit-bbb"), `limit ${limit}: the rival owner is offered`);
+      if (limit === 1) assert.equal(out.results[0].owner, "zedkit-aaa");
+      if (limit === 3) reference = out.results.map((r) => r.id);
+    }
+    // diversification: the second owner is offered even when the first owner's file would fill the list
+    const two = search(index, { ...AMB, limit: 2 });
+    assert.deepEqual(two.results.map((r) => r.owner), ["zedkit-aaa", "zedkit-bbb"]);
+    assert.deepEqual(reference.slice(0, 1), two.results.slice(0, 1).map((r) => r.id));
+    // never more than two sections of one file
+    assert.ok(search(index, { ...AMB, limit: 10 }).results.filter((r) => r.owner === "zedkit-aaa").length <= 2);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+test("the command line gives at most --limit results on an ambiguous search, in text and JSON", () => {
+  const base = twoOwners();
+  try {
+    const script = join(base, "zedkit-aaa/scripts/find.mjs");
+    mkdirSync(dirname(script), { recursive: true });
+    cpSync(REAL, script);
+    for (const limit of ["1", "2"]) {
+      const out = find(script, ["search", "--query", AMB.query, "--limit", limit, "--json"], base).json();
+      assert.equal(out.status, "ambiguous");
+      assert.ok(out.results.length <= Number(limit), `limit ${limit}`);
+    }
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+});
+
+// ---- What is measured, and how ---------------------------------------------------------------------------------
+
+test("the development families exist, keep to their own split, and resolve to real passages", () => {
+  const dev = loadNeeds(ROOT, "dev");
+  assert.ok(dev.length >= 30 && dev.every((f) => f.split === "dev"));
+  assert.ok(dev.filter((f) => f.kind === "need" || f.kind === "trap").length >= 25);
+  assert.ok(dev.some((f) => f.kind === "offtopic") && dev.some((f) => f.kind === "ambiguous"));
+  const seen = new Set(needs.map((f) => f.family));
+  for (const f of dev) assert.ok(!seen.has(f.family), `${f.family} is also in needs.json`);
+  const index = buildIndex(SKILLS);
+  const ids = new Set(index.docs.map((d) => d.id));
+  const files = new Set(index.docs.map((d) => d.id.split("#")[0]));
+  const corpus = index.docs.map((d) => `${d.raw}\n${d.aliases.join(" ")}`).join("\n").toLowerCase();
+  for (const f of dev) {
+    assert.ok(f.fr && f.en && f.also, f.family);
+    for (const t of f.targets ?? []) assert.ok(t.startsWith("file:") ? files.has(t.slice(5)) : ids.has(t), `${f.family} ${t}`);
+    for (const q of [f.fr, f.en, f.also]) assert.ok(!corpus.includes(q.toLowerCase()), `the request "${q}" appears in the knowledge`);
+  }
+  assert.equal(loadNeeds(ROOT, "all").some((f) => f.split === "dev"), false, "the default split is the original tune and held families");
+});
+
+test("no alias repeats an evaluation request: aliases name concepts, not the questions asked of them", () => {
+  const index = buildIndex(SKILLS);
+  // Tune families were used to write the first aliases, as stated in needs.json; held and dev ones never are.
+  const everything = ["held", "dev"].flatMap((s) => loadNeeds(ROOT, s));
+  const requests = everything.flatMap((f) => [f.fr, f.en, f.also].map((q) => ({ family: f.family, tokens: new Set(tokenize(q)) })));
+  // Written before this evaluation was extended, kept as they were, and named here so that none is added unnoticed.
+  const earlier = new Set([
+    "zedkit-copy:knowledges/references/limits.md#never|fake scarcity",
+    "zedkit-copy:knowledges/references/limits.md#never|invented testimonial",
+    "zedkit-oodal:knowledges/failures.md#same-fix-same-failure|repeated attempts",
+    "zedkit-oodal:knowledges/failures.md#green-but-not-the-goal|tests pass",
+    "zedkit-ux:knowledges/techniques/control.md#suggestion-is-not-decision|pre-filled",
+    "zedkit-ux:knowledges/techniques/recover.md#safe-to-repeat|deux fois",
+  ]);
+  for (const d of index.docs)
+    for (const alias of d.aliases) {
+      const t = [...new Set(tokenize(alias))];
+      if (t.length < 2 || earlier.has(`${d.id}|${alias}`)) continue;
+      const echo = requests.find((r) => t.every((x) => r.tokens.has(x)));
+      assert.ok(!echo, `alias "${alias}" (${d.id}) contains only words of a request in ${echo?.family}`);
+    }
+});
+
+test("the report, the JSON and the tests count the same way", () => {
+  const direct = evaluate(ROOT, "held");
+  const run = spawnSync(NODE, [join(ROOT, "scripts/eval-find.mjs"), "--split", "held", "--json"], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  const json = JSON.parse(run.stdout);
+  assert.deepEqual(json.report, direct.report);
+  const text = spawnSync(NODE, [join(ROOT, "scripts/eval-find.mjs"), "--split", "held"], { encoding: "utf8" }).stdout;
+  const row = rowOf(direct, "retained", "FR raw");
+  const line = text.split("\n").find((l) => l.startsWith("retained ") && l.includes("FR raw"));
+  const cells = line.replace(/^retained\s+FR raw\s+/, "").trim().split(/\s+/).map(Number);
+  assert.deepEqual(cells.slice(0, 5), [row.needs, row.top1, row.top3, row.top1Ok, row.top3Ok]);
+  assert.ok(direct.report.every((r) => r.top3Ok <= r.top3 && r.top1Ok <= r.top1 && r.top1 <= r.top3 && r.noMatch + r.falseAmbiguous <= r.needs));
+});
+
+test("a plain request is read in its language, and a French verb ending does not hide a match", () => {
+  assert.equal(isFrench("Le bouton reste grisé après l'envoi"), true);
+  assert.equal(isFrench("the button stays disabled after sending"), false);
+  assert.equal(isFrench("Tous les tests passent"), true);
+  assert.equal(stemFr("passent"), "pass");
+  assert.equal(stemFr("corriger"), "corrig");
+  assert.equal(stemFr("agent"), "agent", "short words are left alone");
+  assert.deepEqual(tokenize("Combien de calories aujourd'hui, et plusieurs choses"), ["calory"], "question, time and quantity words say nothing");
+});
+
+test("the retry rule looks at the answer, never at the target", () => {
+  assert.equal(fits({ status: "no_match", results: [] }), false);
+  assert.equal(fits({ status: "ok", results: [{ id: "x", matched: [{ term: "a" }] }], query_terms: ["a", "b", "c"] }), false, "one word of several is not enough");
+  assert.equal(fits({ status: "ok", results: [{ id: "x", matched: [{ term: "a" }, { term: "b" }] }], query_terms: ["a", "b", "c"] }), true);
+  assert.equal(fits({ status: "ok", results: [{ id: "x", matched: [{ term: "a" }] }], query_terms: ["a"] }), true, "a one-word request is met by one word");
+});
+
+test("floors on every split: useful answers (status ok), false ambiguities and off-topic answers", () => {
+  // Measured on the final engine. A lower score or a higher error count fails. Held families are only scored, never used to choose a rule.
+  const floors = {
+    tune: { "FR raw": [13, 15], "EN raw": [15, 16], "FR + rewording always": [17, 17], "FR, then one rewording": [16, 17] },
+    held: { "FR raw": [8, 8], "EN raw": [7, 10], "FR + rewording always": [9, 11], "FR, then one rewording": [9, 11] },
+    dev: { "FR raw": [13, 17], "EN raw": [9, 14], "FR + rewording always": [22, 26], "FR, then one rewording": [21, 25] },
+  };
+  const ceilings = { tune: { falseAmbiguous: 0, offtopicAnswered: 0 }, held: { falseAmbiguous: 1, offtopicAnswered: 1 }, dev: { falseAmbiguous: 1, offtopicAnswered: 2 } };
+  for (const split of ["tune", "held", "dev"]) {
+    const result = evaluate(ROOT, split);
+    for (const [mode, [top1Ok, top3Ok]] of Object.entries(floors[split])) {
+      const row = rowOf(result, "retained", mode);
+      assert.ok(row.top1Ok >= top1Ok && row.top3Ok >= top3Ok, `${split} ${mode}: top1 ok ${row.top1Ok} (floor ${top1Ok}), top3 ok ${row.top3Ok} (floor ${top3Ok})`);
+      for (const [k, max] of Object.entries(ceilings[split])) assert.ok(row[k] <= max, `${split} ${mode}: ${k} ${row[k]} (ceiling ${max})`);
+    }
+  }
+});
+
+test("the adaptive strategy retries at most once and never asks for a third try", () => {
+  const result = evaluate(ROOT, "tune");
+  const adaptive = rowOf(result, "retained", "FR, then one rewording");
+  const always = rowOf(result, "retained", "FR + rewording always");
+  assert.ok(adaptive.retried <= adaptive.needs + adaptive.offtopic + adaptive.ambiguous);
+  assert.ok(adaptive.top3Ok >= rowOf(result, "retained", "FR raw").top3Ok, "a retry never makes the useful score worse than the first try alone");
+  assert.ok(always.retried === 0);
+});
+
+// ---- The tests read the script's stderr, not Node's notices ---------------------------------------------------------
+
+test("only Node's own notices are dropped from stderr; the script's diagnostics stay, and the contract stays tested", () => {
+  const notice = "(node:4242) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n";
+  assert.equal(withoutRuntimeNotices(notice), "");
+  assert.equal(withoutRuntimeNotices(`${notice}zedkit-find: 3 is not an id\n`), "zedkit-find: 3 is not an id\n");
+  for (const ours of ["Warning: ours, without a process id\n", "zedkit-find: Warning: not Node's\n", "Error: boom\n"]) assert.equal(withoutRuntimeNotices(ours), ours);
+  // Real run: with a proxy variable and NODE_USE_ENV_PROXY, some Node versions print the notice. The command's own output is unchanged.
+  const env = { ...process.env, NODE_USE_ENV_PROXY: "1", HTTP_PROXY: "http://127.0.0.1:9", HTTPS_PROXY: "http://127.0.0.1:9" };
+  const ok = runNode(REAL, ["search", "--query", "commit message", "--json"], { env });
+  assert.equal(ok.code, 0);
+  assert.equal(JSON.parse(ok.stdout).status, "ok", "stdout is JSON and nothing else");
+  assert.equal(ok.diagnostics, "", "the script itself wrote nothing on stderr");
+  const bad = runNode(REAL, ["show", "--id", "not-an-id", "--json"], { env });
+  assert.equal(bad.code, 3);
+  assert.ok(bad.diagnostics.startsWith("zedkit-find:"), "its own diagnostic is kept and still on stderr");
+  assert.equal(JSON.parse(bad.stdout).status, "error");
 });

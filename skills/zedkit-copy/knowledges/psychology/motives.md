@@ -31,6 +31,7 @@ The seven deadly sins, used by copywriters as a creative grid. Not science. Pick
 | lust | desire, love | the love moment when the product is about love | sex added to an unrelated product |
 
 ## Fears
+<!-- aliases: peurs; craintes du client; freins émotionnels -->
 
 Name a fear only with its way out, in the same text and as close as you can. A fear named and left open is exploitation.
 

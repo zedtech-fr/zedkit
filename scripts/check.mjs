@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyse } from "../skills/zedkit-copy/scripts/analyse.mjs";
 import { headings, links } from "./lib/md.mjs";
+import { consistency } from "./lib/dist.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -13,6 +14,7 @@ const rel = (path) => relative(ROOT, path).replaceAll("\\", "/");
 const result = validateSkills(join(ROOT, "skills"));
 const errors = [...result.errors.map((e) => `skills/${e}`)];
 const { skills, cards } = result;
+errors.push(...consistency(ROOT));
 
 // The repo's own documents: every link and anchor must resolve.
 for (const name of ["README.md", "AGENTS.md", "CONTRIBUTING.md"]) {

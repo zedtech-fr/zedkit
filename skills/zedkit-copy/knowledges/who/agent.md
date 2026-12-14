@@ -14,6 +14,7 @@ The first lines decide whether the text gets loaded: name the task and the trigg
 **Use it when** you write a skill, a tool or a page to be found. **Not when** the text is always loaded anyway.
 
 ## Give the reason
+<!-- aliases: donner la raison -->
 State the rule and why, so the agent can handle the case you did not list.
 
 - ❌ NEVER use long sentences.
@@ -24,6 +25,7 @@ State the rule and why, so the agent can handle the case you did not list.
 **Use it when** judgment is needed. **Not when** it is a hard safety limit: state it flat.
 
 ## Stand alone
+<!-- aliases: consigne autonome; contexte complet; sans contexte préalable; instruction compréhensible seule -->
 Each section makes sense when read by itself: names instead of "it" or "as above".
 
 - ❌ Do the same as before for the other one.
@@ -34,6 +36,7 @@ Each section makes sense when read by itself: names instead of "it" or "as above
 **Use it when** the text is long or read in pieces. **Not when** it is three lines.
 
 ## Show good and bad
+<!-- aliases: contre-exemple -->
 One real example of each beats a page of adjectives.
 
 - ❌ Write in a friendly but professional tone.
@@ -44,6 +47,7 @@ One real example of each beats a page of adjectives.
 **Use it when** the wanted result has a shape. **Not when** the example would be copied word for word.
 
 ## Define done
+<!-- aliases: définir le fini; critère de réussite; quand s'arrêter; définition de terminé; condition d'arrêt -->
 Say what must be true at the end and how to check it.
 
 - ❌ Improve the page.
@@ -54,6 +58,7 @@ Say what must be true at the end and how to check it.
 **Use it when** the agent works alone. **Not when** you want a conversation first.
 
 ## Load only what is needed
+<!-- aliases: charger le nécessaire; contexte trop long; réduire le contexte; limite de contexte; trop de documents -->
 A short entry file that points to the detail costs less than one long file.
 
 - ❌ Every rule in one file, read on every task.

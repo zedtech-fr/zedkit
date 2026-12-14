@@ -3,6 +3,7 @@
 Use one or two per text. Presuppose and assert only what you can source.
 
 ## Presupposition
+<!-- aliases: présupposition; sous-entendu -->
 Word the sentence so the next logical step is taken as given.
 
 - ❌ If you have time, would you look at the new version?
@@ -13,6 +14,7 @@ Word the sentence so the next logical step is taken as given.
 **Use it when** the step is small and natural: look, read, compare. **Not when** it assumes a purchase or a consent.
 
 ## Presupposing question
+<!-- aliases: question présupposée -->
 Ask why, which, how or when: the fact inside the question is taken as true.
 
 - ❌ Do you lose orders at checkout?
@@ -25,6 +27,7 @@ Ask why, which, how or when: the fact inside the question is taken as true.
 *Evidence: Wegner and colleagues (1981): a headline question alone can plant a belief.*
 
 ## No easy "no"
+<!-- aliases: question fermée; oui ou non; refus facile -->
 Ask so that "no" is not an answer.
 
 - ❌ Tired of late payments?
@@ -45,6 +48,7 @@ Let the reader picture the gain while answering.
 **Use it when** you move to the solution. **Not when** the dream is bigger than what the text delivers.
 
 ## Pace, then lead
+<!-- aliases: accompagner puis guider; synchronisation; empathie avant conseil -->
 State two or three things they already live, then your idea.
 
 - ❌ Buy our audit.
@@ -55,6 +59,7 @@ State two or three things they already live, then your idea.
 **Use it when** the reader doubts. **Not when** a statement may be false for them.
 
 ## Because
+<!-- aliases: parce que; donner la raison; justifier une demande; motif -->
 Give the reason with the request.
 
 - ❌ Reply before Friday.
@@ -67,6 +72,7 @@ Give the reason with the request.
 *Evidence: [Langer, Blank and Chanowitz (1978)](https://doi.org/10.1037/0022-3514.36.6.635), small requests only.*
 
 ## Reframe
+<!-- aliases: recadrer; changer de perspective; reformulation du problème -->
 Give the same true fact another frame.
 
 - ❌ 360 € a year.
@@ -79,6 +85,7 @@ Give the same true fact another frame.
 *Evidence: framing effects, [Tversky and Kahneman (1981)](https://pubmed.ncbi.nlm.nih.gov/7455683/).*
 
 ## Anchor
+<!-- aliases: ancrage; prix de référence; point de comparaison; effet d'ancrage -->
 Give the reference figure before yours.
 
 - ❌ Our plan is 90 €.
@@ -89,6 +96,7 @@ Give the reference figure before yours.
 **Use it when** the reference is real and comparable. **Not when** it is a made-up "was" price.
 
 ## Loss framing
+<!-- aliases: ce qu'on perd; coût de l'inaction; formuler en perte -->
 Say what not acting costs.
 
 - ❌ Win back an evening.
@@ -99,6 +107,7 @@ Say what not acting costs.
 **Use it when** the loss is real and measured. **Not when** the reader is anxious or vulnerable.
 
 ## Warn off
+<!-- aliases: décourager; mise en garde; filtrer les clients -->
 Say what not to do, why, then what to do.
 
 - ❌ Write your terms first.
@@ -109,6 +118,7 @@ Say what not to do, why, then what to do.
 **Use it when** there is a known trap. **Not when** there is no real risk.
 
 ## Say who it is not for
+<!-- aliases: exclure; public non concerné -->
 Exclude honestly: those who stay feel concerned.
 
 - ❌ Perfect for everyone.
@@ -119,6 +129,7 @@ Exclude honestly: those who stay feel concerned.
 **Use it when** it truly excludes some readers. **Not when** it is a flattering disguise.
 
 ## Shared enemy
+<!-- aliases: ennemi commun; adversaire commun; cause commune; front commun -->
 Oppose a practice you have also committed, never a person or a group.
 
 - ❌ Agencies are crooks.

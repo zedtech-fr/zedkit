@@ -1,6 +1,7 @@
 # Imagine: make them see and feel
 
 ## Show the emotion
+<!-- aliases: montrer l'émotion; détails sensoriels -->
 Do not name the feeling: show the sign of it, in a scene.
 
 - ❌ It was very frustrating.
@@ -11,6 +12,7 @@ Do not name the feeling: show the sign of it, in a scene.
 **Use it when** a sentence names an emotion. **Not when** you lack the real details: ask for them.
 
 ## You know that moment
+<!-- aliases: situation familière; reconnaissance -->
 "You know how it goes" (*vous savez comment c'est*): point at a moment they have lived, and their memory draws it.
 
 - ❌ Imagine your visitors buying without hesitating.
@@ -23,6 +25,7 @@ Do not name the feeling: show the sign of it, in a scene.
 *Evidence: self-referencing, [Burnkrant and Unnava (1995)](https://econpapers.repec.org/RePEc:oup:jconrs:v:22:y:1995:i:1:p:17-26), [Escalas (2007)](https://doi.org/10.1086/510216). What follows must hold up.*
 
 ## Picture the after
+<!-- aliases: imaginer l'après; projection; scène après l'achat; avant et après; futur désiré -->
 Describe the next moment as if the step were taken.
 
 - ❌ Improve your shop's results.
@@ -35,6 +38,7 @@ Describe the next moment as if the step were taken.
 *Evidence: [Elder and Krishna (2012)](https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/661531), mental simulation raises intent; it backfires on unpleasant use.*
 
 ## It is like
+<!-- aliases: comparaison; métaphore; analogie; c'est comme; image parlante -->
 Turn an abstract point into a thing they can see. If you cannot draw it, it is not an image.
 
 - ❌ Backups secure your data.
@@ -45,6 +49,7 @@ Turn an abstract point into a thing they can see. If you cannot draw it, it is n
 **Use it when** an abstract noun carries the sentence. **Not when** the image takes more room than the idea.
 
 ## One universe
+<!-- aliases: univers unique; cohérence d'images; métaphore filée -->
 Draw every image from the same world, one the reader knows.
 
 - ❌ A rocket, a garden and a chess game on one page.
@@ -55,6 +60,7 @@ Draw every image from the same world, one the reader knows.
 **Use it when** a text needs several images. **Not when** one is enough.
 
 ## Contrast
+<!-- aliases: contraste; opposition; avant contre après; mettre en opposition -->
 Put two facts or two pictures side by side and let the gap speak.
 
 - ❌ Booking is now much simpler.
@@ -65,6 +71,7 @@ Put two facts or two pictures side by side and let the gap speak.
 **Use it when** before and after, expected and obtained differ. **Not when** the two cannot be compared.
 
 ## Leave a blank
+<!-- aliases: laisser un blanc; laisser imaginer; non-dit -->
 Skip the middle, or give two facts and no conclusion.
 
 - ❌ We launched, waited all night, and nothing happened.

@@ -12,6 +12,7 @@ Run `node <skill folder>/scripts/measure.mjs draft.md`, then read what a count c
 | doubt words, hype, filler | none, unless true and needed |
 
 ## Egometer
+<!-- aliases: trop de je; parler de soi; vous contre nous; tu ou je -->
 Count "you" against "I", "we" and your brand: who is the text about?
 
 - ❌ We have baked our bread with passion since 1998. Our ovens are unique.
@@ -33,6 +34,7 @@ Count each sentence: a reader loses the start of a long one.
 **Use it when** you edit any draft. **Not when** cutting would separate a cause from its effect.
 
 ## Syllables per word
+<!-- aliases: mots longs; mots compliqués; vocabulaire simple; mots courts -->
 Long words slow the eye: take the shorter one that means the same.
 
 - ❌ Utilise our functionality to facilitate reimbursement.
@@ -43,6 +45,7 @@ Long words slow the eye: take the shorter one that means the same.
 **Use it when** the score reads "some effort" or "hard". **Not when** the long word is the exact term your reader uses.
 
 ## Title length
+<!-- aliases: longueur du titre; titre trop long; objet de mail; titre coupé; huit mots -->
 Eight words or fewer, so it is read at a glance and not cut.
 
 - ❌ Everything you have always wanted to know about how to handle late payments
@@ -53,6 +56,7 @@ Eight words or fewer, so it is read at a glance and not cut.
 **Use it when** you write a title, a subject or a button. **Not when** a longer title is clearer: keep it, and check what gets cut.
 
 ## Many titles
+<!-- aliases: écrire plusieurs titres; quinze titres; variantes de titre; choisir un titre -->
 Write fifteen, keep three, turn the rest into subheads.
 
 - ❌ The first title that came, sent as it is.
@@ -63,6 +67,7 @@ Write fifteen, keep three, turn the rest into subheads.
 **Use it when** the title carries the result: ad, subject line, article. **Not when** it is an internal note.
 
 ## Mask test
+<!-- aliases: test du masque; cacher le titre; cohérence titre texte -->
 Hide the title: does the first line still give a reason to read? Hide the text: does the title?
 
 - ❌ A title, then "In today's world, communication matters."
@@ -73,6 +78,7 @@ Hide the title: does the first line still give a reason to read? Hide the text: 
 **Use it when** you have written the opening. **Not when** the text has no title.
 
 ## Doubt words
+<!-- aliases: mots de doute; peut-être; essayer; formulation hésitante; conditionnel; ton hésitant -->
 "Maybe", "try", "possibly": each one says you are not sure.
 
 - ❌ Our lessons could perhaps help you feel more at ease.
@@ -83,6 +89,7 @@ Hide the title: does the first line still give a reason to read? Hide the text: 
 **Use it when** you know the claim is true. **Not when** the doubt is real: say what is uncertain.
 
 ## Empty words
+<!-- aliases: mots vides; superlatifs; le meilleur; formules creuses; adjectifs vagues -->
 "Unique", "amazing", "quality": words any competitor could paste.
 
 - ❌ A unique and exceptional experience of superior quality.
@@ -93,6 +100,7 @@ Hide the title: does the first line still give a reason to read? Hide the text: 
 **Use it when** you reread the draft. **Not when** the word is a proven fact: show the proof beside it.
 
 ## Read aloud
+<!-- aliases: relecture orale; souffle; trébucher -->
 Where you stumble, run out of breath or feel silly, the reader leaves.
 
 - ❌ A clause, inside a clause, that concerns a third clause.

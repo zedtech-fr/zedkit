@@ -3,6 +3,7 @@
 **Remove first.** If one sensible default suits nearly everyone and is easy to change, a choice screen is only a cost.
 
 ## Their words, less on screen
+<!-- aliases: leurs mots; formulaire trop chargé; vocabulaire de l'utilisateur; onboarding; réglages -->
 Use their vocabulary, show the next thing needed, and keep the rest one tap away.
 
 - ❌ "Configure the ingestion mapping schema."
@@ -13,6 +14,7 @@ Use their vocabulary, show the next thing needed, and keep the rest one tap away
 **Use it when** you design a form, settings or onboarding. **Not when** experts need speed: keep their shortcuts, and do not split one field per screen for them.
 
 ## Recommended, reversible default
+<!-- aliases: valeur par défaut; option recommandée; présélection; paramètre préchoisi -->
 Pre-select what suits most people, say why, and make it easy to change.
 
 - ❌ Marketing emails ticked by default.
@@ -23,6 +25,7 @@ Pre-select what suits most people, say why, and make it easy to change.
 **Use it when** a choice slows people down. **Not when** it hides a cost or a consent. Keep useful friction before an irreversible act.
 
 ## Make it theirs
+<!-- aliases: personnalisation; personnaliser -->
 A small choice on their own data changes a result they keep.
 
 - ❌ Drag five decorative widgets to "personalise".

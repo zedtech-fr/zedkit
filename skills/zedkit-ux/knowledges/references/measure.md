@@ -3,6 +3,7 @@
 Nothing here gives a universal threshold. Fix the population, the window, the baseline and the decision rule before the test. If the volume or the method cannot conclude, keep the doubt.
 
 ## A task test
+<!-- aliases: usabilité; séance d'observation -->
 
 Give a neutral task without saying how to do it, and include a trap. One person explains, another observes.
 
@@ -11,6 +12,7 @@ Give a neutral task without saying how to do it, and include a trap. One person 
 The file holds one column that the product will match wrongly. Note the help needed, whether the result is exact, the hesitations, any lost work, and what they think was saved.
 
 ## First value
+<!-- aliases: première valeur; premier résultat obtenu; moment de valeur; activation -->
 
 Define it as an event with a success condition. For a quote import: a usable preview after the needed data was checked. An open screen is not first value.
 
@@ -32,6 +34,7 @@ Measure only what is justified: no document contents, tokens, raw personal field
 *Evidence: [Rodden, Hutchinson and Fu (2010), HEART](https://research.google/pubs/pub36299/): go from goals to signals to metrics, normalise raw counts, and combine metrics with research. A short-term gain can cost users over time.*
 
 ## A hypothesis you can lose
+<!-- aliases: hypothèse réfutable; critère d'échec -->
 
 Write it so that a result can prove it wrong.
 

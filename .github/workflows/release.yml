@@ -1,0 +1,29 @@
+name: release
+# Push a tag such as v0.2.0 (the same number as the VERSION file). The workflow tests, builds the packages and
+# publishes on a GitHub Release: the three ZIP files, one <package>.sha256 for each, and SHA256SUMS for all.
+# It builds the install page as a last check, and does not publish it: putting dist/site online is a manual step.
+# It needs no secret: the token of the run is enough.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The tag is the version
+        run: test "${GITHUB_REF_NAME}" = "v$(cat VERSION)"
+      - run: node scripts/check.mjs
+      - run: node --test scripts/test*.mjs
+      - run: node scripts/build-plugins.mjs
+      - name: Build the install page (checked, not published)
+        run: node scripts/build-site.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 dist/SHA256SUMS --title "ZedKit $GITHUB_REF_NAME" --generate-notes --verify-tag

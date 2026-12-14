@@ -33,3 +33,18 @@ Moving a family is allowed if nothing is lost. Run `node scripts/inventory.mjs -
 ## Assets and examples
 
 Templates and runnable data go in `skills/<skill>/assets/`, one copy each. When you move one, update its consumers (`scripts/test-ux.mjs`, the guides that link to it) and the paths in the README.
+
+## Release
+
+1. Change `VERSION` and the same number in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) and `distribution/chatgpt/plugin.json`. `node scripts/check.mjs` tells you if one is missed. A package that has already circulated under a number keeps it: never reuse a number for different content.
+2. Run the checks and tests, then `node scripts/build-plugins.mjs` and look at `dist/`.
+3. Merge to `main`, then tag that commit and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
+4. The `release` workflow checks that the tag equals `VERSION`, runs the checks and tests again, builds the packages and publishes on a GitHub Release: the three ZIP files, one `<package>.sha256` for each, and `SHA256SUMS`. It also builds the install page as a check; it does not publish it.
+5. Publish `dist/site/` where the install page lives, after the release exists (its links point at the release). That step is manual and not automated.
+6. The Claude Code command `/plugin marketplace add zedtech-fr/zedkit` follows `main`: it is only as good as what `main` holds. Try it, and the imports in ChatGPT and the Claude app, from the published release before you announce a client as tested.
+
+Never put a secret, a client name, a voice profile or a private link in `skills/`, `assets/` or a manifest: they ship in every package.
+
+## The logo
+
+`assets/zedtech.svg` is the ZedTech mark, copied unchanged from the zedtech.fr website source (`apps/web/public/icon.svg`). It belongs to ZedTech. This repository does not say whether the MIT licence extends to the mark or whether it is reserved: decide and write it here before publishing. It ships in the ChatGPT package as its icon.
