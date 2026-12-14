@@ -1,0 +1,87 @@
+# Style: the sentences
+
+## Imperative or infinitive
+Choose the form from what the sentence does.
+
+| The sentence | Form | Example |
+|---|---|---|
+| promises or warns (title, subhead, punchline) | imperative | Stop retyping your quotes. |
+| explains or advises | should, could | You could start with one client. |
+| labels an action (French buttons, lists) | infinitive | *Réserver mon audit* (book my audit) |
+
+- ❌ Use this rule tonight and test it on all your files.
+- ✅ You could paste this rule into one file tonight.
+- ❌ You might want to consider booking.
+- ✅ Book your lesson.
+
+**Use it when** orders pile up in a text. **Not when** it is a procedure the reader asked for.
+
+## Short and concrete
+Everyday words, active verbs, about twenty words a sentence at most.
+
+- ❌ Implementation of the solution enables optimisation.
+- ✅ It cuts your setup to one step.
+- ❌ We proceed to the dispatch of your order.
+- ✅ We ship today.
+
+**Use it when** you write any draft. **Not when** the reader uses the technical term daily.
+
+## Say it straight
+Drop "maybe", "try to" and the conditional where you mean the statement.
+
+- ❌ This could perhaps help you save time.
+- ✅ This saves you the retyping.
+- ❌ I think we could maybe fix it.
+- ✅ I will fix it on Tuesday.
+
+**Use it when** the claim is true and proven. **Not when** the doubt is real: keep it and say why.
+
+## Rhythm
+Long sentence, short one. Three of a kind, then a break. One line alone for what matters.
+
+- ❌ Five sentences of the same length in a row.
+- ✅ We tested it for a month on every order. Nothing broke.
+- ❌ We bake, we sell, we clean, we close, we rest.
+- ✅ The dough rests all night while the town sleeps. You should too.
+
+**Use it when** the text reads flat. **Not when** it is a procedure.
+
+## Punchline
+Land on the strong word: a reversal, one detail too many, an understatement, a callback, self-mockery.
+
+- ❌ It was funny because I was the blocker myself.
+- ✅ Nothing moved without the manager's approval. I was the manager.
+- ❌ The plant died, which is sad because I had forgotten it.
+- ✅ I watered it faithfully. The plastic one.
+
+**Use it when** a section trails off. **Not when** it needs explaining or carries no information.
+
+## Return of a word
+One key word or object comes back until it carries the idea.
+
+- ❌ Quote, estimate, proposal and offer for one thing.
+- ✅ "The quote", every time.
+- ❌ Slot, appointment, booking and time window for one thing.
+- ✅ "Your slot", from the ad to the reminder.
+
+**Use it when** there is one idea to remember. **Not when** it reads as filler.
+
+## Your spoken voice
+Write it the way you would tell it to one person.
+
+- ❌ It should be noted that difficulties were encountered.
+- ✅ I got stuck. Here is where.
+- ❌ We remain at your disposal for any further information.
+- ✅ Ask me anything. I read every message.
+
+**Use it when** the draft sounds like a brochure. **Not when** the channel requires formal wording.
+
+## Cut pass
+Remove each word; if nothing is lost, leave it out. Aim for a third.
+
+- ❌ We are really very pleased to announce that we now offer
+- ✅ New:
+- ❌ In order to be able to help you, we would need to have
+- ✅ To help you, we need
+
+**Use it when** you do the last pass. **Not when** the detail carries the scene or the proof.

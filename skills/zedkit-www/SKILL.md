@@ -1,0 +1,57 @@
+---
+name: zedkit-www
+description: Settle who will read or use a thing, then choose a technique with What, When and Why, tied to an observable fact, with "do nothing" as a real option. Use before writing anything, before applying a technique, to justify a choice, or to understand why a result failed.
+---
+
+# WWW: who first, then What, When, Why
+
+**When**: several techniques could apply, or the choice may be questioned.
+**When not**: the choice is imposed (law, platform limit, team rule).
+**Why**: a reason tied to a fact can be checked later; a habit cannot.
+
+## Who
+
+Ask it before anything that will be read: **human**, **AI agent**, **search engine** or **machine**. The main reader wins a conflict. What works on one can fail on another.
+
+For a human, settle four more things before any technique (`zedkit-copy`, folder `psychology/`):
+
+1. **Need and motive**: what they lack, what pulls them, what they fear.
+2. **State on arrival**: where they are, what they feel, what they expect to read.
+3. **Emotion wanted**: one per passage, and the path from the first to the last.
+4. **Action**: what they do right after.
+
+The technique comes last: the one that carries that emotion for that reader.
+
+## What, When, Why
+
+A technique's own card says when it works **in general**. WWW records why it is right **here**.
+
+```
+Who:   <main reader, and where they meet it>
+Feel:  <state on arrival> to <emotion wanted>  (humans only)
+What:  <technique name, or "nothing">
+When:  <the exact place>
+Why:   <a fact you can point to>, so <why this beats the other options, including nothing>
+Proof: <what will show it worked>
+```
+
+"It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is.
+
+## Choose
+
+1. Read the facts: reader, goal, channel, limits.
+2. Open only the file that matches the problem.
+3. Drop every technique whose **Not when** matches.
+4. Keep zero to three. Use none when what exists already serves the goal. Beyond three, the reader sees the machinery.
+
+## When it fails, name what failed
+
+| Symptom | Fault |
+|---|---|
+| wrong register for the reader | Who |
+| right words, wrong feeling | Feel: the motive or the emotion |
+| wrong tool | What |
+| right tool, wrong place | When |
+| situation misread | Why |
+| good choice, poorly done | execution |
+| "it passed" but did not work | the proof |
