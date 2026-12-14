@@ -6,22 +6,41 @@ on:
 permissions:
   contents: read
 jobs:
+  # Documentation-only changes (the READMEs, TRY.md, docs/*.md) get the quick check on one Node.
+  # Anything else, or anything unknown, gets the full checks on every supported Node.
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      nodes: ${{ steps.scope.outputs.nodes }}
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        run: |
+          full=true
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            changed=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+            if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(README(\.fr)?\.md|TRY\.md|LICENSE|docs/.*\.md)$'; then full=false; fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          if [ "$full" = true ]; then echo 'nodes=[18,22,24]' >> "$GITHUB_OUTPUT"; else echo 'nodes=[22]' >> "$GITHUB_OUTPUT"; fi
   test:
+    needs: scope
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [18, 22, 24]
+        node: ${{ fromJSON(needs.scope.outputs.nodes) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      # The only dependency is `yaml`, for the strict front matter check. The skills and their scripts need none.
+      # The only dependency is `yaml`, for the front matter check. The skills and their scripts need none.
       - run: npm ci
-      - run: node scripts/check.mjs
-      - run: node --test scripts/test*.mjs
-      - run: node scripts/build-plugins.mjs --check
-      # --check writes nothing, so build the packages and read the bytes that were written.
-      - run: node scripts/build-plugins.mjs
-      - name: Strict YAML check of the sources and of the three packages
-        run: node scripts/validate-skills-yaml.mjs --dist dist --require-dist
+      - run: npm run check
+      - if: needs.scope.outputs.full == 'true'
+        run: npm test
+      - if: needs.scope.outputs.full == 'true'
+        run: node scripts/build.mjs --check

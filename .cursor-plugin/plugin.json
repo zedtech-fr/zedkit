@@ -1,0 +1,10 @@
+{
+  "name": "zedkit",
+  "version": "0.2.1",
+  "description": "Give your AI assistant a few fundamentals of user psychology, UX and copywriting. Explore practical techniques, examples, counterexamples and guidance on when to use them and when to leave them alone. Open source. English and French.",
+  "author": { "name": "ZedTech" },
+  "homepage": "https://github.com/zedtech-fr/zedkit",
+  "repository": "https://github.com/zedtech-fr/zedkit",
+  "license": "MIT",
+  "keywords": ["user-psychology", "user-experience", "ux", "copywriting", "user-journeys", "ai-skills"]
+}

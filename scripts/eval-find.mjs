@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Measure how well find.mjs retrieves knowledge from a described problem, against two plainer methods,
-// on the same corpus and the same needs (scripts/fixtures/find-eval/).
+// on the same corpus and the same needs (evals/find/).
 //   node scripts/eval-find.mjs [--split tune|held|dev|all] [--json] [--failures]
 // Titles only and full text use the same words and the same sections. They have no abstention rule: any match is a result.
 // Ranking (top1, top3) and the decision the agent acts on (the same, with status ok) are counted apart, as are false

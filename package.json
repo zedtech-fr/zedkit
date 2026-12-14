@@ -9,7 +9,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "test": "node --test scripts/test*.mjs",
-    "validate:yaml": "node scripts/build-plugins.mjs && node scripts/validate-skills-yaml.mjs --dist dist --require-dist"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "yaml": "2.9.1"

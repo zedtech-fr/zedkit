@@ -6,7 +6,7 @@ What `zedkit-oodal` and the specialists must show when someone calls ZedKit, or 
 
 | Level | What it shows | What it cannot show |
 |---|---|---|
-| 1. Deterministic | `node --test scripts/test-oodal.mjs`: the rules are written in the instructions an assistant always reads, the five doors carry the same test, every area has a scenario, same-words pairs differ by context, each rule points at a section that exists. `scripts/test-yaml.mjs`: every SKILL.md parses as YAML, in the sources and in the three packages | what a model does with them |
+| 1. Deterministic | `node --test scripts/test-evals.mjs`: the scenarios are well formed, each rule points at a section that exists, and the reply grader accepts the sample replies written to pass and refuses those written to fail. `npm run check`: every SKILL.md parses as YAML. Neither reads the wording of an instruction | what a model does with them |
 | 2. Reading by hand | someone starts from each module in turn and follows the instructions as written, looking for a contradiction, a loop between skills, or a rule that only one door states. Replies written by an assistant playing itself belong here: they are simulations | how a real client chooses a skill, or how a model behaves |
 | 3. Clean sessions | the scenarios played in a real client with the skills installed, the model never shown the expected answer or a hidden hint | nothing: this is the one that counts, and it is the one not yet done |
 

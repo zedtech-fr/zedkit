@@ -4,14 +4,14 @@
     "name": "ZedTech"
   },
   "metadata": {
-    "description": "ZedKit: skills for writing, user journeys and choosing techniques from observable facts.",
-    "version": "0.2.0"
+    "description": "User psychology, UX and copywriting for AI agents.",
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "zedkit",
       "source": "./",
-      "description": "Five skills: a loop that keeps work on its goal, a way to choose techniques from facts, copywriting, user journeys, and a finder for the right passage."
+      "description": "User psychology, UX and copywriting for AI agents."
     }
   ]
 }

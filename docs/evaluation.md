@@ -1,0 +1,43 @@
+# What is checked, and what is not
+
+ZedKit separates three levels of verification. Almost everything automated here sits on the first, a little on the second, and nothing on the third.
+
+| Level | Question | What exists today |
+|---|---|---|
+| Compliance | Was the requested work done? | structure checks, link and anchor checks, the UX review contract script, the scenarios below |
+| Quality | Are the choices relevant and defensible? | a person reading the result; cards that say when not to use a technique |
+| Real effect | Did user behavior change? | nothing: no measurement with real readers or users has been made with this kit |
+
+## What is not proven
+
+Most techniques are craft rules. A few cite research. None has been measured with this kit on real readers or users. The examples are invented, and no product result is shown. A passage that is relevant to a request is not proof that it is true.
+
+## The automated checks
+
+```bash
+npm ci            # once: the only dependency is `yaml`, development only
+npm run check     # skills, routes, links and anchors, manifests, cycles; authoring guidance only warns
+npm test          # the scripts, the installer, the packages, find
+npm run build     # the three ZIP packages and the install page into dist/
+```
+
+The checks refuse a broken link or anchor, a knowledge file nobody routes to, an absolute path, a cycle between skills, a symbolic link, invalid front matter, and a manifest that disagrees with `VERSION`. They say nothing about wording: no test reads the READMEs, and none freezes a sentence of a skill. Matching an instruction proves nothing about what a model does with it.
+
+## Quality scenarios and search relevance
+
+Run by hand, never in CI:
+
+```bash
+node scripts/eval-find.mjs --split tune|held|dev   # relevance of find against titles only and full text
+node scripts/grade-reply.mjs --scenario <id> --file reply.txt   # grade a real reply against a QA scenario that has an executable check
+```
+
+The scenarios that guard the entry point are in [evals/oodal-qa](../evals/oodal-qa/README.md): a person plays them in a real client.
+
+## Limits of the search
+
+`eval-find.mjs` compares the retained method with titles only and full text. It counts apart a target in the first one or three results, the same with status `ok`, false ambiguities, real ambiguities found, abstentions and off-topic answers, and an agent that asks once in French then once with a rewording. Search is a local lexical match, not a model: a French request finds less than an English one, `ambiguous` is a weak signal, and the families are written by the people who wrote the corpus, with no real user log.
+
+## Structural QA is not client behavior
+
+The UX contract shows a review was done in an orderly way. The text counts show what a text contains. Neither tells you why a visitor left or whether a change helped: that needs observing, asking and measuring.

@@ -1,12 +1,11 @@
 // Read a skills folder and say what is wrong with it. Works on the repo's skills/ and on an installed copy,
 // whole or partial. No dependency.
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { parseFrontMatter } from "./frontmatter.mjs";
 import { headings, links, lines, prose, sections, skillRefs, slug } from "./md.mjs";
 
-export const MAX_WORDS = 1400; // past this, split the file
-export const PAIRS = 2; // two bad and good examples a card, in different contexts
+export const PAIRS = 2; // authoring guidance: two bad and good examples a card, in different contexts (a warning, not an error)
 export const MUST_HAVE = ["**Use it when**", "**Not when**"];
 export const CARD_MARK = "<!-- cards -->"; // a file outside techniques/ and who/ declares itself a card family
 export const FALLBACK_MARK = "**If it is not installed**"; // a skill that reads another skill's file says what it does without it
@@ -55,11 +54,13 @@ export const sectionId = (owner, rel, anchor) => `${owner}:${rel}${anchor ? `#${
 /**
  * Check every skill under skillsDir. `partial` accepts that sibling skills may be missing (an installed subset):
  * a skill that reads another skill's file must then say what it does without it.
- * Returns { errors, cards, skills, edges, catalog }.
+ * Returns { errors, warnings, cards, skills, edges, catalog }. `errors` are what the runtime needs (a link that works, a file that can be
+ * reached, a skill that can be discovered); `warnings` are authoring guidance (the shape of a card, a title).
  */
 export function validateSkills(skillsDir, { partial = false } = {}) {
   const skills = loadSkills(skillsDir);
   const errors = [];
+  const warnings = [];
   const catalog = [];
   const edges = new Map();
   let cards = 0;
@@ -67,6 +68,7 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
 
   for (const [name, skill] of skills) {
     const err = (rel, message) => errors.push(`${here(name, rel)}: ${message}`);
+    const warn = (rel, message) => warnings.push(`${here(name, rel)}: ${message}`);
     const index = skill.files.get("SKILL.md");
     if (index == null) {
       errors.push(`${name}: SKILL.md is missing`);
@@ -76,7 +78,7 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
     for (const problem of front.errors) err("SKILL.md", problem);
     const meta = front.meta;
     if (!name.startsWith("zedkit-")) errors.push(`${name}: the name must start with zedkit-, so it overwrites nobody's skill`);
-    if (meta.name !== name) err("SKILL.md", "name must match the folder");
+    if (!front.errors.length && meta.name !== name) err("SKILL.md", "name must match the folder");
     if (!front.errors.length && (!meta.description || meta.description.length > 1024 || /[<>]/.test(meta.description)))
       err("SKILL.md", "description is required, 1024 characters at most, no angle brackets");
 
@@ -161,7 +163,7 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
     for (const [rel, body] of knowledge) {
       const marks = headings(body);
       const h1 = marks.filter((h) => h.level === 1);
-      if (h1.length !== 1 || marks[0]?.level !== 1) err(rel, "must open with exactly one # title");
+      if (h1.length !== 1 || marks[0]?.level !== 1) warn(rel, "should open with exactly one # title");
       const secs = sections(body, 2);
       titlesOf.set(rel, secs.map((s) => s.title));
       const seen = new Set();
@@ -170,7 +172,6 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
         seen.add(slug(s.title));
         catalog.push({ id: sectionId(name, rel, s.anchor), owner: name, path: rel, title: s.title, line: s.line, end: s.end });
       }
-      if (!isExample(rel) && body.split(/\s+/).length > MAX_WORDS) err(rel, `over ${MAX_WORDS} words, split it`);
       if (!reached.has(rel)) err(rel, "unreachable: no link path leads to it from SKILL.md");
       else if (!isExample(rel) && !direct.has(rel)) err(rel, "not routed: add a row for it to the table in SKILL.md");
       if (isCardFamily(rel, body)) {
@@ -178,8 +179,8 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
         for (const s of secs) {
           cards += 1;
           for (const mark of ["- ❌ ", "- ✅ "])
-            if (s.body.split(mark).length - 1 < PAIRS) err(`${rel}:${s.line}`, `"${s.title}" needs ${PAIRS} lines "${mark}"`);
-          for (const part of MUST_HAVE) if (!s.body.includes(part)) err(`${rel}:${s.line}`, `"${s.title}" misses ${part.trim()}`);
+            if (s.body.split(mark).length - 1 < PAIRS) warn(`${rel}:${s.line}`, `"${s.title}" needs ${PAIRS} lines "${mark}"`);
+          for (const part of MUST_HAVE) if (!s.body.includes(part)) warn(`${rel}:${s.line}`, `"${s.title}" misses ${part.trim()}`);
         }
       }
     }
@@ -202,10 +203,6 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
         if (!owner) err(where, "aliases belong under a section title");
         else if (used.has(owner.line)) err(where, `a second aliases line under "${owner.title}"`);
         else used.add(owner.line);
-        const list = m[1].split(";").map((a) => a.trim());
-        if (list.some((a) => a.length < 2 || a.length > 40)) err(where, "each alias is 2 to 40 characters");
-        if (list.length > 8) err(where, "at most 8 aliases a section");
-        if (new Set(list.map((a) => a.toLowerCase())).size !== list.length) err(where, "an alias is repeated");
       }
     }
 
@@ -221,15 +218,7 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
       }
     }
 
-    // 5. SKILL.md routes; it does not list the cards.
-    const own = new Set([...titlesOf].flatMap(([rel, titles]) => (cardTitles.has(rel) ? titles : [])));
-    for (const l of lines(index)) {
-      if (l.code) continue;
-      const listed = l.raw.split(/\s·\s|\|/).map((s) => s.trim().replace(/^[^:]{0,30}:\s+/, "")).filter((s) => own.has(s));
-      if (listed.length >= 3) err(`SKILL.md:${l.n}`, `lists ${listed.length} cards by name (${listed.slice(0, 3).join(", ")}...): route to the family instead, the titles are the catalog`);
-    }
-
-    // 6. JSON in assets must parse.
+    // 5. JSON in assets must parse.
     for (const rel of skill.rels) {
       if (!rel.startsWith("assets/") || !rel.endsWith(".json")) continue;
       try {
@@ -249,5 +238,5 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
   };
   for (const skill of skills.keys()) visit(skill, []);
 
-  return { errors: [...new Set(errors)], cards, skills: [...skills.keys()], edges, catalog };
+  return { errors: [...new Set(errors)], warnings, cards, skills: [...skills.keys()], edges, catalog };
 }

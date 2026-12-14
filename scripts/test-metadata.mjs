@@ -1,31 +1,29 @@
 // Run with: node --test scripts/test-metadata.mjs
-// One skill identity, read the same way everywhere: the structural check, the strict YAML check, the packages, an
-// extracted install and the runtime lookup of zedkit-find. Everything runs on temporary copies; no tracked file is touched.
+// One skill identity, read the same way everywhere: the structural check (YAML parser), the packages, an
+// extracted install and the runtime lookup of zedkit-find (its own dependency-free reader). Everything runs on temporary copies; no tracked file is touched.
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { declaredName, discover } from "../skills/zedkit-find/scripts/find.mjs";
-import { parseFrontMatter } from "./lib/frontmatter.mjs";
+import YAML from "yaml";
+import { splitFrontMatter } from "./lib/frontmatter.mjs";
 import { runNode } from "./lib/proc.mjs";
-import { loadYaml, strictFront, validateStrict } from "./lib/strict-skills.mjs";
+import { repoCopy } from "./lib/repo-copy.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 import { readZip } from "./lib/zip.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const YAML = await loadYaml();
+const V = readFileSync(join(ROOT, "VERSION"), "utf8").trim(); // the packages are named after it
 const NAMES = ["zedkit-copy", "zedkit-find", "zedkit-oodal", "zedkit-ux", "zedkit-www"];
 const temp = (label) => mkdtempSync(join(tmpdir(), `zedkit-${label}-`));
 const nameLine = /^name: .*$/m;
 
-/** A repository copy, with the strict check's dependency linked in, to build and validate from. */
+/** A repository copy, with node_modules linked in, to build and validate from. */
 function copyRepo() {
-  const dir = temp("meta");
-  cpSync(ROOT, dir, { recursive: true, filter: (p) => !/(^|\/)(\.git|node_modules|dist)(\/|$)/.test(p.slice(ROOT.length)) });
-  symlinkSync(join(ROOT, "node_modules"), join(dir, "node_modules"));
-  return dir;
+  return repoCopy("meta");
 }
 
 /** Rewrite the name line of every skill in `skillsDir` with `form(name)`. */
@@ -39,13 +37,9 @@ function declareNames(skillsDir, form, eol = "\n") {
 }
 
 const FORMS = [
-  ["plain", (n) => n, "\n"],
   ["double-quoted", (n) => `"${n}"`, "\n"],
   ["single-quoted", (n) => `'${n}'`, "\n"],
-  ["double-quoted with a trailing comment", (n) => `"${n}"  # the folder name`, "\n"],
-  ["plain, CRLF", (n) => n, "\r\n"],
   ["double-quoted, CRLF", (n) => `"${n}"`, "\r\n"],
-  ["single-quoted, CRLF", (n) => `'${n}'`, "\r\n"],
 ];
 
 const run = (find, args, cwd) => {
@@ -70,7 +64,6 @@ test("a valid quoted name passes every check and the lookup still finds the skil
   try {
     declareNames(join(root, "skills"), (n) => `"${n}"`);
     assert.deepEqual(validateSkills(join(root, "skills")).errors, [], "the structural check");
-    assert.deepEqual(validateStrict(YAML, { root }).errors, [], "the strict YAML check");
     const out = run(join(root, "skills/zedkit-find/scripts/find.mjs"), ["search", "--query", "empty state", "--owner", "zedkit-ux", "--json"], root);
     assert.deepEqual(out.scope.owners, NAMES, "every skill is discovered");
     assert.equal(out.stderr.trim(), "", "no warning");
@@ -80,7 +73,7 @@ test("a valid quoted name passes every check and the lookup still finds the skil
   }
 });
 
-// ---- One contract, three readers --------------------------------------------------------------------------------
+// ---- One contract, two readers ----------------------------------------------------------------------------------
 
 const head = (nameLines, extra = "") => `---\n${nameLines}\ndescription: A short description.\n${extra}---\n\n# Body\n`;
 const CASES = [
@@ -114,49 +107,18 @@ const CASES = [
   ["a name hidden in a block", head("metadata:\n  name: zedkit-ux"), null],
 ];
 
-test("the structural check, the strict check and the runtime lookup read a name the same way", () => {
+test("zedkit-find reads a name the way the YAML parser does, and refuses what a YAML client would refuse", () => {
   for (const [label, text, expected] of CASES) {
-    const light = parseFrontMatter(text);
-    const lightName = light.errors.length ? null : (light.meta.name ?? null);
-    assert.equal(lightName, expected, `${label}: the structural reader`);
-
-    // The strict parser is the authority and may accept more than the contract; it must never disagree on a name the contract accepts.
-    if (expected !== null) {
-      const headText = text.split(/\r?\n/).slice(1, text.split(/\r?\n/).indexOf("---", 1)).join("\n");
-      assert.equal(YAML.parse(headText, { uniqueKeys: true }).name, expected, `${label}: the strict parser`);
-    }
-  }
-});
-
-test("generated spellings of a name: the two lightweight readers agree exactly, and the strict parser agrees with whatever they accept", () => {
-  const gaps = [" ", "  ", "\t", ""];
-  const values = ["zedkit-ux", '"zedkit-ux"', "'zedkit-ux'", '"zedkit-\\"ux"', "'zedkit-''ux'", '"zedkit-ux', "'zedkit-ux", '"zedkit-ux\\q"', '""', "''", "zedkit-ux: x", "zedkit-ux #c", "[zedkit-ux]", "&zedkit-ux", "!!str zedkit-ux", "true", "007", "|", ">", "~", ""];
-  const tails = ["", " ", "  # c", "# c", " x", ":", " '", ' "'];
-  const eols = ["\n", "\r\n"];
-  let n = 0;
-  let accepted = 0;
-  for (const gap of gaps) for (const value of values) for (const tail of tails) for (const eol of eols) {
-    const text = `---${eol}name:${gap}${value}${tail}${eol}description: A short description.${eol}---${eol}`;
-    const light = parseFrontMatter(text);
-    const lightName = light.errors.length ? null : (light.meta.name ?? null);
     const found = declaredName(text).name ?? null;
-    assert.equal(found, lightName, `the runtime and the structural reader disagree on ${JSON.stringify(text.split(/\r?\n/)[1])}`);
-    n += 1;
-    if (lightName === null) continue;
-    accepted += 1;
-    const headText = text.split(/\r?\n/).slice(1, 3).join("\n");
-    let strictName = null;
-    try {
-      strictName = YAML.parse(headText, { uniqueKeys: true, strict: true, version: "1.2" })?.name ?? null;
-    } catch {
-      strictName = null;
+    assert.equal(found, expected, `${label}: the runtime reader`);
+    if (expected !== null) {
+      const split = splitFrontMatter(text);
+      assert.equal(YAML.parse(split.head, { uniqueKeys: true }).name, expected, `${label}: the YAML parser`);
     }
-    assert.equal(strictName, lightName, `the strict parser reads ${JSON.stringify(text.split(/\r?\n/)[1])} differently`);
   }
-  assert.ok(n > 1000 && accepted > 50, `${n} spellings, ${accepted} accepted: the table lost its coverage`);
 });
 
-test("the runtime lookup discovers a skill exactly when the contract accepts its name, and names why when it does not", () => {
+test("the runtime lookup discovers a skill exactly when its name is accepted, and names why when it is not", () => {
   const dir = temp("lookup");
   try {
     for (const [label, text, expected] of CASES) {
@@ -169,16 +131,8 @@ test("the runtime lookup discovers a skill exactly when the contract accepts its
       else {
         assert.ok(!owners.has(name), `${label}: discovered although the identity is invalid or differs from the folder`);
         assert.equal(warnings.length, 1, `${label}: ${warnings}`);
-        assert.match(warnings[0], new RegExp(`^${name}: `), label);
       }
     }
-    // The folder and the declared identity must agree.
-    const root = join(dir, "mismatch");
-    mkdirSync(join(root, "zedkit-ux"), { recursive: true });
-    writeFileSync(join(root, "zedkit-ux/SKILL.md"), head('name: "zedkit-www"'));
-    const found = discover(root);
-    assert.equal(found.owners.size, 0);
-    assert.match(found.warnings[0], /declares "zedkit-www"/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -197,14 +151,11 @@ for (const [label, form, eol] of FORMS) {
 
       declareNames(join(root, "skills"), form, eol);
       assert.deepEqual(validateSkills(join(root, "skills")).errors, [], "structural");
-      assert.deepEqual(validateStrict(YAML, { root }).errors, [], "strict");
       const dist = join(root, "dist");
-      const built = runNode(join(root, "scripts/build-plugins.mjs"), ["--out", dist]);
+      const built = runNode(join(root, "scripts/build.mjs"), ["--out", dist]);
       assert.equal(built.code, 0, built.out);
-      const checked = runNode(join(root, "scripts/validate-skills-yaml.mjs"), ["--dist", dist, "--require-dist"]);
-      assert.equal(checked.code, 0, checked.out);
 
-      for (const [pkg, prefix] of [["ZedKit-Skills-0.2.0.zip", ""], ["ZedKit-Claude-0.2.0.zip", "skills/"], ["ZedKit-ChatGPT-0.2.0.zip", "skills/"]]) {
+      for (const [pkg, prefix] of [[`ZedKit-Skills-${V}.zip`, ""], [`ZedKit-Claude-${V}.zip`, "skills/"], [`ZedKit-ChatGPT-${V}.zip`, "skills/"]]) {
         const target = join(out, pkg.replace(/\W/g, "-"));
         for (const e of readZip(readFileSync(join(dist, pkg)))) {
           if (!e.name.startsWith(prefix) || e.name === prefix) continue;

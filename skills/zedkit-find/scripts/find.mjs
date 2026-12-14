@@ -84,9 +84,8 @@ const slug = (title) =>
 /**
  * The `name` a SKILL.md declares, or why it cannot be read. This is a small, deliberate subset of YAML: the front matter
  * between two lines holding only `---` (LF or CRLF), exactly one `name:` line, whose value is plain, "double-quoted" or
- * 'single-quoted' on that one line, optionally followed by a `# comment` after a closing quote. It is the same subset as
- * scripts/lib/frontmatter.mjs in the repository (its tests prove the two agree, and that a real YAML parser agrees with
- * both), so what the repository's checks accept is found here, and what they refuse is skipped here. Nothing is repaired.
+ * 'single-quoted' on that one line, optionally followed by a `# comment` after a closing quote. It is a subset of what the YAML parser used by the repository's checks accepts
+ * (scripts/test-metadata.mjs proves they agree on names): what those checks accept is found here, and what they refuse is skipped here. Nothing is repaired.
  */
 export function declaredName(text) {
   const lines = text.split(/\r?\n/);
