@@ -1,5 +1,5 @@
 {
-  "about": "Behaviour the entry skill and the specialists must show. Played by hand, in a fresh session with the skills installed, never given the expected answer; scripts/test-oodal.mjs checks the design of this file (coverage, pairs that differ only by context, anchored rules), not what a model does. Invented subject only: shop.example, or a controlled local page. An address ending in .example proves nothing was visited.",
+  "about": "Behaviour the entry skill and the specialists must show. Played by hand, in a fresh session with the skills installed, never given the expected answer; scripts/test-evals.mjs checks that this file is well formed (known areas and actions, anchored rules, shared requests), not what a model does. Invented subject only: shop.example, or a controlled local page. An address ending in .example proves nothing was visited.",
   "areas": [
     "no-intent",
     "link-alone",

@@ -2,7 +2,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO, versionOf } from "./dist.mjs";
-import { SHORT, SUMMARY, TAGLINE } from "./positioning.mjs";
+
+const TAGLINE = {
+  en: "Help your AI understand what makes people take action.",
+  fr: "Pour aider votre IA à comprendre ce qui fait agir vos visiteurs.",
+};
+const SUMMARY = {
+  en: "ZedKit is an open-source collection of skills, knowledge and tools that brings user psychology, UX and copywriting to AI assistants.",
+  fr: "ZedKit est une collection open source de compétences, de connaissances et d'outils pour enrichir vos assistants IA en psychologie utilisateur, UX et copywriting.",
+};
+const SHORT = {
+  en: "User psychology, UX and copywriting for AI agents.",
+  fr: "Psychologie utilisateur, UX et copywriting pour agents IA.",
+};
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

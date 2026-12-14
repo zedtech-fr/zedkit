@@ -1,14 +1,14 @@
 // The one place that counts the evaluation of find.mjs. The text report, the JSON report and the tests all call it,
 // so they cannot disagree.
 //
-// Needs live in scripts/fixtures/find-eval/needs.json (splits tune and held) and needs-dev.json (split dev).
+// Needs live in evals/find/needs.json (splits tune and held) and needs-dev.json (split dev).
 // Held families are read only to score, never to choose a word, an alias or a coefficient.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildIndex, search, tokenize } from "../../skills/zedkit-find/scripts/find.mjs";
 
 export const SPLITS = ["tune", "held", "dev", "all"];
-const FIXTURES = "scripts/fixtures/find-eval";
+const FIXTURES = "evals/find";
 
 export function loadNeeds(root, split = "all") {
   const read = (name) => JSON.parse(readFileSync(join(root, FIXTURES, name), "utf8")).families;

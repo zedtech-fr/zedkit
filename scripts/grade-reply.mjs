@@ -25,7 +25,7 @@ if (!id) {
   console.error("Usage: node scripts/grade-reply.mjs --scenario <id> [--file reply.txt]");
   process.exit(2);
 }
-const qa = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/oodal-qa/scenarios.json"), "utf8"));
+const qa = JSON.parse(readFileSync(join(ROOT, "evals/oodal-qa/scenarios.json"), "utf8"));
 const scenario = qa.scenarios.find((s) => s.id === id);
 if (!scenario) {
   console.error(`No scenario named ${id}.`);
