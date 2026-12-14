@@ -5,7 +5,7 @@ Say which level you could not check. These examples show what each level looks l
 | Level | Copy | Code | User journey |
 |---|---|---|---|
 | Conformity | length, format, banned words | build, lint, tests | transition tests |
-| Quality | persona review (deep copy work, `zedkit-copy`) | fits the need, maintainable | the `zedkit-ux` review contract |
+| Quality | persona review when required by `zedkit-copy` | fits the need, maintainable | the `zedkit-ux` review contract |
 | Real effect | replies, sales | the user's problem is solved | measured in use, or "unmeasured" |
 
 ## Conformity: it follows the rules

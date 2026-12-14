@@ -11,13 +11,13 @@ description: Write, rewrite and review anything that will be read - by a person,
 
 ## How far to go
 
-Pick by what is at stake. Creating an ad or product page that asks for a decision starts at standard even for a short deliverable. The person can force one: "quick", "standard" or "deep".
+Pick by what is at stake. Creating an ad or product page that asks for a decision starts at standard. So does reviewing copy that asks a new reader to act, even a single line. The person can force one: "quick", "standard" or "deep".
 
 | Depth | For | Do | Proof |
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
-| standard | write, rewrite or analyse a text | reader step (§2) for human decisions, targeting line, choose with `zedkit-www`, then count | the count and the checklist |
-| deep | a campaign, a sales page, a comparison | reader step (§2) across the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
+| standard | write, rewrite or analyse a text | reader step (§2) for human decisions, targeting line, choose with `zedkit-www`, then count | count and checklist. For audits or reviews asking a new reader to act, run the [simulated panel](review.md#persona-review) on the original first |
+| deep | a campaign, a sales page, a comparison | reader step (§2) across the full journey, compare variants when requested, keep a single original for an audit | simulated panel for human copy against the journey, then real results when available |
 
 A typo or a plain correction needs no card: fix it. Say what changed only if asked, or if you changed more than was asked.
 
@@ -101,9 +101,9 @@ To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledge
 
 | Need | Open |
 |---|---|
-| prove it: persona review (deep), real people, real numbers | [review.md](review.md); the sizes and moments are in [panels](knowledges/references/panels.md) |
+| standard audit panel, deep persona review, real people and results | [review.md](review.md); the sizes and moments are in [panels](knowledges/references/panels.md) |
 
-At standard and deep depth, count a text people will read: `node <skill folder>/scripts/measure.mjs draft.md`. Deep with no sub-agent: one reader at a time, and say in the report that one model played them all.
+At standard and deep depth, count a text people will read: `node <skill folder>/scripts/measure.mjs draft.md`. For human copy, follow [review.md](review.md#persona-review) at deep depth and for standard audits or reviews that ask an unfamiliar reader to act (click an ad, reply to a cold email, book or buy). Run it before proposing changes, including when a rewrite follows. Standard drafting alone needs no panel. Respect explicit opt-outs. Report only completed simulations and keep the requested output format.
 
 **Facts.** In working notes, tag each item **fact** (given or checked, with its source) or **assumption**. The text ready to send holds facts only. A personal line that needs a fact you lack is left out, unless the text cannot be true without it: then ask for that one fact.
 

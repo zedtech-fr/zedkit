@@ -63,7 +63,7 @@ Only the person who asked may change the card. If Success cannot be written, ask
 
 | The work | Skill | Proof |
 |---|---|---|
-| a text to write, improve or review; a low-risk wording fix | `zedkit-copy` | the reread; at deep depth, its persona review |
+| a text to write, improve or review; a low-risk wording fix | `zedkit-copy` | reread plus a simulated panel for deep human copy and standard reviews asking a new reader to act, even on one version |
 | an existing site or app to analyse | `zedkit-ux`, review of what users can do; `zedkit-copy` for its words | observed evidence, each item tagged |
 | a small, reversible adjustment on one screen | `zedkit-ux`, quick | one targeted proof in the PR |
 | a visible feature, even "build the CSV import" | `zedkit-ux`, standard, at Decide | its contract, again before calling it done |

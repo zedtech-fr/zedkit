@@ -7,7 +7,7 @@ Reference for the review in [review.md](../../review.md), which holds the steps.
 
 | Who | Proof before sending | Proof after |
 |---|---|---|
-| human | persona review (deep), else the checklist | replies, clicks, orders |
+| human | checklist plus simulation for deep copy and standard reviews asking new readers to act | replies, clicks, orders |
 | agent | a fresh agent, no context, one task: does it do the right thing? | the task succeeds in real use |
 | search engine | the target question is answered; the page is not blocked | impressions and clicks in Search Console |
 | machine | parser, schema, build, tests | it runs in production |
@@ -15,23 +15,31 @@ Reference for the review in [review.md](../../review.md), which holds the steps.
 ## Panel sizes
 <!-- aliases: taille du panel; combien de relecteurs; nombre de testeurs -->
 
-By what is at stake.
+Choose by the stakes of the original, including for audits. These are simulation targets. Give precedence to the highest applicable stakes.
 
 | Stakes | Readers |
 |---|---|
-| a post, a message | 5 |
+| a post, a message or other small request | 5 |
 | a paid ad, an offer page | 15 to 30 |
 | a launch, a large spend | 50 to 100 |
 
+## Simulated readers for a single ad
+<!-- aliases: panel d'audit; audit par panel; une seule version -->
+One original ad, message or landing page is enough. Present it unchanged in its reading context. Mark unavailable visuals or destination pages unknown.
+
+A targeted retest has its own denominator. Suppose 5 of 15 simulated readers left before the offer. If those 5 return and 3 would now click, the comparison is 0 of 5 versus 3 of 5, assuming none originally clicked. The other 10 reactions to the revision remain unknown.
+
 ## What each reader reports
 <!-- aliases: retours des relecteurs -->
+
+These are prompts for imagined reactions. No eye movements, elapsed time or recall have been measured.
 
 | Moment | They say |
 |---|---|
 | 0 to 0.5 s | what the eye catches |
 | 0.5 to 2 s | stop or scroll, and the first feeling |
-| reading | what they expect, feel and doubt, passage by passage |
-| drop | the exact word where they leave |
+| reading | expectations and doubts at each passage, any change from the previous emotion, the cue and motive involved |
+| drop | the passage, missing detail or other cue where they leave, if identifiable |
 | action | would they click or reply, and what stops them |
 | a minute later | the word or picture that stays, or nothing |
 
@@ -43,4 +51,4 @@ Five to ten people from the audience see one variant for five seconds, then answ
 ## What a simulated panel cannot show
 <!-- aliases: panel simulé; limites des personas; relecteur artificiel -->
 
-Simulated readers find friction. They agree with each other more than real people do, and a count of them is not a market. Report counts, never percentages, and label any figure from them as simulated. A simulated review never replaces a human review of a product journey.
+Simulated readers suggest possible friction. They agree with each other more than real people do, and a count of them is not a market. Report counts, never percentages, and label any figure from them as simulated. A simulated review never replaces a human review of a product journey.
