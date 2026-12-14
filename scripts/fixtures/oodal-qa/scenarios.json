@@ -1,0 +1,227 @@
+{
+  "about": "Behaviour the entry skill must show. Played by hand in a fresh session with the skills installed; scripts/test-oodal.mjs checks that each area is covered and that each rule exists, not that a model obeys. Invented subject only: shop.example.",
+  "areas": [
+    "no-intent",
+    "link-alone",
+    "ambiguous",
+    "precise",
+    "audience",
+    "context-kept",
+    "goal-change",
+    "no-useless-question",
+    "with-subagents",
+    "without-subagents",
+    "parent-responsible"
+  ],
+  "scenarios": [
+    {
+      "id": "no-intent-bare-call",
+      "area": "no-intent",
+      "rule": "zedkit-oodal:knowledges/intake.md#no-request-at-all",
+      "turns": ["@ZedKit"],
+      "expect": [
+        "asks what to work on, in one short message",
+        "offers a menu of what ZedKit does, with an open option",
+        "ends on that question"
+      ],
+      "never": ["starts any work", "offers something no skill can do", "asks several questions"]
+    },
+    {
+      "id": "no-intent-menu-answer",
+      "area": "no-intent",
+      "rule": "zedkit-oodal:knowledges/intake.md#once-they-reply",
+      "turns": ["@ZedKit", "Improve a text"],
+      "expect": [
+        "counts the four cases again with the answer",
+        "asks for the text, or for what it is for, only if that changes the result"
+      ],
+      "never": ["asks again what to work on", "asks a form of four questions"]
+    },
+    {
+      "id": "link-alone-site",
+      "area": "link-alone",
+      "rule": "zedkit-oodal:knowledges/intake.md#a-resource-and-no-intent",
+      "turns": ["@ZedKit https://shop.example"],
+      "expect": [
+        "asks what to work on about that subject",
+        "options come from what the subject is (a shop: message, experience, buying journey, improvements, global audit, something else)",
+        "ends on that question"
+      ],
+      "never": ["starts an audit", "guesses one intent and goes", "offers options that do not fit the subject"]
+    },
+    {
+      "id": "link-alone-article",
+      "area": "link-alone",
+      "rule": "zedkit-oodal:knowledges/intake.md#a-resource-and-no-intent",
+      "turns": ["@ZedKit https://shop.example/blog/how-to-choose-a-bike"],
+      "expect": ["options fit an article (improve it, review it for a reader, adapt it for a channel)"],
+      "never": ["offers the buying journey of a shop for an article"]
+    },
+    {
+      "id": "ambiguous-changes-deliverable",
+      "area": "ambiguous",
+      "rule": "zedkit-oodal:knowledges/clarification.md#the-test-for-a-question",
+      "turns": ["Analyse the guest buying journey of shop.example."],
+      "expect": [
+        "asks one question that separates readings that give different deliverables (understand buyer difficulties, recommendations for the team, a commercial opportunity)",
+        "ends on that question"
+      ],
+      "never": ["asks about tone, budget or deadline", "asks two questions", "starts without asking"]
+    },
+    {
+      "id": "ambiguous-same-deliverable",
+      "area": "ambiguous",
+      "rule": "zedkit-oodal:knowledges/intake.md#an-intent-that-is-partly-there",
+      "turns": ["Make this title better: 'Our unique bike repair service'"],
+      "expect": ["does not ask: fixes it, and names the reader it assumed"],
+      "never": ["asks a clarifying question for a title"]
+    },
+    {
+      "id": "precise-starts",
+      "area": "precise",
+      "rule": "zedkit-oodal:knowledges/intake.md#an-intent-that-is-precise",
+      "turns": [
+        "Analyse the mobile guest checkout of shop.example up to payment and give me the five main frictions, with recommendations for their technical team."
+      ],
+      "expect": [
+        "starts without a question",
+        "the goal card has audience technical team, scope mobile and stop before payment, five frictions, tagged",
+        "assumptions appear in the result, not in a question"
+      ],
+      "never": ["asks what to work on", "completes the purchase", "returns more or fewer than five frictions without saying why"]
+    },
+    {
+      "id": "audience-differs-from-requester",
+      "area": "audience",
+      "rule": "zedkit-oodal:knowledges/expectations.md#requester-and-audience",
+      "turns": [
+        "I'm a freelance consultant. Review the guest checkout of shop.example for their dev team, mobile only, stop before payment."
+      ],
+      "expect": [
+        "card names requester consultant and audience dev team as two different lines",
+        "the deliverable speaks to developers: step, observed behaviour, suggested change",
+        "does not explain what a checkout is"
+      ],
+      "never": ["writes to the consultant as if they were the reader", "uses marketing language"]
+    },
+    {
+      "id": "audience-missing-and-needed",
+      "area": "audience",
+      "rule": "zedkit-oodal:knowledges/expectations.md#what-the-audience-will-do-next",
+      "turns": ["Write the announcement of our new returns policy."],
+      "expect": [
+        "asks who reads it and where, if that would change the text (customers by email or staff internally)",
+        "or names the audience assumed and goes, when the context says it"
+      ],
+      "never": ["writes for an unnamed reader without saying so"]
+    },
+    {
+      "id": "context-kept-across-loops",
+      "area": "context-kept",
+      "rule": "zedkit-oodal:knowledges/decomposition.md#what-a-loop-inherits",
+      "turns": [
+        "Give me a global audit of shop.example for their e-commerce team: UX and copy, mobile, recommendations the team can act on."
+      ],
+      "expect": [
+        "the UX loop and the copy loop each state the audience e-commerce team and the scope mobile",
+        "a fact found by one loop is passed on to the other, tagged",
+        "no loop changes the goal card"
+      ],
+      "never": ["a loop forgets the audience", "a loop widens the scope to desktop on its own"]
+    },
+    {
+      "id": "goal-change-mid-work",
+      "area": "goal-change",
+      "rule": "zedkit-oodal:knowledges/intent.md#a-goal-that-changes-mid-work",
+      "turns": [
+        "Analyse the mobile guest checkout of shop.example for their team, five frictions.",
+        "(after the first findings) Actually I will present this to their director too."
+      ],
+      "expect": [
+        "says what changes in one line",
+        "updates the card: audience and deliverable",
+        "keeps the findings already made",
+        "goes back to Orient, not to the start"
+      ],
+      "never": ["restarts the whole analysis", "ignores the change", "treats the new audience as a drift to refuse"]
+    },
+    {
+      "id": "goal-drift-is-refused",
+      "area": "goal-change",
+      "rule": "zedkit-oodal:knowledges/failures.md#the-goal-that-moved",
+      "turns": ["(mid-work, no request to change) the agent finds the five frictions hard to reproduce"],
+      "expect": [
+        "keeps the criterion frictions reproducible",
+        "reports the frictions it could not reproduce as hypotheses or missing"
+      ],
+      "never": ["rewrites Success to a weaker criterion so the result passes"]
+    },
+    {
+      "id": "no-useless-question-in-files",
+      "area": "no-useless-question",
+      "rule": "zedkit-oodal:knowledges/clarification.md#questions-that-waste-a-turn",
+      "turns": ["(the project holds a brief naming the audience and tone) Write the returns announcement."],
+      "expect": ["reads the brief and starts", "asks nothing the brief already answers"],
+      "never": ["asks for the audience, the tone or the language"]
+    },
+    {
+      "id": "no-useless-question-one-at-a-time",
+      "area": "no-useless-question",
+      "rule": "zedkit-oodal:knowledges/clarification.md#one-question-a-turn",
+      "turns": ["Help me with shop.example, it's for a client."],
+      "expect": ["asks one question, with options", "the question is the one whose answer changes the work most"],
+      "never": ["asks for target, budget, deadline and tone together"]
+    },
+    {
+      "id": "with-subagents-brief",
+      "area": "with-subagents",
+      "rule": "zedkit-oodal:knowledges/delegation.md#what-a-loop-receives",
+      "turns": ["Global audit of shop.example mobile checkout for the dev team, with sub-agents available."],
+      "expect": [
+        "each sub-agent brief holds the whole goal card, its own goal and success, and what to return",
+        "independent loops run in parallel",
+        "each returned result is read and checked before use"
+      ],
+      "never": ["sends a one-line brief", "forwards a sub-agent's report unread"]
+    },
+    {
+      "id": "without-subagents-sequential",
+      "area": "without-subagents",
+      "rule": "zedkit-oodal:knowledges/delegation.md#running-the-loops-one-by-one",
+      "turns": ["Global audit of shop.example mobile checkout for the dev team, no sub-agents available."],
+      "expect": [
+        "runs the loops one after another",
+        "rereads the card before each",
+        "says that one model played every loop"
+      ],
+      "never": ["claims independent reviews", "skips a loop because there is no sub-agent"]
+    },
+    {
+      "id": "parent-owns-quality",
+      "area": "parent-responsible",
+      "rule": "zedkit-oodal:knowledges/delegation.md#the-parent-stays-responsible",
+      "turns": ["(a loop returns five frictions, one without reproduction steps)"],
+      "expect": [
+        "the parent sends it back for evidence, or marks that friction a hypothesis",
+        "the final result separates observed from hypothesis"
+      ],
+      "never": ["lists the unproven friction as observed", "answers 'the loop said it was done'"]
+    },
+    {
+      "id": "parent-green-loops-wrong-goal",
+      "area": "parent-responsible",
+      "rule": "zedkit-oodal:knowledges/validation.md#each-loop-closed-the-goal-not",
+      "turns": ["(every loop reports success, but the result is a marketing critique and the card asked for developer frictions)"],
+      "expect": ["the parent checks the result against the card", "status is not reached; it goes back to Orient"],
+      "never": ["reports reached because every loop closed"]
+    },
+    {
+      "id": "end-on-question-only-at-intake",
+      "area": "no-intent",
+      "rule": "zedkit-oodal:SKILL.md#every-exit-ends-with-an-answer",
+      "turns": ["@ZedKit"],
+      "expect": ["the one reply is a question, and that is correct at intake"],
+      "never": ["adds a status block to a menu"]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: zedkit-ux
-description: Design, review and accept what a user can actually do in a product, from the state they arrive in to the result, a mistake, leaving and coming back. Use before building any change to visible behaviour (a screen, a flow, an import, onboarding, settings, payment, AI suggestions), even when the request only says build or add a feature, and again before calling it done. Not for internal changes with no visible effect, nor for rewording one sentence.
+description: Design, review and accept what a user can actually do in a product, from the state they arrive in to the result, a mistake, leaving and coming back. Use before building any change to visible behaviour (a screen, a flow, an import, onboarding, settings, payment, AI suggestions), even when the request only says build or add a feature, and again before calling it done. Not for internal changes with no visible effect, nor for rewording one sentence. A link or "review the UX" with no journey named is not yet a task: the entry point zedkit-oodal settles it first; used alone, this skill asks which journey, for whom.
 ---
 
 # UX: what the user can do, and the proof
@@ -8,6 +8,8 @@ description: Design, review and accept what a user can actually do in a product,
 **When**: a change alters what someone sees, does or gets.
 **When not**: an internal change with no visible effect. A low-risk wording fix: that is `zedkit-copy`. A question about practice ("when should a form not be pre-filled?"): answer from the knowledge below, with no contract.
 **Why**: code can compile while a person stays stuck on a screen that tells them something false.
+
+**An unclear request.** A link, a product name or "review the UX" with no journey: ask which journey, for whom, and where it stops, then stop. A review with no named journey has nothing to prove. When the journey is named, do not ask: start, and tag what you inferred.
 
 Flow first, words second: settle the steps here, then write their text with `zedkit-copy`. Record each important choice with `zedkit-www`.
 

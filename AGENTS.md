@@ -4,11 +4,11 @@ This repository is **public**.
 
 ## Design rule
 
-A skill says how to do a task. A knowledge file says what is known about a subject. `zedkit-www` says who reads or acts, and why here. `zedkit-oodal` drives the whole.
+A skill says how to do a task. A knowledge file says what is known about a subject. `zedkit-www` says who reads or acts, and why here. `zedkit-oodal` is the entry point and drives the whole: it settles the intent, then runs nested loops that inherit one goal card, and the parent answers for the result.
 
 To place a passage, ask: would changing it change how the task is led, or what the agent knows about a subject? The first goes in `SKILL.md`, the second in `knowledges/`. Split mixed documents. A mandatory instruction stays visible in `SKILL.md`, even when its reasons and examples live in `knowledges/`.
 
-Skills may point down, never back: `zedkit-oodal` to the others, `zedkit-ux` to `zedkit-copy` and `zedkit-www`, `zedkit-copy` to `zedkit-www`. `zedkit-find` is optional and a leaf: the others may call it, it names no other skill and starts none. The check refuses a cycle.
+Skills may point down, never back: `zedkit-oodal` to the others, `zedkit-ux` to `zedkit-copy` and `zedkit-www`, `zedkit-copy` to `zedkit-www`. `zedkit-find` is optional and a leaf: the others may call it, it names no other skill and starts none. The check refuses a cycle. A description may name `zedkit-oodal` in plain text, without backticks, so an ambiguous request is sent to the entry point: that is a trigger, not a dependency, and a leaf skill still asks its own one missing question when used alone (`scripts/test-oodal.mjs` guards both).
 
 ```
 skills/zedkit-<job>/

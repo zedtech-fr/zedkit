@@ -1,6 +1,6 @@
 ---
 name: zedkit-www
-description: Settle who will read or use a thing, then choose a technique with What, When and Why, tied to an observable fact, with "do nothing" as a real option. Use before writing anything, before applying a technique, to justify a choice, or to understand why a result failed.
+description: Settle who will read or use a thing, then choose a technique with What, When and Why, tied to an observable fact, with "do nothing" as a real option. Use before writing anything, before applying a technique, to justify a choice, or to understand why a result failed. Not to decide what the work is for: when the intent itself is unclear, the entry point zedkit-oodal settles it first.
 ---
 
 # WWW: who first, then What, When, Why
@@ -11,7 +11,7 @@ description: Settle who will read or use a thing, then choose a technique with W
 
 ## Who
 
-Ask it before anything that will be read or used: **human**, **AI agent**, **search engine** or **machine**. The main reader wins a conflict. What works on one can fail on another.
+Ask it before anything that will be read or used: **human**, **AI agent**, **search engine** or **machine**. The main reader wins a conflict. What works on one can fail on another. If neither the request nor the project says who it is, and a wrong guess would change the choice, ask that one question; otherwise name the reader you assumed.
 
 A human may read a passage, or act in a product. When they act, also name their role (buyer, user, admin), the **state** they are in, the **action** they take and the exact **moment**: a screen, a trigger, a transition.
 

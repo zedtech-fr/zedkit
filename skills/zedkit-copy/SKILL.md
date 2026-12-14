@@ -1,6 +1,6 @@
 ---
 name: zedkit-copy
-description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself.
+description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself. When the request is open-ended (a link alone, "make it better" with no reader or purpose, or work that spans several kinds of tasks), the entry point zedkit-oodal settles the intent first; used alone, this skill asks the one missing question.
 ---
 
 # Copy
@@ -20,6 +20,8 @@ Pick by what is at stake. The person can force one: "quick", "standard" or "deep
 | deep | a campaign, a sales page, a comparison | the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
 
 A typo or a plain correction needs no card: fix it and say what changed.
+
+**An unclear request.** A link alone, or "improve this" with no reader, place or purpose: if one missing fact would change the text, ask that one question and stop; the question is then the whole answer. If none would, write, and name the reader you assumed. At quick depth, never ask: fix it. An open-ended job, or one that spans several kinds of work, belongs to the entry point, zedkit-oodal.
 
 At every depth, never: an invented number, client, story or testimonial; a fake deadline, stock or "was" price; pre-ticked or bundled consent; a guilt button; a fake "Re:" or fake personalisation; fear aimed at a vulnerable reader; a figure from simulated readers shown as real. Test: would the person accept the technique if you explained it to them? The reasons, what to do instead and the legal floor are in [limits](knowledges/references/limits.md).
 

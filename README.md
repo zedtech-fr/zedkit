@@ -2,7 +2,7 @@
 
 **Give your AI a way to decide what to do, when to do it, and why.**
 
-An open-source toolkit for AI-assisted work. One skill keeps the work on its goal. One picks the technique. Two put them to work: on writing, and on what a user can do in a product.
+An open-source toolkit for AI-assisted work. One skill is the entry point: it asks what the work is for, then keeps it on its goal. One picks the technique. Two put them to work: on writing, and on what a user can do in a product.
 
 **Copywriting and user journeys are the first applications.**
 
@@ -47,11 +47,24 @@ See also [a cold email](skills/zedkit-copy/knowledges/examples/cold-email.md) an
 
 | Skill | Does |
 |---|---|
-| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | keeps the work on its goal, with proof |
+| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | the entry point: asks what the work is for, then runs it in nested loops, with proof |
 | [zedkit-www](skills/zedkit-www/SKILL.md) | asks who reads or acts, then what, when, why |
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | writes, rewrites and reviews what gets read |
 | [zedkit-ux](skills/zedkit-ux/SKILL.md) | designs and reviews what a user can do, from arrival to leaving and coming back |
 | [zedkit-find](skills/zedkit-find/SKILL.md) | optional: finds the right passage of the other four from a problem in your own words |
+
+## Start with ZedKit
+
+Call ZedKit, with or without a request. `zedkit-oodal` asks only what would change the result, and never turns into a form.
+
+| You send | ZedKit does |
+|---|---|
+| "@ZedKit" | asks what to work on, with a short menu |
+| "@ZedKit https://shop.example" | asks what to work on about that site |
+| "Analyse the guest buying journey of shop.example." | asks one question if the answers would give different deliverables: understand the buyers' difficulties, prepare recommendations for the team, or spot an opportunity |
+| "Analyse the mobile guest checkout of shop.example up to payment: the five main frictions, with recommendations for their technical team." | starts |
+
+Once the intent is clear it writes a goal card (who asked, who will read the result, what is in scope, what proves success), then runs one loop per kind of work, such as user experience or copy. Each loop inherits the card. With sub-agents they can run apart; without, one after another. Either way the main loop checks the result against the card before saying it is done. The scenarios that guard this are in [scripts/fixtures/oodal-qa](scripts/fixtures/oodal-qa/README.md).
 
 Copy asks who reads first: a [human](skills/zedkit-copy/knowledges/who/human.md), an [AI agent](skills/zedkit-copy/knowledges/who/agent.md), a [search engine](skills/zedkit-copy/knowledges/who/search.md) or a [machine](skills/zedkit-copy/knowledges/who/machine.md). For a human, it then asks why they would read on. What moves them: [motives](skills/zedkit-copy/knowledges/psychology/motives.md). What they should feel: [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md). How that changes from the first line to the action: the [journey](skills/zedkit-copy/knowledges/psychology/journey.md). The technique comes last.
 
