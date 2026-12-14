@@ -11,7 +11,7 @@ description: Write, rewrite and review anything that will be read - by a person,
 
 ## How far to go
 
-Pick by what is at stake. The person can force one: "quick", "standard" or "deep".
+Pick by what is at stake. Creating an ad or product page that asks for a decision starts at standard even for a short deliverable. The person can force one: "quick", "standard" or "deep".
 
 | Depth | For | Do | Proof |
 |---|---|---|---|

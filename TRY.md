@@ -25,6 +25,8 @@ Skills link their knowledge files with relative paths, such as `knowledges/intak
 Example: `knowledges/intake.md` in zedkit-oodal is
 https://raw.githubusercontent.com/zedtech-fr/zedkit/main/skills/zedkit-oodal/knowledges/intake.md
 
+For a new ad, product page, dashboard or audit where a person must decide what to do, follow the reader step even for short output. Read the relevant sections of [motives](skills/zedkit-copy/knowledges/psychology/motives.md) and [journey](skills/zedkit-copy/knowledges/psychology/journey.md) before choosing the words or layout. Resolve these two links from the folder containing TRY.md. Use [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md) when a change of state matters. Skip for mechanical fixes.
+
 ## 4. Limits of this mode
 
 - Scripts (`.mjs` files) cannot run here. Skip the step that needs them, and say so.
