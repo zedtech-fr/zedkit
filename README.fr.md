@@ -75,19 +75,21 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 ## Exemple
 
-> **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux m’aider stp ?
+> **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux me proposer une nouvelle version mobile et m’expliquer ce que tu changerais ?
 
-<img src="docs/images/coffret-fr.png" width="290" alt="Maquette mobile fictive. Coffret anniversaire à 14,90 €, livraison offerte dès 45 €, champ Votre message, bouton Continuer, expédition sous 48 h et rubrique Emballage cadeau et livraison fermée.">
+| Avant | Proposition |
+| :---: | :---: |
+| <img src="docs/images/coffret-fr.png" width="310" alt="Maquette mobile fictive. Coffret anniversaire à 14,90 €, livraison offerte dès 45 €, champ Votre message, bouton Continuer, expédition sous 48 h et rubrique Emballage cadeau et livraison fermée."> | <img src="docs/images/coffret-after-fr.svg" width="310" alt="Proposition de Claude. Visuel raccourci, frais de port à préciser, message facultatif replié, bouton Ajouter au panier à 14,90 € et emballage cadeau séparé."> |
 
-*Maquette fictive · Réponse adaptée de l’essai avec Claude*
+*Boutique fictive. Proposition de Claude Sonnet 5.5 avec ZedKit. Les éléments entre crochets restent à préciser.*
 
-> **ZedKit :** Sans chiffres, je ne sais pas à quelle étape les visiteurs abandonnent. Sur la capture, je vois trois freins possibles.
->
-> 1. **« Continuer » pour aller où ?** Si le bouton ajoute le coffret au panier, écris « Ajouter au panier ». Si on peut laisser le message vide, indique « Votre message (facultatif) ».
-> 2. **« Combien ça me coûte au total ? »** Le coffret coûte 14,90 €. La livraison est offerte dès 45 €. Pour un seul coffret, les frais restent inconnus. Affiche-les à côté du prix.
-> 3. **« Est-ce qu’il arrivera pour l’anniversaire ? »** « Expédition sous 48 h » donne le délai de départ. Si tu peux estimer l’arrivée, indique « Livraison prévue entre le … et le … » près du bouton.
->
-> Pour savoir où ça bloque, regarde combien de visiteurs ajoutent le coffret au panier, puis combien vont jusqu’au paiement.
+**« Continuer », mais pour aller où ?** Si le bouton ajoute le coffret au panier, autant le dire. Et si le message est facultatif, on peut le replier pour que personne ne se sente obligé de le remplir.
+
+**Un détail à vérifier.** Trois coffrets coûtent 44,70 €. Il manque 30 centimes pour bénéficier de la livraison offerte. Combien coûte la livraison d’un seul coffret ? La maquette prévoit une place pour le dire.
+
+Ces pistes restent à tester. Pour savoir où les visiteurs abandonnent, comparez les visites, les ajouts au panier, les passages au paiement et les commandes.
+
+[Voir la conversation en français](https://github.com/zedtech-fr/zedkit/pull/9)
 
 À chaque demande, ZedKit essaie de :
 

@@ -72,19 +72,21 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 ## Example
 
-> **You:** Here’s my product page. Hardly anyone orders. Can you help?
+> **You:** Here’s my product page. Hardly anyone orders. Could you show me a new mobile version and explain what you’d change?
 
-<img src="docs/images/coffret-en.png" width="290" alt="Fictional mobile page. Birthday gift box for €14.90, free delivery from €45, Your message field, Continue button, ships within 48 hours and collapsed gift wrapping and delivery section.">
+| Before | Proposed design |
+| :---: | :---: |
+| <img src="docs/images/coffret-en.png" width="310" alt="Fictional mobile page. Birthday gift box for €14.90, free delivery from €45, Your message field, Continue button, ships within 48 hours and collapsed gift wrapping and delivery section."> | <img src="docs/images/coffret-after-en.svg" width="310" alt="Claude’s proposal. Shorter image, space for the delivery fee, collapsed optional message, Add to cart button with price and a separate gift wrapping section."> |
 
-*Fictional mockup · Response adapted from a test with Claude in French*
+*Fictional shop. Proposed by Claude Sonnet 5.5 using ZedKit. Brackets mark missing information.*
 
-> **ZedKit:** Without the numbers, I can’t tell where visitors drop off. I see three possible sticking points in the screenshot.
->
-> 1. **“Continue to where?”** If the button adds the box to the cart, call it “Add to cart”. If shoppers can leave the message blank, label it “Your message (optional)”.
-> 2. **“How much will I pay in total?”** The box costs €14.90. Free delivery starts at €45. What does delivery cost for one box? Show that next to the price.
-> 3. **“Will it get there in time for the birthday?”** “Ships within 48 hours” tells me when it leaves. If you can estimate when it’ll arrive, put “Estimated delivery between … and …” near the button.
->
-> To find out where shoppers drop off, check how many visitors add the box to their cart and how many go on to pay.
+**“Continue” to where?** If the button adds the box to the cart, say so. If the message is optional, collapse the field so shoppers don’t feel they have to fill it in.
+
+**One detail worth checking.** Three boxes cost €44.70, just 30 cents short of free delivery. How much does it cost to ship one box? The proposed design leaves space for that answer.
+
+These ideas still need testing. To see where shoppers drop off, compare visits, adds to cart, checkout starts and completed orders.
+
+[Read the original conversation in French](https://github.com/zedtech-fr/zedkit/pull/9)
 
 On every request, ZedKit tries to:
 
