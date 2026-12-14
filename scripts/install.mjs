@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copy the skills into an assistant's skills folder. Never overwrites, never deletes.
 //   node scripts/install.mjs [folder]                       default: ~/.claude/skills (Claude Code)
-//   node scripts/install.mjs --target claude|codex          codex: ~/.agents/skills
+//   node scripts/install.mjs --target claude|codex|cursor   codex: ~/.agents/skills, cursor: ~/.cursor/skills
 //   node scripts/install.mjs --target codex --project       ./.agents/skills (or ./.claude/skills) in the current folder
 //   node scripts/install.mjs --dir <folder>                 any agent that reads folders with a SKILL.md
 //   node scripts/install.mjs --only zedkit-copy,zedkit-find a subset
@@ -11,10 +11,11 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HELP = `Usage: node scripts/install.mjs [folder] [--target claude|codex] [--project] [--dir <folder>] [--only a,b] [--dry-run]
+const HELP = `Usage: node scripts/install.mjs [folder] [--target claude|codex|cursor] [--project] [--dir <folder>] [--only a,b] [--dry-run]
 
   claude  ~/.claude/skills      (Claude Code; with --project: ./.claude/skills)
   codex   ~/.agents/skills      (Codex; with --project: ./.agents/skills)
+  cursor  ~/.cursor/skills      (Cursor; with --project: ./.cursor/skills)
   --dir   any folder, for another agent that reads skill folders
 Nothing is overwritten: if a skill folder is already there, nothing is installed.`;
 
@@ -22,6 +23,7 @@ const source = resolve(dirname(fileURLToPath(import.meta.url)), "../skills");
 const TARGETS = {
   claude: [() => join(homedir(), ".claude", "skills"), () => join(process.cwd(), ".claude", "skills")],
   codex: [() => join(homedir(), ".agents", "skills"), () => join(process.cwd(), ".agents", "skills")],
+  cursor: [() => join(homedir(), ".cursor", "skills"), () => join(process.cwd(), ".cursor", "skills")],
 };
 TARGETS.agents = TARGETS.codex;
 
@@ -56,7 +58,7 @@ try {
     console.log(HELP);
     process.exit(0);
   }
-  if (o.target && !TARGETS[o.target]) throw new Error(`unknown target ${o.target}: use claude, codex or --dir`);
+  if (o.target && !TARGETS[o.target]) throw new Error(`unknown target ${o.target}: use claude, codex, cursor or --dir`);
   if (o.dir && (o.target || o.project)) throw new Error("a folder replaces --target and --project: give one or the other");
 } catch (e) {
   console.error(`${e.message}\n${HELP}`);
@@ -87,3 +89,4 @@ mkdirSync(target, { recursive: true });
 for (const name of names) cpSync(join(source, name), join(target, name), { recursive: true, force: false, errorOnExist: true });
 console.log(`Installed in ${target}: ${names.join(", ")}`);
 if (o.target === "codex" || o.target === "agents") console.log("If a skill does not appear in Codex, restart it.");
+if (o.target === "cursor") console.log("Cursor lists skills under Customize, Skills, and runs one when you type / and its name. If none appears, restart Cursor.");

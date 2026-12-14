@@ -23,6 +23,9 @@ const T = {
     codex: "Codex and other agents",
     codexBody: "Codex reads skills from ~/.agents/skills. Download the skills package and unpack it there:",
     codexOther: "Another agent that reads folders with a SKILL.md: unpack the same package into its skills folder.",
+    cursor: "Cursor",
+    cursorBody: "Cursor reads skill folders from ~/.cursor/skills (all your projects) and .cursor/skills (one project). Unpack the skills package there, or use the installer from a clone:",
+    cursorNote: "Skills are then listed under Customize, Skills. Type / in the Agent chat and the skill name, for example /zedkit-oodal, to run one. Not tried here: this follows Cursor's documentation. For one project only, run the installer with --project.",
     clone: "From a clone",
     cloneBody: "Needs Node 18 or later. Nothing is overwritten.",
     download: "Download",
@@ -38,7 +41,7 @@ const T = {
     tryBody: "In your assistant:",
     tryItems: ["What might be driving visitors away from my website?", "Where might I lose my reader in this text?", "Review this journey from a first-time user's perspective."],
     honest: "This is a preview. The download links work once the matching release is published. Installing a skill does not make every assistant use it: say its name, or add a rule to your project. The techniques are craft rules and a few cited sources; none has been measured with this kit on real readers or users. The ChatGPT, Claude app and Codex steps follow those products' own documentation and may change.",
-    docs: ["Claude plugins", "ChatGPT plugins", "Codex skills"],
+    docs: ["Claude plugins", "ChatGPT plugins", "Codex skills", "Cursor skills"],
     source: "Source and licence",
     otherLang: "Français",
   },
@@ -58,6 +61,9 @@ const T = {
     codex: "Codex et autres agents",
     codexBody: "Codex lit les skills dans ~/.agents/skills. Téléchargez le paquet de skills et décompressez-le là :",
     codexOther: "Un autre agent qui lit des dossiers contenant un SKILL.md : décompressez le même paquet dans son dossier de skills.",
+    cursor: "Cursor",
+    cursorBody: "Cursor lit les dossiers de skills dans ~/.cursor/skills (tous vos projets) et .cursor/skills (un seul projet). Décompressez-y le paquet de skills, ou utilisez l'installateur depuis un clone :",
+    cursorNote: "Les skills apparaissent ensuite sous Customize, Skills. Tapez / dans le chat de l'Agent puis le nom du skill, par exemple /zedkit-oodal, pour en lancer un. Non essayé ici : cela suit la documentation de Cursor. Pour un seul projet, lancez l'installateur avec --project.",
     clone: "Depuis un clone",
     cloneBody: "Demande Node 18 ou plus. Rien n'est écrasé.",
     download: "Télécharger",
@@ -73,7 +79,7 @@ const T = {
     tryBody: "Dans votre assistant :",
     tryItems: ["Qu'est-ce qui pourrait faire fuir mes visiteurs ?", "À quel moment mon lecteur risque-t-il de décrocher ?", "Analyse ce parcours du point de vue d'un nouvel utilisateur."],
     honest: "C'est une préversion. Les liens de téléchargement fonctionnent une fois la release correspondante publiée. Installer un skill ne fait pas que chaque assistant l'utilise : nommez-le, ou ajoutez une règle à votre projet. Les techniques sont des règles de métier et quelques sources citées ; aucune n'a été mesurée avec ce kit sur de vrais lecteurs ou utilisateurs. Les étapes pour ChatGPT, l'application Claude et Codex suivent la documentation de ces produits et peuvent changer.",
-    docs: ["Plugins Claude", "Plugins ChatGPT", "Skills Codex"],
+    docs: ["Plugins Claude", "Plugins ChatGPT", "Skills Codex", "Skills Cursor"],
     source: "Source et licence",
     otherLang: "English",
   },
@@ -83,6 +89,7 @@ export const DOCS = [
   "https://support.claude.com/en/articles/13837440-use-plugins-in-claude",
   "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt",
   "https://developers.openai.com/codex/skills",
+  "https://cursor.com/docs/skills",
 ];
 
 /** The steps that move an earlier install aside, install again and count. `skills` is the client's own skills folder. */
@@ -95,7 +102,8 @@ const migration = (skills, install) => ({
 export const commands = (v) => ({
   claudeCode: [`/plugin marketplace add ${REPO}`, "/plugin install zedkit@zedkit"],
   codex: [`unzip ZedKit-Skills-${v}.zip -d ~/.agents/skills`],
-  clone: [`git clone https://github.com/${REPO}.git`, "cd zedkit", "node scripts/install.mjs --target claude", "node scripts/install.mjs --target codex", "node scripts/install.mjs --dir <skills folder of your agent>"],
+  cursor: [`unzip ZedKit-Skills-${v}.zip -d ~/.cursor/skills`, "node scripts/install.mjs --target cursor", "node scripts/install.mjs --target cursor --project"],
+  clone: [`git clone https://github.com/${REPO}.git`, "cd zedkit", "node scripts/install.mjs --target claude", "node scripts/install.mjs --target codex", "node scripts/install.mjs --target cursor", "node scripts/install.mjs --dir <skills folder of your agent>"],
   // One line per package, each read from the file published next to it.
   verifyClaude: [`shasum -a 256 -c ZedKit-Claude-${v}.zip.sha256`],
   verifyChatgpt: [`shasum -a 256 -c ZedKit-ChatGPT-${v}.zip.sha256`],
@@ -148,6 +156,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section aria-labelledby="ca"><h2 id="ca">${esc(t.claudeApp)}</h2><p>${esc(t.claudeAppBody)}</p>${dl(`ZedKit-Claude-${v}.zip`)}</section>
 <section aria-labelledby="gp"><h2 id="gp">${esc(t.chatgpt)}</h2><p>${esc(t.chatgptBody)}</p>${dl(`ZedKit-ChatGPT-${v}.zip`)}</section>
 <section aria-labelledby="cx"><h2 id="cx">${esc(t.codex)}</h2><p>${esc(t.codexBody)}</p>${dl(`ZedKit-Skills-${v}.zip`)}${pre(c.codex)}<p class="mut">${esc(t.codexOther)}</p></section>
+<section aria-labelledby="cu"><h2 id="cu">${esc(t.cursor)}</h2><p>${esc(t.cursorBody)}</p>${dl(`ZedKit-Skills-${v}.zip`)}${pre(c.cursor)}<p class="mut">${esc(t.cursorNote)}</p></section>
 <section aria-labelledby="cl"><h2 id="cl">${esc(t.clone)}</h2><p>${esc(t.cloneBody)}</p>${pre(c.clone)}</section>
 <section aria-labelledby="vf"><h2 id="vf">${esc(t.verify)}</h2><p>${esc(t.verifyBody)}</p>${pre([...c.verifyClaude, ...c.verifyChatgpt, ...c.verifySkills])}<p>${esc(t.verifyAll)}</p><p><a href="${base}/SHA256SUMS">SHA256SUMS</a></p>${pre(c.verifyAll)}<p class="mut">${esc(t.verifyNote)}</p></section>
 <section aria-labelledby="mg"><h2 id="mg">${esc(t.migrate)}</h2><p>${esc(t.migrateBody)}</p>${pre(c.migrateClaude)}${pre(c.migrateCodex)}<p>${esc(t.migrateBack)}</p>${pre(c.migrateClaudeBack)}${pre(c.migrateCodexBack)}<p class="mut">${esc(t.migrateImported)}</p></section>

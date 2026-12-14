@@ -165,6 +165,8 @@ const DRIFT = [
   ["a README that no longer links what the other links", (d) => edit(d, "README.fr.md", (t) => t.replaceAll("(docs/evaluation.md)", "(docs/tools.md)")), /does not link docs\/evaluation\.md|does not link/],
   ["a tagline that was reworded in one README only", (d) => edit(d, "README.md", (t) => t.replace(TAGLINE.en, "Make your AI persuasive.")), /the tagline differs/],
   ["a Claude description that was reworded alone", (d) => edit(d, ".claude-plugin/plugin.json", (t) => t.replace("Open source.", "Open source and free.")), /plugin\.json: description differs from scripts\/lib\/positioning\.mjs/],
+  ["a Cursor plugin description that was reworded alone", (d) => edit(d, ".cursor-plugin/plugin.json", (t) => t.replace("Open source.", "Open source and free.")), /\.cursor-plugin\/plugin\.json: description differs from scripts\/lib\/positioning\.mjs/],
+  ["Cursor dropped from a README install table", (d) => edit(d, "README.fr.md", (t) => t.replaceAll("--target cursor", "--target cur")), /the install command "--target cursor" is missing/],
   ["a marketplace description that was reworded alone", (d) => edit(d, ".claude-plugin/marketplace.json", (t) => t.replaceAll(SHORT.en, "A toolkit.")), /marketplace\.json: .*description differs/],
   ["ChatGPT starter prompts that went technical again", (d) => edit(d, "distribution/chatgpt/plugin.json", (t) => t.replace(PROMPTS.en[0], "Run the OODA loop.")), /defaultPrompt differs/],
   ["ChatGPT keywords that drifted", (d) => edit(d, "distribution/chatgpt/plugin.json", (t) => t.replace('"ai-skills"', '"seo"')), /keywords differs/],

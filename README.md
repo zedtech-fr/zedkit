@@ -54,6 +54,7 @@ No release has been published yet, so there is nothing to download today. Every 
 | Claude | in a clone, `node scripts/build-plugins.mjs` writes `dist/ZedKit-Claude-<version>.zip`; upload it in Customize, Plugins | download the same ZIP from the [releases page](https://github.com/zedtech-fr/zedkit/releases) |
 | ChatGPT | in a clone, `node scripts/build-plugins.mjs` writes `dist/ZedKit-ChatGPT-<version>.zip`; add it as a plugin ZIP in ChatGPT on the web, where that option exists | download the same ZIP from the releases page |
 | Codex | `node scripts/install.mjs --target codex`, which copies the skills into `~/.agents/skills` | unzip `ZedKit-Skills-<version>.zip` there |
+| Cursor | `node scripts/install.mjs --target cursor` (all projects, `~/.cursor/skills`), or add `--project` for this project only (`.cursor/skills`) | unzip `ZedKit-Skills-<version>.zip` into `~/.cursor/skills` |
 | Other skill-based agents | `node scripts/install.mjs --dir <its skills folder>` | unzip `ZedKit-Skills-<version>.zip` into it |
 
 From a clone:
@@ -68,6 +69,7 @@ node zedkit/scripts/install.mjs --only zedkit-copy,zedkit-find --dry-run
 To install only some skills, use `--only` as above. The installer never overwrites: if a skill folder is already there, it stops and installs nothing.
 
 - The `/plugin marketplace add` command reads the `main` branch of this repository. It is not an official directory or an endorsed listing.
+- Cursor also reads `~/.agents/skills`, so a Codex install is visible to Cursor too. The repository carries a native Cursor plugin manifest, `.cursor-plugin/plugin.json`, over the same `skills/` folder. It has not been submitted to any marketplace, and I have not loaded it in Cursor.
 - A plugin ZIP you import by hand is a copy. It does not update by itself.
 - I wrote the steps for Claude, ChatGPT and Codex from each product's own help pages. I have not tried these packages in those clients yet.
 
@@ -87,6 +89,7 @@ Installing a skill does not make every assistant use it. Say what you want, and 
 | Claude | type `/` or use the `+` button to list the skills of your plugins | Claude help center, untested here |
 | ChatGPT | type `@` and select the skill | OpenAI help, untested here |
 | Codex | type `$` and select it, or run `/skills` | Codex documentation, untested here |
+| Cursor | type `/` in the Agent chat and search `zedkit-oodal`; installed skills are listed under Customize, Skills | Cursor documentation, untested here |
 
 Whatever the client, the entry point is a skill named `zedkit-oodal`. The examples below write `@ZedKit`, and your client may expect a different form.
 

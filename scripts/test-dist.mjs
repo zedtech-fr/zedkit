@@ -11,6 +11,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildAll, consistency, sumFileFor, sumsFor, versionOf } from "./lib/dist.mjs";
 import { commands, DOCS, render } from "./lib/site.mjs";
+import { parseFrontMatter } from "./lib/frontmatter.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 import { createZip, readZip, sha256 } from "./lib/zip.mjs";
 import { walk } from "./lib/inventory.mjs";
@@ -272,6 +273,103 @@ test("a package unpacked into the Codex folder gives the same skills as the inst
   }
 });
 
+// ---- Cursor -----------------------------------------------------------------------------------------------------
+// Cursor's documentation (https://cursor.com/docs/skills) lists ~/.cursor/skills and .cursor/skills, a SKILL.md per folder,
+// a name that is lowercase letters, digits and hyphens and matches the folder, and a description. None of it is run in Cursor here.
+
+test("the installer reaches Cursor's global and project folders, never overwrites, and says what it would do", () => {
+  const s = sandbox();
+  try {
+    const first = install(s.dir, ["--target", "cursor"]);
+    assert.equal(first.code, 0, first.out);
+    assert.match(first.out, /Cursor lists skills under Customize, Skills/);
+    assert.deepEqual(readdirSync(join(s.dir, ".cursor/skills")).sort(), SKILL_NAMES);
+    assert.deepEqual(validateSkills(join(s.dir, ".cursor/skills")).errors, []);
+    assert.ok(!existsSync(join(s.dir, ".claude")) && !existsSync(join(s.dir, ".agents")), "only Cursor's folder was written");
+    const marker = join(s.dir, ".cursor/skills/zedkit-ux/SKILL.md");
+    writeFileSync(marker, `${readFileSync(marker, "utf8")}\nlocal edit\n`);
+    const again = install(s.dir, ["--target", "cursor"]);
+    assert.equal(again.code, 1);
+    assert.match(again.out, /Nothing installed\. Already in .*\.cursor\/skills.*zedkit-ux/);
+    assert.match(readFileSync(marker, "utf8"), /local edit/);
+    assert.equal(install(s.dir, ["--target", "cursor", "--dry-run"]).code, 1, "a dry run reports the conflict too");
+
+    const project = join(s.dir, "project");
+    mkdirSync(project);
+    const dry = install(s.dir, ["--target", "cursor", "--project", "--dry-run"], project);
+    assert.equal(dry.code, 0);
+    assert.match(dry.out, /Would install in .*project\/\.cursor\/skills/);
+    assert.ok(!existsSync(join(project, ".cursor")), "a dry run writes nothing");
+    assert.equal(install(s.dir, ["--target", "cursor", "--project"], project).code, 0);
+    assert.ok(existsSync(join(project, ".cursor/skills/zedkit-find/scripts/find.mjs")));
+    const subset = join(s.dir, "subset");
+    mkdirSync(subset);
+    assert.equal(install(s.dir, ["--target", "cursor", "--project", "--only", "zedkit-copy"], subset).code, 0);
+    assert.deepEqual(readdirSync(join(subset, ".cursor/skills")), ["zedkit-copy"]);
+    assert.equal(install(s.dir, ["--dir", join(s.dir, "x"), "--target", "cursor"]).code, 2, "a folder still replaces --target");
+    assert.equal(install(s.dir, ["--target", "cursorx"]).code, 2);
+    assert.match(install(s.dir, ["--target", "cursorx"]).out, /claude, codex, cursor/);
+  } finally {
+    s.done();
+  }
+});
+
+test("the generic Skills package unpacked into Cursor's folder is what the installer writes, and meets Cursor's skill rules", () => {
+  const s = sandbox();
+  try {
+    const viaZip = join(s.dir, "zip/.cursor/skills");
+    extract(pkg("Skills").zip, viaZip);
+    const home = join(s.dir, "home");
+    mkdirSync(home);
+    assert.equal(install(home, ["--target", "cursor"]).code, 0);
+    const list = (d) => walk(d).map((p) => p.slice(d.length)).filter((p) => !/ZEDKIT-LICENSE/.test(p)).sort();
+    assert.deepEqual(list(viaZip), list(join(home, ".cursor/skills")));
+    for (const dir of SKILL_NAMES) {
+      const front = parseFrontMatter(readFileSync(join(viaZip, dir, "SKILL.md"), "utf8")).meta;
+      assert.match(front.name, /^[a-z0-9]+(-[a-z0-9]+)*$/, dir);
+      assert.equal(front.name, dir, "the name matches the parent folder");
+      assert.ok(front.description && front.description.length > 20, `${dir} has a description`);
+    }
+  } finally {
+    s.done();
+  }
+});
+
+test("the Cursor plugin is the repository root: one manifest, no path, no second copy of any skill", () => {
+  const manifest = JSON.parse(readFileSync(join(ROOT, ".cursor-plugin/plugin.json"), "utf8"));
+  assert.equal(manifest.name, "zedkit");
+  assert.equal(manifest.version, V);
+  assert.ok(!("skills" in manifest), "skills/ is found by folder, so nothing is named twice");
+  assert.deepEqual(readdirSync(join(ROOT, ".cursor-plugin")), ["plugin.json"], "no marketplace file: a single plugin needs none");
+  // What Cursor's folder discovery would find under skills/: each subfolder holding a SKILL.md.
+  const found = readdirSync(join(ROOT, "skills")).filter((n) => existsSync(join(ROOT, "skills", n, "SKILL.md")));
+  assert.deepEqual(found.sort(), SKILL_NAMES);
+  // Every SKILL.md in the repository is one of those: no duplicated source for a plugin to find twice.
+  const skillFiles = walk(ROOT).map((p) => p.slice(ROOT.length + 1)).filter((p) => p.endsWith("SKILL.md") && !/^(node_modules|dist|\.git)\//.test(p));
+  assert.deepEqual(skillFiles.sort(), SKILL_NAMES.map((n) => `skills/${n}/SKILL.md`));
+  // Nothing of the plugin leaks into the packages, and the packages are untouched by it.
+  for (const b of built) assert.ok(!b.entries.some((e) => e.includes(".cursor-plugin")), b.fileName);
+  // The checker refuses a drifting or unsafe manifest.
+  const copy = (change) => {
+    const s = sandbox();
+    try {
+      cpSync(ROOT, s.dir, { recursive: true, filter: (p) => !/(^|\/)(\.git|node_modules|dist)(\/|$)/.test(p.slice(ROOT.length)) });
+      const path = join(s.dir, ".cursor-plugin/plugin.json");
+      writeFileSync(path, JSON.stringify(change(JSON.parse(readFileSync(path, "utf8")))));
+      return consistency(s.dir);
+    } finally {
+      s.done();
+    }
+  };
+  assert.deepEqual(copy((m) => m), []);
+  assert.ok(copy((m) => ({ ...m, version: "9.9.9" })).some((e) => /\.cursor-plugin\/plugin\.json: version 9\.9\.9/.test(e)));
+  assert.ok(copy((m) => ({ ...m, description: "Reworded alone" })).some((e) => /\.cursor-plugin\/plugin\.json: description differs/.test(e)));
+  assert.ok(copy((m) => ({ ...m, hooks: "./hooks.json" })).some((e) => /hooks is not a field/.test(e)));
+  assert.ok(copy((m) => ({ ...m, logo: "../outside.svg" })).some((e) => /logo "\.\.\/outside\.svg" must be a relative path/.test(e)));
+  assert.ok(copy((m) => ({ ...m, skills: "/abs/skills" })).some((e) => /skills "\/abs\/skills" must be a relative path/.test(e)));
+  assert.ok(copy((m) => ({ ...m, name: "Zed Kit" })).some((e) => /name must be lowercase kebab-case/.test(e)));
+});
+
 // ---- The install page --------------------------------------------------------------------------------------------
 
 test("the install page is static, offline and honest about what it links", () => {
@@ -284,7 +382,7 @@ test("the install page is static, offline and honest about what it links", () =>
     assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
     assert.ok(Buffer.byteLength(html) < 20_000);
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => /^https?:/.test(h));
-    for (const h of hrefs) assert.ok(/^https:\/\/(github\.com\/zedtech-fr\/zedkit(\/|$)|support\.claude\.com\/|help\.openai\.com\/|developers\.openai\.com\/)/.test(h), h);
+    for (const h of hrefs) assert.ok(/^https:\/\/(github\.com\/zedtech-fr\/zedkit(\/|$)|support\.claude\.com\/|help\.openai\.com\/|developers\.openai\.com\/|cursor\.com\/docs\/)/.test(h), h);
     for (const doc of DOCS) assert.ok(html.includes(doc), doc);
     for (const b of built) assert.ok(html.includes(`/releases/download/v${V}/${b.fileName}`), b.fileName);
     assert.ok(html.includes(`/releases/download/v${V}/SHA256SUMS`));

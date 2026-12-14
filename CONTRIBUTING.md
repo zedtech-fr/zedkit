@@ -45,7 +45,7 @@ A `SKILL.md` description is YAML. Keep it on one line, and do not put a colon fo
 ## Release
 
 0. Run `npm ci`, then `npm run validate:yaml`: the packages you are about to publish must parse. The release workflow runs the same check before it publishes.
-1. Change `VERSION` and the same number in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) and `distribution/chatgpt/plugin.json`. `node scripts/check.mjs` tells you if one is missed. A package that has already circulated under a number keeps it: never reuse a number for different content.
+1. Change `VERSION` and the same number in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) `.cursor-plugin/plugin.json` and `distribution/chatgpt/plugin.json`. `node scripts/check.mjs` tells you if one is missed. A package that has already circulated under a number keeps it: never reuse a number for different content.
 2. Run the checks and tests, then `node scripts/build-plugins.mjs` and look at `dist/`.
 3. Merge to `main`, then tag that commit and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
 4. The `release` workflow checks that the tag equals `VERSION`, runs the checks and tests again, builds the packages and publishes on a GitHub Release: the three ZIP files, one `<package>.sha256` for each, and `SHA256SUMS`. It also builds the install page as a check; it does not publish it.

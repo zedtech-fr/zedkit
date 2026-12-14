@@ -13,11 +13,12 @@ Every package below is built from the same `skills/` folder and the same `VERSIO
 | Claude app | download `ZedKit-Claude-<version>.zip` from the [latest release](https://github.com/zedtech-fr/zedkit/releases/latest), then Customize, Plugins, upload | yes |
 | ChatGPT | download `ZedKit-ChatGPT-<version>.zip`, then add it as a plugin ZIP in ChatGPT on the web, where that option exists | yes |
 | Codex | `node scripts/install.mjs --target codex` (copies into `~/.agents/skills`), or unzip `ZedKit-Skills-<version>.zip` there | no for the script |
+| Cursor | `node scripts/install.mjs --target cursor` (`~/.cursor/skills`), `--target cursor --project` (`.cursor/skills`), or unzip `ZedKit-Skills-<version>.zip` into one of them | no for the script |
 | any agent that reads folders with a `SKILL.md` | `node scripts/install.mjs --dir <its skills folder>`, or unzip `ZedKit-Skills-<version>.zip` into it | no for the script |
 
 A plugin ZIP you import by hand is a copy. It does not follow later releases: to update it, import the new package (see below).
 
-Nothing here is an official listing. The client steps for ChatGPT, the Claude app and Codex follow each product's own help pages and were not tried with these packages.
+Nothing here is an official listing. The client steps for ChatGPT, the Claude app, Codex and Cursor follow each product's own help pages and were not tried with these packages.
 
 ## From a clone
 
@@ -32,6 +33,16 @@ node zedkit/scripts/install.mjs --only zedkit-copy,zedkit-find --dry-run
 ```
 
 The installer never overwrites: if a skill folder is already there, it stops and installs nothing. `--dry-run` says what it would do. Each skill works alone: one that reads another skill's file says what it does when that skill is not installed.
+
+## Cursor
+
+Cursor's documentation (<https://cursor.com/docs/skills>) lists these skill folders: `.agents/skills/` and `.cursor/skills/` for a project, `~/.agents/skills/` and `~/.cursor/skills/` for you. It also reads `.claude/skills` and `.codex/skills`. So the installer's three targets all land somewhere Cursor looks: `--target cursor` (`~/.cursor/skills`), `--target codex` (`~/.agents/skills`) and the default `--target claude` (`~/.claude/skills`, read by Cursor for compatibility).
+
+- **Discovery.** Cursor discovers skills when it starts and decides from each skill's `description` when one applies. They are listed under Customize, Skills.
+- **Invocation.** Type `/` in the Agent chat and search the skill name, for example `/zedkit-oodal`. A skill invoked this way attaches to one message.
+- **The generic Skills ZIP.** `ZedKit-Skills-<version>.zip` unpacks to `zedkit-*` folders, each with its `SKILL.md`: unzip it into `~/.cursor/skills` and the layout is the one Cursor describes. The tests unpack it and check each skill's name against its folder name and that it has a description, the two requirements Cursor documents.
+- **Native plugin.** Cursor documents two plugin formats. The repository root is a Cursor plugin through `.cursor-plugin/plugin.json`, which names no path: Cursor finds `skills/` by folder, so the skills exist once and nothing is copied. The ChatGPT package is also an Agent Plugins package (a root `plugin.json` over the same skills), a format Cursor says it loads. To try either locally, Cursor's reference describes `~/.cursor/plugins/local/<name>`.
+- **Not done.** Nothing has been submitted to Cursor's marketplace (it reviews plugins one by one, and submission is a maintainer decision). The logo is left out of the Cursor manifest until its licence is decided (see CONTRIBUTING). None of these Cursor steps has been run in Cursor; they follow its documentation.
 
 ## Check a download
 

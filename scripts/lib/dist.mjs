@@ -80,9 +80,10 @@ export function consistency(root) {
     }
   };
   const claude = read(".claude-plugin/plugin.json");
+  const cursor = read(".cursor-plugin/plugin.json");
   const market = read(".claude-plugin/marketplace.json");
   const chat = read("distribution/chatgpt/plugin.json");
-  for (const [rel, m] of [[".claude-plugin/plugin.json", claude], ["distribution/chatgpt/plugin.json", chat]]) {
+  for (const [rel, m] of [[".claude-plugin/plugin.json", claude], [".cursor-plugin/plugin.json", cursor], ["distribution/chatgpt/plugin.json", chat]]) {
     if (!m) continue;
     if (m.name !== "zedkit") say(`${rel}: name must be zedkit`);
     if (m.version !== v) say(`${rel}: version ${m.version} is not VERSION ${v}`);
@@ -91,7 +92,7 @@ export function consistency(root) {
   }
   // The public wording is shared: one source (positioning.mjs), checked here, so a surface cannot drift alone.
   const same = (rel, field, got, want) => JSON.stringify(got) === JSON.stringify(want) || say(`${rel}: ${field} differs from scripts/lib/positioning.mjs`);
-  for (const [rel, m] of [[".claude-plugin/plugin.json", claude], ["distribution/chatgpt/plugin.json", chat]]) {
+  for (const [rel, m] of [[".claude-plugin/plugin.json", claude], [".cursor-plugin/plugin.json", cursor], ["distribution/chatgpt/plugin.json", chat]]) {
     if (!m) continue;
     same(rel, "description", m.description, LONG.en);
     same(rel, "keywords", m.keywords, KEYWORDS);
@@ -113,6 +114,14 @@ export function consistency(root) {
       const p = chat.extensions?.["com.openai"]?.interface?.[key];
       if (!p || !existsSync(join(root, "assets", p.replace(/^\.\/assets\//, "")))) say(`chatgpt plugin.json: ${key} does not point at assets/`);
     }
+  }
+  // The Cursor plugin is the repository root itself: skills are found in skills/ by folder, so the manifest names no path.
+  // Only fields the Cursor plugin reference documents; a path would have to be relative and stay inside the plugin.
+  if (cursor) {
+    const KNOWN = ["name", "version", "description", "author", "homepage", "repository", "license", "keywords", "logo", "skills"];
+    for (const key of Object.keys(cursor)) if (!KNOWN.includes(key)) say(`.cursor-plugin/plugin.json: ${key} is not a field this repository uses`);
+    for (const key of ["logo", "skills"]) for (const p of [cursor[key]].flat().filter(Boolean)) if (/^\/|\.\.|^[A-Za-z]:/.test(p) || !existsSync(join(root, p))) say(`.cursor-plugin/plugin.json: ${key} "${p}" must be a relative path to something that exists`);
+    if (!/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(cursor.name ?? "")) say(".cursor-plugin/plugin.json: name must be lowercase kebab-case");
   }
   if (market) {
     if (!market.name || !market.owner?.name || !Array.isArray(market.plugins)) say("marketplace.json: needs name, owner.name and plugins");

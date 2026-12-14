@@ -16,7 +16,7 @@ export const SECTIONS = {
 };
 
 /** Commands a reader is told to run: each must still be in the text (test-dist.mjs and test-docs.mjs run them). */
-export const README_COMMANDS = ["/plugin marketplace add zedtech-fr/zedkit", "/plugin install zedkit@zedkit", "--target codex", "--dir", "--dry-run", "scripts/build-plugins.mjs"];
+export const README_COMMANDS = ["/plugin marketplace add zedtech-fr/zedkit", "/plugin install zedkit@zedkit", "--target codex", "--target cursor", "--dir", "--dry-run", "scripts/build-plugins.mjs"];
 export const INSTALL_DOC_COMMANDS = ["scripts/build-site.mjs", "SHA256SUMS", ".sha256", "/plugin marketplace add ./zedkit"];
 
 const walk = (dir) =>
