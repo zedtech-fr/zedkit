@@ -16,6 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      # The only dependency is `yaml`, for the strict front matter check. The skills and their scripts need none.
+      - run: npm ci
       - run: node scripts/check.mjs
       - run: node --test scripts/test*.mjs
       - run: node scripts/build-plugins.mjs --check
+      # --check writes nothing, so build the packages and read the bytes that were written.
+      - run: node scripts/build-plugins.mjs
+      - name: Strict YAML check of the sources and of the three packages
+        run: node scripts/validate-skills-yaml.mjs --dist dist --require-dist

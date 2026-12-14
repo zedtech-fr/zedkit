@@ -4,3 +4,4 @@ __pycache__/
 .env
 brand/
 dist/
+node_modules/

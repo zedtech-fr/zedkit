@@ -1,6 +1,6 @@
 ---
 name: zedkit-www
-description: Settle who will read or use a thing, then choose a technique with What, When and Why, tied to an observable fact, with "do nothing" as a real option. Use before writing anything, before applying a technique, to justify a choice, or to understand why a result failed. Not to decide what the work is for: when the intent itself is unclear, the entry point zedkit-oodal settles it first.
+description: Settle who will read or use a thing, then choose a technique with What, When and Why, tied to an observable fact, with "do nothing" as a real option. Use before writing anything, before applying a technique, to justify a choice, or to understand why a result failed. It does not decide what the work is for. When the intent itself is unclear, the entry point zedkit-oodal settles it first.
 ---
 
 # WWW: who first, then What, When, Why

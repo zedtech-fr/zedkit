@@ -18,9 +18,14 @@ jobs:
           node-version: 22
       - name: The tag is the version
         run: test "${GITHUB_REF_NAME}" = "v$(cat VERSION)"
+      - run: npm ci
       - run: node scripts/check.mjs
       - run: node --test scripts/test*.mjs
       - run: node scripts/build-plugins.mjs
+      # Nothing is published unless these exact files parse: a real YAML parser reads every SKILL.md inside each ZIP,
+      # and the sums on disk must be the sums of these bytes. The next steps do not rebuild the packages.
+      - name: Strict YAML check of the sources and of the three packages
+        run: node scripts/validate-skills-yaml.mjs --dist dist --require-dist
       - name: Build the install page (checked, not published)
         run: node scripts/build-site.mjs
       - name: Publish

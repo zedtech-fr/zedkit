@@ -1,6 +1,6 @@
 ---
 name: zedkit-ux
-description: Design, review and accept what a user can actually do in a product, from the state they arrive in to the result, a mistake, leaving and coming back. Use before building any change to visible behaviour (a screen, a flow, an import, onboarding, settings, payment, AI suggestions), even when the request only says build or add a feature, and again before calling it done. Not for internal changes with no visible effect, nor for rewording one sentence. A link or "review the UX" with no journey named is not yet a task: the entry point zedkit-oodal settles it first; used alone, this skill asks which journey, for whom.
+description: Design, review and accept what a user can actually do in a product, from the state they arrive in to the result, a mistake, leaving and coming back. Use before building any change to visible behaviour (a screen, a flow, an import, onboarding, settings, payment, AI suggestions), even when the request only says build or add a feature, and again before calling it done. Not for internal changes with no visible effect, nor for rewording one sentence. When the request names no journey, or two readings of it would give different reviews, the entry point zedkit-oodal settles that first; used alone, this skill asks the one question that separates them.
 ---
 
 # UX: what the user can do, and the proof

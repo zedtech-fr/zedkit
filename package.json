@@ -1,0 +1,17 @@
+{
+  "name": "zedkit-dev",
+  "private": true,
+  "description": "Development checks for the zedkit repository. The skills, the scripts inside them and the installer need none of this.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/test*.mjs",
+    "validate:yaml": "node scripts/build-plugins.mjs && node scripts/validate-skills-yaml.mjs --dist dist --require-dist"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}

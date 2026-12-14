@@ -1,6 +1,6 @@
 ---
 name: zedkit-find
-description: Find the ZedKit knowledge that fits a problem described in someone's own words, when the technical term, the file or the owning skill is unknown, or when asked to look up references. It returns passages with why they match, their limits and their sources, from local files only. Not for a task that needs no lookup, not for doing the work a passage describes, and not to work out what the person wants: an unclear goal is a question for them.
+description: Find the ZedKit knowledge that fits a problem described in someone's own words, when the technical term, the file or the owning skill is unknown, or when asked to look up references. It returns passages with why they match, their limits and their sources, from local files only. Not for a task that needs no lookup, not for doing the work a passage describes, and not for working out what the person wants. An unclear goal is a question for them.
 ---
 
 # Find: the right passage, from the problem
