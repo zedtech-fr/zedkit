@@ -343,3 +343,20 @@ test("CI and the release run the strict check on the packages they build, before
   assert.match(release, /gh release create "\$GITHUB_REF_NAME" dist\/\*\.zip dist\/\*\.sha256 dist\/SHA256SUMS /);
   assert.ok(existsSync(join(ROOT, "package-lock.json")));
 });
+
+test("find still recognises a skill whose SKILL.md has CRLF line endings", () => {
+  const dir = temp("crlf");
+  try {
+    for (const name of ["zedkit-find", "zedkit-ux"]) cpSync(join(ROOT, "skills", name), join(dir, name), { recursive: true });
+    const path = join(dir, "zedkit-ux/SKILL.md");
+    writeFileSync(path, readFileSync(path, "utf8").replace(/\n/g, "\r\n"));
+    const r = runNode(join(dir, "zedkit-find/scripts/find.mjs"), ["search", "--query", "empty state", "--json"]);
+    assert.equal(r.code, 0, r.out);
+    const out = JSON.parse(r.stdout);
+    assert.ok(out.scope.owners.includes("zedkit-ux"), JSON.stringify(out.scope));
+    assert.ok(!/does not name this folder/.test(r.stdout + r.stderr));
+    assert.deepEqual(strictFront(YAML, readFileSync(path), "zedkit-ux").errors, undefined);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

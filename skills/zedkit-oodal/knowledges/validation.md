@@ -10,8 +10,8 @@ Go through the card line by line.
 | Line | Check |
 |---|---|
 | Goal | does the output serve the person and the aim, or only the task that was easy to do? |
-| Audience | could this audience act on it without asking you? |
-| Deliverable | are the shape and the size what was asked, and is each item proven? |
+| Audience | could this audience act on it without asking you, and does it carry nothing private or commercial that this audience should not see? |
+| Deliverable | are the shape, the size and the register right for its reader (a message ready to send is not a technical report), and is each item proven? |
 | Scope | is anything outside it included, or anything inside it missing? |
 | Success | can each criterion be observed in what you hand back? |
 | Unknowns | is each one either resolved or stated in the output? |

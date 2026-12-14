@@ -9,7 +9,7 @@ description: Design, review and accept what a user can actually do in a product,
 **When not**: an internal change with no visible effect. A low-risk wording fix: that is `zedkit-copy`. A question about practice ("when should a form not be pre-filled?"): answer from the knowledge below, with no contract.
 **Why**: code can compile while a person stays stuck on a screen that tells them something false.
 
-**An unclear request.** Ask only if two plausible answers would change the review, its scope or an action that commits someone, and the exchange and the project have not settled it. That is a link or "review the UX" with no journey, and also a named journey whose purpose is open: understanding the buyers' difficulties, recommendations to hand over and an opportunity search give three different reviews. Ask the one question, with options, and wait. If the journey and its purpose are given or settled, start, tag what you inferred, and stop before anything irreversible, such as a payment. With no one to ask, state the assumption or return the blocker. The entry point zedkit-oodal applies the same test.
+**An unclear request.** Ask only if two plausible answers would change the review, its scope or an action that commits someone, and the exchange and the project have not settled it. That is a link or "review the UX" with no journey, and also a named journey whose purpose is open: understanding the buyers' difficulties, recommendations to hand over and an opportunity search give three different reviews. Ask the one question, with options, and wait. If the journey and its purpose are given or settled, start, tag what you inferred, and stop before anything irreversible, such as a payment. With no one to ask, state the assumption or return the blocker. The entry point zedkit-oodal applies the same test; do not send the request back to it, ask the question yourself.
 
 Flow first, words second: settle the steps here, then write their text with `zedkit-copy`. Record each important choice with `zedkit-www`.
 
@@ -94,7 +94,7 @@ A complete fictional contract, to see the shape: [quote-import.ready.json](asset
 
 ## Report
 
-This is the default for a review of your own work. If the person asked for the findings alone, give them with their proof and limits, and keep the checks line for whoever asked.
+This is the default report. If the person asked for the findings alone, give them with their proof and limits.
 
 ```
 UX · <task> · <depth>

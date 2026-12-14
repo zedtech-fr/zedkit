@@ -61,6 +61,7 @@ test("every skill that can be the first door carries the same test for a questio
     assert.match(text, /two plausible answers/, `${name}: the test for a question is not in the instructions`);
     assert.match(text, /(exchange|project)/, `${name}: it does not say that context settles the question first`);
   }
+  for (const name of ["zedkit-copy", "zedkit-ux"]) assert.match(read(`${name}/SKILL.md`), /do not send the request back to it, ask the question yourself/, `${name}: a specialist must not bounce the request back up`);
   assert.match(read("zedkit-www/SKILL.md"), /two plausible readers/);
   assert.match(read("zedkit-find/SKILL.md"), /the goal itself is unclear/);
   // Names that are a journey are not an intent: the specialist must not start because the journey is named.
@@ -91,6 +92,8 @@ test("instructions that used to contradict each other no longer do", () => {
   // The request is read with what the person said later, not only the first message.
   assert.doesNotMatch(text, /Reread the person's first message/);
   assert.match(read("zedkit-oodal/knowledges/validation.md"), /latest one that applies wins/);
+  assert.match(read("zedkit-oodal/knowledges/validation.md"), /a message ready to send is not a technical report/);
+  assert.doesNotMatch(read("zedkit-oodal/knowledges/learning.md"), /with the \*\*initial\*\* request/);
   assert.match(read("zedkit-oodal/knowledges/intent.md"), /adds\*\* to what was there or \*\*replaces/);
   // A question ends the turn only before work starts, or when one decision is missing.
   const exit = section(oodal, "Every exit ends with an answer");

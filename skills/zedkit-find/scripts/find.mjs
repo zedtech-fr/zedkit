@@ -101,7 +101,7 @@ export function discover(root = SKILLS_ROOT) {
       }
       const entry = lstatSync(join(dir, "SKILL.md"));
       if (!entry.isFile()) continue;
-      const head = readFileSync(join(dir, "SKILL.md"), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+      const head = readFileSync(join(dir, "SKILL.md"), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
       if (!new RegExp(`^name:\\s*${name}\\s*$`, "m").test(head)) {
         warnings.push(`${name}: SKILL.md does not name this folder, skipped`);
         continue;

@@ -5,7 +5,7 @@ The Learn step has two questions, in this order.
 ## Did we do the right thing?
 <!-- aliases: right thing or things right; bonne chose -->
 
-Compare the final output with the **initial** request and card, not with the plan that evolved. Was the intent understood? Was the audience right? Did a question we asked or skipped change the outcome? A well-made output for the wrong goal is the costliest failure: it passes every check of the work and fails the person.
+Compare the final output with the request as it stands (the first message, and what the person added, withdrew or decided since) and with the card, not with the plan that evolved. Was the intent understood? Was the audience right? Did a question we asked or skipped change the outcome? A well-made output for the wrong goal is the costliest failure: it passes every check of the work and fails the person.
 
 **Example.** The person asked for the main frictions for a shop's developers; the output was a polished marketing critique. Every loop closed. The goal was not reached; the misread was at Orient.
 
