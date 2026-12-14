@@ -75,13 +75,25 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 ## Exemple
 
-> **Vous :** Ma fiche produit indique « Expédition sous 48 h ». Qu’est-ce qui pourrait faire hésiter un visiteur ?
->
-> **ZedKit :** Votre client se demandera : « Quand vais-je le recevoir ? »\
-> « Expédition sous 48 h » ne lui donne pas de date d’arrivée.\
-> Écrivez plutôt : « Expédié sous 48 h, livré en [votre délai réel]. »\
-> Remplacez [votre délai réel] par le délai que votre transporteur tient vraiment.\
-> Vérifiez ensuite que ce délai est le même sur la fiche produit, dans le panier et dans l’e-mail de confirmation.
+> **Vous :** Tu peux jeter un œil à ma fiche produit ? Tu changerais quoi en premier ?
+
+<details>
+<summary>Voir la fiche produit fictive envoyée à ZedKit</summary>
+
+Coffret anniversaire — 39 €\
+Trois tablettes de chocolat noir, lait et praliné (3 × 80 g), fabriquées à Lyon. Contient du lait et des noisettes.\
+Emballage cadeau et carte personnalisée inclus.\
+Votre message (facultatif, 150 caractères)\
+En stock · Expédition sous 48 h · Livraison offerte en France métropolitaine\
+[Ajouter au panier]
+
+</details>
+
+> **ZedKit :** « Si je commande aujourd’hui, il arrivera avant l’anniversaire ? »\
+> C’est peut-être ce que se demande ton client.\
+> Ta fiche dit quand tu expédies le colis, mais pas quand il arrive.\
+> Affiche sous le bouton « Livraison estimée entre le … et le … ».\
+> Calcule ces dates à partir de tes vrais délais de transporteur, pas au jugé.
 
 À chaque demande, ZedKit essaie de :
 

@@ -72,13 +72,25 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 ## Example
 
-> **You:** My product page says “Ships within 48 hours.” What might make a visitor hesitate?
->
-> **ZedKit:** Your customer will wonder, “When will I get it?”\
-> “Ships within 48 hours” doesn’t tell them when it will arrive.\
-> Try “Ships within 48 hours. Delivered in [actual delivery time].”\
-> Replace [actual delivery time] with a timeframe your carrier can reliably meet.\
-> Then check that the product page, cart and confirmation email all show the same timeframe.
+> **You:** Can you take a look at my product page? What would you change first?
+
+<details>
+<summary>See the fictional product page shared with ZedKit</summary>
+
+Birthday gift box — €39\
+Three chocolate bars (dark, milk and praline, 80 g each), made in Lyon. Contains milk and hazelnuts.\
+Gift wrapping and a personalised card included.\
+Your message (optional, 150 characters)\
+In stock · Ships within 48 hours · Free delivery in mainland France\
+[Add to cart]
+
+</details>
+
+> **ZedKit:** “If I order today, will it get there before their birthday?”\
+> That’s what your customer might be wondering.\
+> Your page says when you’ll ship the box, but not when it’ll arrive.\
+> Under the button, add “Estimated delivery between … and …”.\
+> Use your carrier’s actual transit times to work out those dates. Don’t guess.
 
 On every request, ZedKit tries to:
 
