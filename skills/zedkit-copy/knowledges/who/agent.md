@@ -3,6 +3,7 @@
 For instructions, skills, `AGENTS.md`, prompts, and pages an assistant reads for someone. An agent does what the text says, so persuasion does not apply.
 
 ## Say when to use it
+<!-- aliases: prompt; instructions; assistant; agent IA; consignes -->
 The first lines decide whether the text gets loaded: name the task and the triggers.
 
 - ❌ description: Helpful writing tools.

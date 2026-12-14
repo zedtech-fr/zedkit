@@ -3,6 +3,7 @@
 The Why line decides whether a choice can be questioned later. The examples are invented.
 
 ## A reason you can point to
+<!-- aliases: justify; justification; rationale; justifier; pourquoi ce choix -->
 
 A fact is something a person can open: a paragraph, a number, a sentence the reader wrote, a screenshot, a log line.
 

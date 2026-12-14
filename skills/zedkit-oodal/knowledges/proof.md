@@ -33,6 +33,7 @@ Say which level you could not check. These examples show what each level looks l
 **Example.** Replies to a cold email; a support-ticket count over a stated window; a resumption rate.
 
 ## Compiles, but untested where it matters
+<!-- aliases: ship; release; livrer; mise en production; peut-on livrer -->
 
 A request: "Everything compiles, but nobody tested resuming after a cut. Can we ship?"
 

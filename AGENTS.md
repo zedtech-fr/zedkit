@@ -8,7 +8,7 @@ A skill says how to do a task. A knowledge file says what is known about a subje
 
 To place a passage, ask: would changing it change how the task is led, or what the agent knows about a subject? The first goes in `SKILL.md`, the second in `knowledges/`. Split mixed documents. A mandatory instruction stays visible in `SKILL.md`, even when its reasons and examples live in `knowledges/`.
 
-Skills may point down, never back: `zedkit-oodal` to the others, `zedkit-ux` to `zedkit-copy` and `zedkit-www`, `zedkit-copy` to `zedkit-www`. The check refuses a cycle.
+Skills may point down, never back: `zedkit-oodal` to the others, `zedkit-ux` to `zedkit-copy` and `zedkit-www`, `zedkit-copy` to `zedkit-www`. `zedkit-find` is optional and a leaf: the others may call it, it names no other skill and starts none. The check refuses a cycle.
 
 ```
 skills/zedkit-<job>/
@@ -29,6 +29,9 @@ skills/zedkit-<job>/
 - A card holds one sentence, two bad and good pairs in different contexts, "Use it when" and "Not when". Add an "Evidence" line only for a source you opened. Never invent a study, a result or a mechanism.
 - A family file over the word budget gets split. Less, but better.
 
+- Find: `skills/zedkit-find/scripts/find.mjs` searches `knowledges/`, `review.md` and `references/` of the recognised `zedkit-*` folders next to it, in memory, with no write, no network and no dependency. A section's id is `<skill>:<path from its root>#<anchor>`, the same as in the reads above. Never put a real id in backticks inside `zedkit-find`: it would read as a dependency. A card's alias line is optional and sits alone under its title: `<!-- aliases: one; two -->` (at most 8, 2 to 40 characters).
+- The relevance sets live in `scripts/fixtures/find-eval/`, never under `skills/`. Tuning families may change the engine. Held-out families must not: change the engine only from tuning results, and write new held-out families when the old ones have been used.
+
 How to add things is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Never commit
@@ -46,6 +49,8 @@ node --test scripts/test*.mjs     # the scripts, the knowledge layout and the in
 node scripts/catalog.mjs          # every card and section with its id, derived from the titles
 node scripts/sizes.mjs [--ref <sha>]       # what each SKILL.md and its knowledge weigh
 node scripts/inventory.mjs --ref <sha>     # what a commit held, to compare after a move
+node scripts/eval-find.mjs [--split tune|held]   # relevance of find against two plainer methods
+node scripts/bench-find.mjs                # what a search costs, real and synthetic corpus
 ```
 
 The checks refuse: a broken link or anchor, a card without its pairs or its "Not when", a knowledge file nobody routes to, a card list in a `SKILL.md`, an absolute path, a link out of a skill, a cycle, and a symbolic link. `scripts/test-knowledges.mjs` also compares the tree with the inventory kept in `scripts/fixtures/`, so a lost card or family fails.

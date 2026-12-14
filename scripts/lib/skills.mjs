@@ -186,6 +186,31 @@ export function validateSkills(skillsDir, { partial = false } = {}) {
       }
     }
 
+    // 3b. Optional aliases sit on a line of their own under a section title: <!-- aliases: a; b -->.
+    for (const [rel, body] of knowledge) {
+      const marks = headings(body).filter((h) => h.level >= 2);
+      const used = new Set();
+      for (const l of lines(body)) {
+        if (l.code) continue;
+        const bare = l.raw.replace(/`[^`]*`/g, "");
+        if (!/<!--\s*aliases:/i.test(bare)) continue;
+        const where = `${rel}:${l.n}`;
+        const m = l.raw.match(/^\s*<!--\s*aliases:\s*(.*?)\s*-->\s*$/i);
+        if (!m) {
+          err(where, "aliases go on a line of their own: <!-- aliases: one; two -->");
+          continue;
+        }
+        const owner = marks.filter((h) => h.line < l.n).at(-1);
+        if (!owner) err(where, "aliases belong under a section title");
+        else if (used.has(owner.line)) err(where, `a second aliases line under "${owner.title}"`);
+        else used.add(owner.line);
+        const list = m[1].split(";").map((a) => a.trim());
+        if (list.some((a) => a.length < 2 || a.length > 40)) err(where, "each alias is 2 to 40 characters");
+        if (list.length > 8) err(where, "at most 8 aliases a section");
+        if (new Set(list.map((a) => a.toLowerCase())).size !== list.length) err(where, "an alias is repeated");
+      }
+    }
+
     // 4. A "cards used" row names a card that exists in the file it links to.
     for (const [rel, body] of knowledge) {
       for (const l of lines(body)) {

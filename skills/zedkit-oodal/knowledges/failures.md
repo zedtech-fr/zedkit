@@ -3,6 +3,7 @@
 Patterns seen when a goal does not get reached. They help you read your own log. Whether one applies here is a fact to find in the log, not something this file can tell you.
 
 ## Same fix, same failure
+<!-- aliases: stuck; loop; repeated attempts; boucle; bloqué; même correction -->
 
 **Sign.** Two turns in a row touch the same place and the verdict does not move.
 
@@ -26,6 +27,7 @@ The step to go back to is in the retry table of `SKILL.md`. These are the signs 
 | a new fact contradicts an assumption | a file, a measure or an answer says otherwise |
 
 ## Green, but not the goal
+<!-- aliases: tests pass; false green; faux vert; tout passe -->
 
 **Sign.** Every check passes and nobody can say the person's problem is solved.
 

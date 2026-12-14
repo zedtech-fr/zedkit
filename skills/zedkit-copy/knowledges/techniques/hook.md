@@ -1,6 +1,7 @@
 # Hook: the title and first lines
 
 ## Plain promise
+<!-- aliases: headline; heading; accroche; titre; promesse -->
 Give the gain, or the pain avoided, in about eight words.
 
 - ❌ Our new planning module.
@@ -11,6 +12,7 @@ Give the gain, or the pain avoided, in about eight words.
 **Use it when** the reader already wants the result. **Not when** they do not know the problem yet: open with a scene.
 
 ## Title formulas
+<!-- aliases: headline; heading; accroche; titre; formules de titre -->
 Complete a proven start: How, Why, What to do when, Before you, 7 ways to, To those who.
 
 - ❌ Thoughts on late payments.

@@ -17,6 +17,7 @@ Choose the form from what the sentence does.
 **Use it when** orders pile up in a text. **Not when** it is a procedure the reader asked for.
 
 ## Short and concrete
+<!-- aliases: sentence length; readability; long sentences; phrases longues; lisibilité -->
 Everyday words, active verbs, about twenty words a sentence at most.
 
 - ❌ Implementation of the solution enables optimisation.

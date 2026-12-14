@@ -3,6 +3,7 @@
 A person reads the page, but the engine decides whether they see it. Write for the person, and make the page easy to understand and index.
 
 ## One page, one intent
+<!-- aliases: SEO; Google; ranking; référencement; moteur de recherche -->
 Answer one question a person types, and write that question down first.
 
 - ❌ A page about everything you do.

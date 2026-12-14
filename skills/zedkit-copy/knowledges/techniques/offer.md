@@ -31,6 +31,7 @@ A plain guarantee, beside the button.
 **Use it when** they fear paying for nothing. **Not when** you would not honour it.
 
 ## Real deadline
+<!-- aliases: countdown; urgency; scarcity; fausse urgence; compte à rebours; stock limité -->
 A date or a limit that exists, with its reason.
 
 - ❌ Hurry, limited offer!
