@@ -3,7 +3,7 @@
 A nested loop starts with nothing but its assignment. What is not in the assignment does not exist for it.
 
 ## What a loop receives
-<!-- aliases: what to hand to a loop; contenu du assignment -->
+<!-- aliases: what to hand to a loop; contenu de la consigne -->
 
 Send, in this order:
 
