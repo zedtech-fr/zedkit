@@ -81,7 +81,49 @@ export function tokenize(text, { keepStop = false } = {}) {
 const slug = (title) =>
   title.toLowerCase().replace(/`/g, "").replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
 
-/** Every recognised skill folder: zedkit-<letters>, a real folder, with a SKILL.md that names it. */
+/**
+ * The `name` a SKILL.md declares, or why it cannot be read. This is a small, deliberate subset of YAML: the front matter
+ * between two lines holding only `---` (LF or CRLF), exactly one `name:` line, whose value is plain, "double-quoted" or
+ * 'single-quoted' on that one line, optionally followed by a `# comment` after a closing quote. It is the same subset as
+ * scripts/lib/frontmatter.mjs in the repository (its tests prove the two agree, and that a real YAML parser agrees with
+ * both), so what the repository's checks accept is found here, and what they refuse is skipped here. Nothing is repaired.
+ */
+export function declaredName(text) {
+  const lines = text.split(/\r?\n/);
+  if (lines[0] !== "---") return { error: "the front matter does not start with a line holding only ---" };
+  const end = lines.indexOf("---", 1);
+  if (end < 0) return { error: "the front matter has no closing line holding only ---" };
+  const declared = lines.slice(1, end).filter((l) => /^name:(\s|$)/.test(l));
+  if (declared.length === 0) return { error: "it declares no name" };
+  if (declared.length > 1) return { error: "it declares its name more than once" };
+  const raw = declared[0].slice("name:".length).trim();
+  const quote = raw[0];
+  if (quote === '"' || quote === "'") {
+    let value = "";
+    let i = 1;
+    for (; i < raw.length; i += 1) {
+      const c = raw[i];
+      if (quote === '"' && c === "\\") {
+        const next = raw[i + 1];
+        if (!['"', "\\", "/", "n", "t"].includes(next ?? "")) return { error: "its name uses an escape this reader does not decode" };
+        value += next === "n" ? "\n" : next === "t" ? "\t" : next;
+        i += 1;
+      } else if (c === quote) {
+        if (quote === "'" && raw[i + 1] === "'") {
+          value += "'";
+          i += 1;
+        } else break;
+      } else value += c;
+    }
+    if (i >= raw.length) return { error: "its name has a quote that is never closed" };
+    const rest = raw.slice(i + 1).trim();
+    if (rest && !rest.startsWith("#")) return { error: "its name has text after the closing quote" };
+    return value.trim() ? { name: value } : { error: "its name is empty" };
+  }
+  return raw ? { name: raw } : { error: "its name is empty" };
+}
+
+/** Every recognised skill folder: zedkit-<letters>, a real folder, with a SKILL.md that declares this very name. */
 export function discover(root = SKILLS_ROOT) {
   const owners = new Map();
   const warnings = [];
@@ -101,9 +143,9 @@ export function discover(root = SKILLS_ROOT) {
       }
       const entry = lstatSync(join(dir, "SKILL.md"));
       if (!entry.isFile()) continue;
-      const head = readFileSync(join(dir, "SKILL.md"), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
-      if (!new RegExp(`^name:\\s*${name}\\s*$`, "m").test(head)) {
-        warnings.push(`${name}: SKILL.md does not name this folder, skipped`);
+      const declared = declaredName(readFileSync(join(dir, "SKILL.md"), "utf8"));
+      if (declared.name !== name) {
+        warnings.push(`${name}: SKILL.md does not name this folder (${declared.error ?? `it declares "${declared.name}"`}), skipped`);
         continue;
       }
       owners.set(name, dir);

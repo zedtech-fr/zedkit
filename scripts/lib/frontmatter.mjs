@@ -48,6 +48,7 @@ function readValue(raw) {
     if (i >= v.length) return { error: `has an opening ${quote} that is never closed` };
     const rest = v.slice(i + 1).trim();
     if (rest && !rest.startsWith("#")) return { error: `has text after the closing ${quote}` };
+    if (out.trim() === "") return { error: "is empty" };
     return { value: out };
   }
   if (PLAIN_START.test(v)) return { error: `starts with "${v[0]}", which YAML reads as syntax: put the value in quotes` };
