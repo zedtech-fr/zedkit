@@ -48,8 +48,8 @@ You need Node.js 18 or later. The installer never overwrites anything: if a skil
 | Assistant | From source | From a release |
 |---|---|---|
 | Claude Code (plugin) | `/plugin marketplace add zedtech-fr/zedkit`, then `/plugin install zedkit@zedkit` | not needed |
-| Claude | in a clone, `node scripts/build-plugins.mjs` writes `dist/ZedKit-Claude-<version>.zip`; upload it in Customize, Plugins | download the same ZIP from the [releases page](https://github.com/zedtech-fr/zedkit/releases) |
-| ChatGPT | in a clone, `node scripts/build-plugins.mjs` writes `dist/ZedKit-ChatGPT-<version>.zip`; add it as a plugin ZIP in ChatGPT on the web, where that option exists | download the same ZIP |
+| Claude | in a clone, `node scripts/build.mjs` writes `dist/ZedKit-Claude-<version>.zip`; upload it in Customize, Plugins | download the same ZIP from the [releases page](https://github.com/zedtech-fr/zedkit/releases) |
+| ChatGPT | in a clone, `node scripts/build.mjs` writes `dist/ZedKit-ChatGPT-<version>.zip`; add it as a plugin ZIP in ChatGPT on the web, where that option exists | download the same ZIP |
 | Codex | `node scripts/install.mjs --target codex` copies the skills into `~/.agents/skills` | unzip `ZedKit-Skills-<version>.zip` there |
 | Cursor | `node scripts/install.mjs --target cursor` (`~/.cursor/skills`), or add `--project` for this project only | unzip `ZedKit-Skills-<version>.zip` into `~/.cursor/skills` |
 | Other skill-based agents | `node scripts/install.mjs --dir <its skills folder>` | unzip `ZedKit-Skills-<version>.zip` into it |

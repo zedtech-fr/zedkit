@@ -15,28 +15,24 @@ Most techniques are craft rules. A few cite research. None has been measured wit
 ## The automated checks
 
 ```bash
-npm ci                            # once: the only dependency is `yaml`, for the strict front matter check (development only)
-node scripts/check.mjs            # structure, cards, routes, links and anchors, cycles, counts in examples, the READMEs
-node scripts/check.mjs --write    # refresh the generated counts and the README inventory
-node --test scripts/test*.mjs     # the scripts, the knowledge layout, the documents and the install
-node scripts/build-plugins.mjs [--check]   # the ZIP packages into dist/
-node scripts/build-site.mjs                # the static install page into dist/site/
-node scripts/validate-skills-yaml.mjs --dist dist --require-dist   # a real YAML parser on every SKILL.md, in the sources and in the packages
+npm ci            # once: the only dependency is `yaml`, development only
+npm run check     # skills, routes, links and anchors, manifests, cycles; authoring guidance only warns
+npm test          # the scripts, the installer, the packages, find
+npm run build     # the three ZIP packages and the install page into dist/
 ```
 
-The checks refuse a broken link or anchor, a card without its pairs or its "Not when", a knowledge file nobody routes to, an absolute path, a cycle between skills, and a symbolic link. They also refuse a stale inventory in the READMEs, a missing language link, and a public description that differs between the READMEs, the manifests and the install page.
+The checks refuse a broken link or anchor, a knowledge file nobody routes to, an absolute path, a cycle between skills, a symbolic link, invalid front matter, and a manifest that disagrees with `VERSION`. They say nothing about wording: no test reads the READMEs, and none freezes a sentence of a skill. Matching an instruction proves nothing about what a model does with it.
 
 ## Quality scenarios and search relevance
 
+Run by hand, never in CI:
+
 ```bash
 node scripts/eval-find.mjs --split tune|held|dev   # relevance of find against titles only and full text
-node scripts/bench-find.mjs                        # what a search costs, real and synthetic corpus
 node scripts/grade-reply.mjs --scenario <id> --file reply.txt   # grade a real reply against a QA scenario that has an executable check
-node scripts/sizes.mjs [--ref <sha>]               # what each SKILL.md and its knowledge weigh
-node scripts/inventory.mjs --ref <sha>             # what a commit held, to compare after a move
 ```
 
-The scenarios that guard the entry point are in [scripts/fixtures/oodal-qa](../scripts/fixtures/oodal-qa/README.md): a person runs them by hand.
+The scenarios that guard the entry point are in [evals/oodal-qa](../evals/oodal-qa/README.md): a person plays them in a real client.
 
 ## Limits of the search
 
