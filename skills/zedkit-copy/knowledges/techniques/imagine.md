@@ -32,12 +32,14 @@ French prompts by gesture, to adapt to the actual product:
 - Handle or sense — *attrapez*, *touchez*, *écoutez*, *sentez*, *goûtez*.
 - Return to a familiar moment — *retrouvez*, *remettez*, *revivez*.
 
-- ❌ Dive into the heart of leatherworking.
-- ✅ Pick a clasp and fasten it to your bag.
+A figurative invitation such as *Plongez au cœur de la maroquinerie* can open a scene. Keep it when the same line or the next one shows what visitors actually do or see. Judge the passage as a whole.
+
+- ❌ Dive into the heart of leatherworking for a unique experience.
+- ✅ Dive into the heart of leatherworking. Choose a clasp and fasten it to your bag.
 - ❌ Enjoy the art of baking.
 - ✅ Press your thumb into the dough. Watch it spring back.
 
-**Use it when** the gesture belongs to the reader. **Not when** someone else performs it or it hides a condition.
+**Use it when** the reader can take part or observe as described. **Not when** it assigns the maker’s gesture to a spectator or hides a condition.
 
 ## Show the emotion
 <!-- aliases: montrer l'émotion; détails sensoriels -->
