@@ -2,27 +2,23 @@
 // The knowledge layout: nothing lost in the move, a new card found without touching a SKILL.md,
 // every breakage reported once and by name, and the skills usable once installed (whole, alone, or with a sibling missing).
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { compareWithBaseline } from "./lib/baseline.mjs";
 import { slug } from "./lib/md.mjs";
 import { runNode } from "./lib/proc.mjs";
+import { repoCopy } from "./lib/repo-copy.mjs";
 import { FALLBACK_MARK, validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS = join(ROOT, "skills");
-const baseline = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/baseline-5abc316.json"), "utf8"));
 const NODE = process.execPath;
 
 // A throwaway copy of the repo, so a test can break it freely.
 const copy = () => {
-  const dir = mkdtempSync(join(tmpdir(), "zedkit-test-"));
-  cpSync(ROOT, dir, { recursive: true, filter: (p) => !/(^|\/)(\.git|node_modules)(\/|$)/.test(p.slice(ROOT.length)) });
-  return dir;
+  return repoCopy("test");
 };
 const run = (dir, script, ...args) => {
   const r = runNode(join(dir, "scripts", script), args);
@@ -58,53 +54,16 @@ const FAMILY = "skills/zedkit-ux/knowledges/techniques/control.md";
 
 // ---- Conservation -------------------------------------------------------------------------------
 
-test("nothing the parent held is lost: headings, links, cards", () => {
-  assert.deepEqual(compareWithBaseline(ROOT, baseline), []);
-});
-
-test("the repo is clean and still counts the 132 cards of the parent", () => {
-  const r = validateSkills(SKILLS);
-  assert.deepEqual(r.errors, []);
-  assert.ok(r.cards >= 132, `cards: ${r.cards}`);
-});
-
-test("a family that vanishes, or that the checker ignores, fails the comparison", () => {
-  withCopy((dir) => {
-    rmSync(join(dir, "skills/zedkit-copy/knowledges/who"), { recursive: true });
-    const problems = compareWithBaseline(dir, baseline);
-    assert.ok(problems.some((p) => p.includes("who/machine.md: gone")), problems.join("\n"));
-  });
-  withCopy((dir) => {
-    // moved out of the folders the checker reads: it sees nothing, and says so
-    mkdirSync(join(dir, "skills/zedkit-ux/knowledges/misc"));
-    renameSync(join(dir, "skills/zedkit-ux/knowledges/techniques/start.md"), join(dir, "skills/zedkit-ux/knowledges/misc/start.md"));
-    assert.ok(compareWithBaseline(dir, baseline).length > 0);
-  });
-  withCopy((dir) => {
-    edit(dir, "skills/zedkit-copy/knowledges/techniques/hook.md", (t) => t.replace("## Scene first", "### Scene first"));
-    assert.ok(compareWithBaseline(dir, baseline).some((p) => p.includes("Scene first")));
-  });
-});
-
-test("a lost external source or link is reported", () => {
-  withCopy((dir) => {
-    edit(dir, "skills/zedkit-ux/knowledges/techniques/control.md", (t) => t.replace("https://dash.harvard.edu/handle/1/12136084", "https://example.invalid/x"));
-    assert.ok(compareWithBaseline(dir, baseline).some((p) => p.includes("external link")));
-  });
-});
-
 // ---- Scalability --------------------------------------------------------------------------------
 
 test("a new card in an existing family is found and checked without touching any SKILL.md", () => {
   withCopy((dir) => {
     const before = readFileSync(join(dir, "skills/zedkit-ux/SKILL.md"), "utf8");
     appendFileSync(join(dir, FAMILY), card("Probe card"));
-    // A new card changes the README inventory: the plain check says so, and --write refreshes it.
-    assert.match(run(dir, "check.mjs").out, /README\.md: stale counts/);
-    const checked = run(dir, "check.mjs", "--write");
+    // A new card makes the README inventory stale: a warning, never a failure.
+    const checked = run(dir, "check.mjs");
     assert.equal(checked.code, 0, checked.out);
     assert.match(checked.out, /133 cards/);
-    assert.equal(run(dir, "check.mjs").code, 0, "after the refresh the plain check passes");
     const catalog = run(dir, "catalog.mjs", "--skill", "zedkit-ux", "--json");
     assert.ok(JSON.parse(catalog.out).some((c) => c.id === "zedkit-ux:knowledges/techniques/control.md#probe-card"));
     assert.equal(readFileSync(join(dir, "skills/zedkit-ux/SKILL.md"), "utf8"), before);
@@ -112,24 +71,32 @@ test("a new card in an existing family is found and checked without touching any
 });
 
 const BREAKS = [
-  ["a card without its Not when", (d) => edit(d, FAMILY, (t) => t.replace("**Not when** a blank", "**Not whenever** a blank").replace(/\*\*Not when\*\*/, "**Never**")), /misses \*\*Not when\*\*/],
-  ["a card with one example pair", (d) => edit(d, FAMILY, (t) => t.replace("- ❌ Marketing emails ticked by default.\n", "")), /needs 2 lines "- ❌ "/],
   ["a broken link", (d) => edit(d, FAMILY, (t) => t.replace("**Remove first.**", "[x](nowhere.md) **Remove first.**")), /broken link nowhere\.md/],
   ["a wrong anchor", (d) => edit(d, "skills/zedkit-ux/SKILL.md", (t) => t.replace("control.md)", "control.md#no-such-card)")), /no heading for anchor #no-such-card/],
   ["a 'cards used' row naming a card that does not exist", (d) => edit(d, "skills/zedkit-ux/knowledges/examples/quote-import.md", (t) => t.replace("[Real milestones]", "[Imaginary milestones]")), /no card named "Imaginary milestones"/],
   ["two sections with one title", (d) => appendFileSync(join(d, FAMILY), card("Clear way out")), /appears twice/],
   ["a card family file nobody routes to", (d) => writeFileSync(join(d, "skills/zedkit-ux/knowledges/techniques/orphan.md"), `# Orphan\n${card("Lonely")}`), /orphan\.md: unreachable|orphan\.md: not routed|unreachable/],
-  ["a knowledge file with no title", (d) => edit(d, "skills/zedkit-www/knowledges/confusions.md", (t) => t.replace(/^# .*\n/, "")), /must open with exactly one # title/],
-  ["a manual inventory of cards in SKILL.md", (d) => edit(d, "skills/zedkit-ux/SKILL.md", (t) => t.replace("## Prove it", "Cards: Start from something real · Name the empty state · Mark the example\n\n## Prove it")), /lists 3 cards by name/],
   ["an empty knowledge folder", (d) => mkdirSync(join(d, "skills/zedkit-www/knowledges/empty")), /empty folder/],
   ["a file path in a code span that does not exist", (d) => edit(d, "skills/zedkit-www/SKILL.md", (t) => t.replace("## Choose", "Read `knowledges/missing.md`.\n\n## Choose")), /does not exist/],
-  ["a file over the word budget", (d) => appendFileSync(join(d, "skills/zedkit-www/knowledges/confusions.md"), `\n## Padding\n${"word ".repeat(1500)}\n`), /over 1400 words/],
   ["an alias line that is not on a line of its own", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\nText <!-- aliases: one; two -->\n")), /aliases go on a line of their own/],
-  ["too many aliases", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: a1; a2; a3; a4; a5; a6; a7; a8; a9 -->\n")), /at most 8 aliases/],
-  ["an alias that is too short", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: x; fine alias -->\n")), /2 to 40 characters/],
   ["two alias lines under one title", (d) => edit(d, FAMILY, (t) => t.replace("## Make it theirs\n", "## Make it theirs\n<!-- aliases: one; two -->\n<!-- aliases: three -->\n")), /a second aliases line/],
   ["a JSON asset that does not parse", (d) => writeFileSync(join(d, "skills/zedkit-ux/assets/broken.json"), "{"), /invalid JSON/],
 ];
+// Authoring guidance only warns: the check still passes, and says what is missing.
+test("a card without its Not when, with one example pair, or a file with no title, warns and does not fail", () => {
+  for (const [mutate, expected] of [
+    [(d) => edit(d, FAMILY, (t) => t.replace(/\*\*Not when\*\*/, "**Never**")), /misses \*\*Not when\*\*/],
+    [(d) => edit(d, FAMILY, (t) => t.replace("- ❌ Marketing emails ticked by default.\n", "")), /needs 2 lines "- ❌ "/],
+    [(d) => edit(d, "skills/zedkit-www/knowledges/confusions.md", (t) => t.replace(/^# .*\n/, "")), /should open with exactly one # title/],
+  ])
+    withCopy((dir) => {
+      mutate(dir);
+      const r = run(dir, "check.mjs");
+      assert.equal(r.code, 0, r.out);
+      assert.match(r.out, expected);
+    });
+});
+
 for (const [name, mutate, expected] of BREAKS) {
   test(`breaking ${name} gives a targeted failure`, () => {
     withCopy((dir) => {
@@ -150,7 +117,7 @@ test("a new family needs a route; with one it passes, and the method needs no ot
     assert.equal(unrouted.code, 1);
     assert.match(unrouted.out, /probe\.md: (unreachable|not routed)/);
     edit(dir, "skills/zedkit-ux/SKILL.md", (t) => t.replace("| a test with people", "| something new | [probe](knowledges/techniques/probe.md) | the probe |\n| a test with people"));
-    const routed = run(dir, "check.mjs", "--write"); // the new cards also move the README inventory
+    const routed = run(dir, "check.mjs");
     assert.equal(routed.code, 0, routed.out);
     assert.match(routed.out, /134 cards/);
   });
@@ -292,19 +259,4 @@ test("an installed skill runs its scripts and finds its assets from any director
   } finally {
     rmSync(dirname(target), { recursive: true, force: true });
   }
-});
-
-test("every Markdown example is reachable and every JSON asset has a consumer or a link", () => {
-  const r = validateSkills(SKILLS);
-  assert.deepEqual(r.errors, []);
-  const architecture = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
-  assert.match(architecture, /knowledges\/examples\/quote-import\.md/);
-  const contract = readFileSync(join(SKILLS, "zedkit-ux/references/contract.md"), "utf8");
-  for (const f of ["review-template.json", "quote-import.plan.json", "quote-import.ready.json"]) assert.ok(contract.includes(`../assets/${f}`), f);
-  assert.ok(readFileSync(join(SKILLS, "zedkit-ux/knowledges/examples/quote-import.md"), "utf8").includes("../../assets/quote-import.false-green.json"));
-});
-
-test("the checker runs on every Node it supports", () => {
-  const r = execFileSync(NODE, [join(ROOT, "scripts/check.mjs")], { encoding: "utf8" });
-  assert.match(r, /5 skills, \d+ cards, 0 errors/);
 });

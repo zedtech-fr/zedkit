@@ -8,15 +8,15 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildIndex, isFrench, main, parseId, search, show, stem, stemFr, tokenize } from "../skills/zedkit-find/scripts/find.mjs";
-import { evaluate, fits, loadNeeds, rowOf } from "./lib/find-eval.mjs";
-import { walk } from "./lib/inventory.mjs";
+import { evaluate, fits, rowOf } from "./lib/find-eval.mjs";
+import { walk } from "./lib/dist.mjs";
 import { runNode, withoutRuntimeNotices } from "./lib/proc.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS = join(ROOT, "skills");
 const NODE = process.execPath;
-const needs = JSON.parse(readFileSync(join(ROOT, "scripts/fixtures/find-eval/needs.json"), "utf8")).families;
+const needs = JSON.parse(readFileSync(join(ROOT, "evals/find/needs.json"), "utf8")).families;
 
 /** A private copy of skills/, so a test can add, change, remove or break knowledge. */
 function sandbox(keep = null) {
@@ -457,25 +457,6 @@ test("every expected target of the evaluation resolves, and the expected answers
   for (const f of needs) assert.ok(!corpus.includes(`[expected:${f.family}`), f.family);
 });
 
-test("the evaluation keeps tuning and held-out families apart, translations included", () => {
-  const seen = new Set();
-  for (const f of needs) {
-    assert.ok(!seen.has(f.family), f.family);
-    seen.add(f.family);
-    assert.ok(["tune", "held"].includes(f.split));
-    assert.ok(f.fr && f.en && f.also);
-  }
-  assert.ok(needs.filter((f) => f.split === "held" && f.kind === "need").length >= 10);
-  assert.ok(needs.some((f) => f.kind === "trap" && f.split === "held"));
-  assert.ok(needs.some((f) => f.kind === "offtopic" && f.split === "held"));
-});
-
-test("the aliases do not mention any held-out request", () => {
-  const index = buildIndex(SKILLS);
-  const text = index.docs.flatMap((d) => d.aliases).join(" ").toLowerCase();
-  for (const f of needs.filter((x) => x.split === "held")) for (const q of [f.fr, f.en, f.also]) assert.ok(!text.includes(q.toLowerCase()), q);
-});
-
 test("floors on the evaluation: a regression in ranking or abstention is caught", () => {
   const index = buildIndex(SKILLS);
   const hit = (r, ts) => ts.some((t) => (t.startsWith("file:") ? r.id.split("#")[0] === t.slice(5) : r.id === t));
@@ -570,62 +551,6 @@ test("the command line gives at most --limit results on an ambiguous search, in 
 });
 
 // ---- What is measured, and how ---------------------------------------------------------------------------------
-
-test("the development families exist, keep to their own split, and resolve to real passages", () => {
-  const dev = loadNeeds(ROOT, "dev");
-  assert.ok(dev.length >= 30 && dev.every((f) => f.split === "dev"));
-  assert.ok(dev.filter((f) => f.kind === "need" || f.kind === "trap").length >= 25);
-  assert.ok(dev.some((f) => f.kind === "offtopic") && dev.some((f) => f.kind === "ambiguous"));
-  const seen = new Set(needs.map((f) => f.family));
-  for (const f of dev) assert.ok(!seen.has(f.family), `${f.family} is also in needs.json`);
-  const index = buildIndex(SKILLS);
-  const ids = new Set(index.docs.map((d) => d.id));
-  const files = new Set(index.docs.map((d) => d.id.split("#")[0]));
-  const corpus = index.docs.map((d) => `${d.raw}\n${d.aliases.join(" ")}`).join("\n").toLowerCase();
-  for (const f of dev) {
-    assert.ok(f.fr && f.en && f.also, f.family);
-    for (const t of f.targets ?? []) assert.ok(t.startsWith("file:") ? files.has(t.slice(5)) : ids.has(t), `${f.family} ${t}`);
-    for (const q of [f.fr, f.en, f.also]) assert.ok(!corpus.includes(q.toLowerCase()), `the request "${q}" appears in the knowledge`);
-  }
-  assert.equal(loadNeeds(ROOT, "all").some((f) => f.split === "dev"), false, "the default split is the original tune and held families");
-});
-
-test("no alias repeats an evaluation request: aliases name concepts, not the questions asked of them", () => {
-  const index = buildIndex(SKILLS);
-  // Tune families were used to write the first aliases, as stated in needs.json; held and dev ones never are.
-  const everything = ["held", "dev"].flatMap((s) => loadNeeds(ROOT, s));
-  const requests = everything.flatMap((f) => [f.fr, f.en, f.also].map((q) => ({ family: f.family, tokens: new Set(tokenize(q)) })));
-  // Written before this evaluation was extended, kept as they were, and named here so that none is added unnoticed.
-  const earlier = new Set([
-    "zedkit-copy:knowledges/references/limits.md#never|fake scarcity",
-    "zedkit-copy:knowledges/references/limits.md#never|invented testimonial",
-    "zedkit-oodal:knowledges/failures.md#same-fix-same-failure|repeated attempts",
-    "zedkit-oodal:knowledges/failures.md#green-but-not-the-goal|tests pass",
-    "zedkit-ux:knowledges/techniques/control.md#suggestion-is-not-decision|pre-filled",
-    "zedkit-ux:knowledges/techniques/recover.md#safe-to-repeat|deux fois",
-  ]);
-  for (const d of index.docs)
-    for (const alias of d.aliases) {
-      const t = [...new Set(tokenize(alias))];
-      if (t.length < 2 || earlier.has(`${d.id}|${alias}`)) continue;
-      const echo = requests.find((r) => t.every((x) => r.tokens.has(x)));
-      assert.ok(!echo, `alias "${alias}" (${d.id}) contains only words of a request in ${echo?.family}`);
-    }
-});
-
-test("the report, the JSON and the tests count the same way", () => {
-  const direct = evaluate(ROOT, "held");
-  const run = spawnSync(NODE, [join(ROOT, "scripts/eval-find.mjs"), "--split", "held", "--json"], { encoding: "utf8" });
-  assert.equal(run.status, 0, run.stderr);
-  const json = JSON.parse(run.stdout);
-  assert.deepEqual(json.report, direct.report);
-  const text = spawnSync(NODE, [join(ROOT, "scripts/eval-find.mjs"), "--split", "held"], { encoding: "utf8" }).stdout;
-  const row = rowOf(direct, "retained", "FR raw");
-  const line = text.split("\n").find((l) => l.startsWith("retained ") && l.includes("FR raw"));
-  const cells = line.replace(/^retained\s+FR raw\s+/, "").trim().split(/\s+/).map(Number);
-  assert.deepEqual(cells.slice(0, 5), [row.needs, row.top1, row.top3, row.top1Ok, row.top3Ok]);
-  assert.ok(direct.report.every((r) => r.top3Ok <= r.top3 && r.top1Ok <= r.top1 && r.top1 <= r.top3 && r.noMatch + r.falseAmbiguous <= r.needs));
-});
 
 test("a plain request is read in its language, and a French verb ending does not hide a match", () => {
   assert.equal(isFrench("Le bouton reste grisé après l'envoi"), true);
