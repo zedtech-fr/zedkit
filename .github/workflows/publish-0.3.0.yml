@@ -1,0 +1,41 @@
+name: Publish ZedKit v0.3.0
+on:
+  push:
+    branches: [publish/zedkit-0.3.0]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: 37e00a2aad41232f6e1d69f8c614e63df87fd92f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 37e00a2aad41232f6e1d69f8c614e63df87fd92f
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(cat VERSION)" = "0.3.0"
+          npm ci
+          npm run check
+          npm test
+          npm run build
+          cd dist
+          sha256sum -c SHA256SUMS
+      - name: Tag verified commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/zedtech-fr/zedkit/commits/main --jq .sha)" = "$TARGET"
+          gh release create v0.3.0 --repo zedtech-fr/zedkit --target "$TARGET" --title "ZedKit v0.3.0" --generate-notes --notes-start-tag v0.2.1 dist/*-0.3.0.zip dist/*-0.3.0.zip.sha256 dist/SHA256SUMS
+          test "$(gh api repos/zedtech-fr/zedkit/git/ref/tags/v0.3.0 --jq .object.sha)" = "$TARGET"
+          mkdir published
+          gh release download v0.3.0 --repo zedtech-fr/zedkit --dir published
+          cd published
+          test "$(ls -1 | wc -l)" = 7
+          for file in *; do cmp "$file" "../dist/$file"; done
+          sha256sum -c SHA256SUMS
