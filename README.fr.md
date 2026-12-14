@@ -77,19 +77,18 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 > **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux me proposer une nouvelle version mobile et m’expliquer ce que tu changerais ?
 
-| Avant | Proposition |
-| :---: | :---: |
-| <img src="docs/images/coffret-fr.png" width="310" alt="Maquette mobile fictive. Coffret anniversaire à 14,90 €, livraison offerte dès 45 €, champ Votre message, bouton Continuer, expédition sous 48 h et rubrique Emballage cadeau et livraison fermée."> | <img src="docs/images/coffret-after-fr.svg" width="310" alt="Proposition de Claude. Visuel raccourci, frais de port à préciser, message facultatif replié, bouton Ajouter au panier à 14,90 € et emballage cadeau séparé."> |
+La fiche présente un coffret anniversaire à **14,90 €**. La livraison est offerte dès **45 €**.
 
-*Boutique fictive. Proposition de Claude Sonnet 5.5 avec ZedKit. Les éléments entre crochets restent à préciser.*
+**Trois coffrets, ça fait 44,70 €.** Il manque 30 centimes pour profiter de la livraison offerte. Et si je n’en achète qu’un, combien vais-je payer au total ?
 
-**« Continuer », mais pour aller où ?** Si le bouton ajoute le coffret au panier, autant le dire. Et si le message est facultatif, on peut le replier pour que personne ne se sente obligé de le remplir.
+Sur la capture, impossible de le savoir. ZedKit propose d’afficher les frais de livraison près du prix, puis de simplifier la commande :
 
-**Un détail à vérifier.** Trois coffrets coûtent 44,70 €. Il manque 30 centimes pour bénéficier de la livraison offerte. Combien coûte la livraison d’un seul coffret ? La maquette prévoit une place pour le dire.
+- Replier le champ « Votre message » et préciser qu’il est facultatif, si c’est le cas.
+- Remplacer « Continuer » par « Ajouter au panier · 14,90 € » si c’est bien ce que fait le bouton.
 
-Ces pistes restent à tester. Pour savoir où les visiteurs abandonnent, comparez les visites, les ajouts au panier, les passages au paiement et les commandes.
+La capture seule ne dit pas où les visiteurs abandonnent. Pour le vérifier, comparez les visites, les ajouts au panier, les passages au paiement et les commandes.
 
-[Voir la conversation en français](https://github.com/zedtech-fr/zedkit/pull/9)
+[Voir la fiche fictive, la proposition et l’échange avec Claude Sonnet 5.5](https://github.com/zedtech-fr/zedkit/pull/9)
 
 À chaque demande, ZedKit essaie de :
 

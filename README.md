@@ -74,19 +74,18 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 > **You:** Here’s my product page. Hardly anyone orders. Could you show me a new mobile version and explain what you’d change?
 
-| Before | Proposed design |
-| :---: | :---: |
-| <img src="docs/images/coffret-en.png" width="310" alt="Fictional mobile page. Birthday gift box for €14.90, free delivery from €45, Your message field, Continue button, ships within 48 hours and collapsed gift wrapping and delivery section."> | <img src="docs/images/coffret-after-en.svg" width="310" alt="Claude’s proposal. Shorter image, space for the delivery fee, collapsed optional message, Add to cart button with price and a separate gift wrapping section."> |
+The page offers a birthday gift box for **€14.90**. Delivery is free on orders of **€45** or more.
 
-*Fictional shop. Proposed by Claude Sonnet 5.5 using ZedKit. Brackets mark missing information.*
+**Three boxes come to €44.70.** That’s 30 cents short of free delivery. And if I only want one box, how much will I pay in total?
 
-**“Continue” to where?** If the button adds the box to the cart, say so. If the message is optional, collapse the field so shoppers don’t feel they have to fill it in.
+The screenshot doesn’t say. ZedKit suggests showing the delivery fee next to the price and making two changes to the order form:
 
-**One detail worth checking.** Three boxes cost €44.70, just 30 cents short of free delivery. How much does it cost to ship one box? The proposed design leaves space for that answer.
+- If the message is optional, collapse the field and label it “Add a message (optional)”.
+- If “Continue” adds the box to the cart, rename it “Add to cart · €14.90”.
 
-These ideas still need testing. To see where shoppers drop off, compare visits, adds to cart, checkout starts and completed orders.
+A screenshot alone can’t tell you where shoppers drop off. Compare visits, adds to cart, checkout starts and completed orders to find out.
 
-[Read the original conversation in French](https://github.com/zedtech-fr/zedkit/pull/9)
+[See the fictional product page, proposed design and original conversation with Claude Sonnet 5.5 in French](https://github.com/zedtech-fr/zedkit/pull/9)
 
 On every request, ZedKit tries to:
 
