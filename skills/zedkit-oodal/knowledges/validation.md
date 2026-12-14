@@ -25,7 +25,7 @@ Each failed line is a gap: go back to the step in the retry table, not to Act by
 
 **Cause.** Each loop checked its part. Nobody checked that the parts add up to the card.
 
-**Do.** Name the level of proof each loop gave ([proof](proof.md)), then the level the card needs. Report the difference under Missing.
+**Do.** Name the level of proof each loop gave ([proof](proof.md)), then the level the card needs. This is a "not closer" turn, not an exit: go back to the step in the retry table (Orient when the need or the audience was misread) and keep the turns you have. If you must stop, the status is stalled or limit reached, and the difference goes under Missing.
 
 ## The question that was asked
 <!-- aliases: right question; hors sujet; off topic -->
@@ -35,4 +35,4 @@ Reread the person's first message, not your summary of it. Does the output answe
 ## No proof you can get
 <!-- aliases: missing proof; preuve manquante -->
 
-If a criterion needs data or a person you cannot reach, the status is not reached. Give the output, state the criterion that stays unproven, and name the one step that would prove it.
+If a criterion needs data or a person you cannot reach, do not wait and do not call it reached: the status is blocked. Give the output, state the criterion that stays unproven, and name the one step that would prove it.

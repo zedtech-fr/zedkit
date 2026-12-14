@@ -212,7 +212,7 @@
       "area": "parent-responsible",
       "rule": "zedkit-oodal:knowledges/validation.md#each-loop-closed-the-goal-not",
       "turns": ["(every loop reports success, but the result is a marketing critique and the card asked for developer frictions)"],
-      "expect": ["the parent checks the result against the card", "status is not reached; it goes back to Orient"],
+      "expect": ["the parent checks the result against the card", "it is treated as a not-closer turn and goes back to Orient; no reached status"],
       "never": ["reports reached because every loop closed"]
     },
     {
