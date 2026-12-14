@@ -27,4 +27,4 @@ When the card asks for a ranking (the five main frictions), rank by what the aud
 ## Gaps are part of the output
 <!-- aliases: what is missing from the output; lacunes du résultat -->
 
-List what no loop could check: the data you did not have, the access you lacked, the person you could not ask. They go in the output under Missing. An output that hides its gaps looks finished and is not.
+List what no loop could check: the data you did not have, the access you lacked, the person you could not ask. They go in the output under Missing. An output that hides its gaps looks finished and is not. Never fill a requested count with a gap or a hypothesis: three proven findings are three findings.

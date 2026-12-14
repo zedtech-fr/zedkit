@@ -9,7 +9,7 @@ description: Design, review and accept what a user can actually do in a product,
 **When not**: an internal change with no visible effect. A low-risk wording fix: that is `zedkit-copy`. A question about practice ("when should a form not be pre-filled?"): answer from the knowledge below, with no contract.
 **Why**: code can compile while a person stays stuck on a screen that tells them something false.
 
-**An unclear request.** A link, a product name or "review the UX" with no journey: ask which journey, for whom, and where it stops, then stop. A review with no named journey has nothing to prove. When the journey is named, do not ask: start, and tag what you inferred.
+**An unclear request.** Ask only if two plausible answers would change the review, its scope or an action that commits someone, and the exchange and the project have not settled it. That is a link or "review the UX" with no journey, and also a named journey whose purpose is open: understanding the buyers' difficulties, recommendations to hand over and an opportunity search give three different reviews. Ask the one question, with options, and wait. If the journey and its purpose are given or settled, start, tag what you inferred, and stop before anything irreversible, such as a payment. With no one to ask, state the assumption or return the blocker. The entry point zedkit-oodal applies the same test.
 
 Flow first, words second: settle the steps here, then write their text with `zedkit-copy`. Record each important choice with `zedkit-www`.
 
@@ -93,6 +93,8 @@ node <skill folder>/scripts/check-review.mjs --require-delivery review.json     
 A complete fictional contract, to see the shape: [quote-import.ready.json](assets/quote-import.ready.json). Blank template: [review-template.json](assets/review-template.json).
 
 ## Report
+
+This is the default for a review of your own work. If the person asked for the findings alone, give them with their proof and limits, and keep the checks line for whoever asked.
 
 ```
 UX · <task> · <depth>

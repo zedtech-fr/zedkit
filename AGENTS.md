@@ -45,6 +45,7 @@ Client or prospect names, anyone's voice profile, personal anecdotes or publishi
 Write in English. French formulas may be quoted when the technique is about them.
 
 ```bash
+npm ci                            # once: the only dependency is `yaml`, for the strict front matter check (development only)
 node scripts/check.mjs            # structure, cards, routes, links and anchors, cycles, counts in examples
 node scripts/check.mjs --write    # refresh the counts after editing an example
 node --test scripts/test*.mjs     # the scripts, the knowledge layout and the install
@@ -53,8 +54,11 @@ node scripts/sizes.mjs [--ref <sha>]       # what each SKILL.md and its knowledg
 node scripts/inventory.mjs --ref <sha>     # what a commit held, to compare after a move
 node scripts/eval-find.mjs [--split tune|held]   # relevance of find against two plainer methods
 node scripts/bench-find.mjs                # what a search costs, real and synthetic corpus
+node scripts/validate-skills-yaml.mjs --dist dist --require-dist   # a real YAML parser on every SKILL.md, in the sources and inside the three ZIP files (npm run validate:yaml builds first)
 node scripts/build-plugins.mjs [--check]   # the ZIP packages into dist/ (--check: deterministic, writes nothing)
 node scripts/build-site.mjs                # the static install page into dist/site/
 ```
+
+Front matter: a `SKILL.md` starts with a line holding only `---`, then `name` and `description` on one line each, then a closing `---`. A plain value must not contain `: ` or ` #` (YAML reads them as a new mapping or a comment): quote the value, or write the sentence another way. `scripts/lib/frontmatter.mjs` enforces this without a dependency, in `check.mjs`, and it is deliberately stricter than YAML. `scripts/validate-skills-yaml.mjs` is the check that decides: it parses with a real parser, never skips when the parser is missing, and runs in CI and in the release before anything is published. Nothing that ships imports the parser.
 
 The checks refuse: a broken link or anchor, a card without its pairs or its "Not when", a knowledge file nobody routes to, a card list in a `SKILL.md`, an absolute path, a link out of a skill, a cycle, and a symbolic link. `scripts/test-knowledges.mjs` also compares the tree with the inventory kept in `scripts/fixtures/`, so a lost card or family fails.

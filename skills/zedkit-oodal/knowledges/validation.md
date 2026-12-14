@@ -11,7 +11,7 @@ Go through the card line by line.
 |---|---|
 | Goal | does the output serve the person and the aim, or only the task that was easy to do? |
 | Audience | could this audience act on it without asking you? |
-| Deliverable | is the form, the size and the number what was asked? |
+| Deliverable | are the shape and the size what was asked, and is each item proven? |
 | Scope | is anything outside it included, or anything inside it missing? |
 | Success | can each criterion be observed in what you hand back? |
 | Unknowns | is each one either resolved or stated in the output? |
@@ -30,7 +30,14 @@ Each failed line is a gap: go back to the step in the retry table, not to Act by
 ## The question that was asked
 <!-- aliases: right question; hors sujet; off topic -->
 
-Reread the person's first message, not your summary of it. Does the output answer that, for that audience? A rigorous answer to a nearby question is a miss.
+Reread the request as it stands now: the first message together with every later precision, withdrawal and explicit decision, not your summary of it. When two instructions conflict, the latest one that applies wins. Does the output answer that, for that audience? A rigorous answer to a nearby question is a miss, and so is an answer that still serves an instruction the person has since replaced.
+
+**Added or replaced.** A new audience added to the old one needs both served; a new audience that replaces it does not. A permission that was withdrawn stays withdrawn. Outputs the change made obsolete are dropped; proof that still holds is kept.
+
+## Fewer proven than asked
+<!-- aliases: quota; five asked three proven -->
+
+Asked for five, proven three: hand over three, and state in one line that two could not be established and what would establish them. Do not pad with a hypothesis, a duplicate or a vague item to reach the number, and do not present a hypothesis as a finding.
 
 ## No proof you can get
 <!-- aliases: missing proof; preuve manquante -->

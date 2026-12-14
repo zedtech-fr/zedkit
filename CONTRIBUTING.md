@@ -34,8 +34,13 @@ Moving a family is allowed if nothing is lost. Run `node scripts/inventory.mjs -
 
 Templates and runnable data go in `skills/<skill>/assets/`, one copy each. When you move one, update its consumers (`scripts/test-ux.mjs`, the guides that link to it) and the paths in the README.
 
+## Write a description that loads
+
+A `SKILL.md` description is YAML. Keep it on one line, and do not put a colon followed by a space, or a space followed by `#`, in an unquoted value: a client that parses YAML will refuse the whole skill. Run `node scripts/check.mjs` for the quick check and `npm run validate:yaml` (after `npm ci`) for the strict one, on the sources and on the built packages.
+
 ## Release
 
+0. Run `npm ci`, then `npm run validate:yaml`: the packages you are about to publish must parse. The release workflow runs the same check before it publishes.
 1. Change `VERSION` and the same number in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`metadata.version`) and `distribution/chatgpt/plugin.json`. `node scripts/check.mjs` tells you if one is missed. A package that has already circulated under a number keeps it: never reuse a number for different content.
 2. Run the checks and tests, then `node scripts/build-plugins.mjs` and look at `dist/`.
 3. Merge to `main`, then tag that commit and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.

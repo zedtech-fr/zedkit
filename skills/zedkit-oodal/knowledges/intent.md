@@ -1,6 +1,6 @@
 # Intent: the goal card, line by line
 
-The card is what every loop inherits. It is short on purpose. A line you cannot complete is not a reason to invent it: write unknown.
+The card is what every loop draws on. It is short on purpose. A line you cannot complete is not a reason to invent it: write unknown. An actionable request does not wait for all eight lines: start with the unknowns tagged, and ask only for the one that changes the work.
 
 ## The eight lines
 <!-- aliases: goal card; fiche d'objectif -->
@@ -8,7 +8,7 @@ The card is what every loop inherits. It is short on purpose. A line you cannot 
 | Line | Ask yourself | Typical tag |
 |---|---|---|
 | Goal | for whom, to do what? | said or inferred |
-| Requester | who is asking, and in what role (owner, consultant, employee, student)? | said |
+| Requester | who is asking, in what role, and how do they relate to the subject (owner, consultant, employee, unknown)? | said |
 | Subject | what is the work about: a site, a text, a product, a team? | said |
 | Audience | who will read or use the output, and what will they do with it? | inferred, often |
 | Deliverable | what comes back: a list, a text, a plan, a review, code? In what form and size? | said or inferred |
@@ -51,16 +51,16 @@ The fields are the contract; the format is yours. Keep the card in the conversat
 ## A goal that changes mid-work
 <!-- aliases: goal change; changement d'objectif; changed their mind -->
 
-**Sign.** The person says "actually, ...", adds a second aim, or corrects who it is for.
+**Sign.** The person says "actually, ...", adds an aim or an audience, withdraws something, or corrects who it is for.
 
 **Do.**
 
-1. Say what changes: one line.
-2. Update the card. Only the person who asked may do it, and they just did.
-3. Keep what still holds: facts observed, outputs that serve the new goal.
-4. Go back to the step the change touches: a new audience goes back to Orient; a new scope to Decide.
-5. Tell every loop already started; those that no longer serve the goal stop.
+1. Say what changes, in one line, and whether it **adds** to what was there or **replaces** it. "And their director" adds an audience; "not the team, the director" replaces it. If it cannot be told, that is the one question.
+2. Update the card. Only the person who asked may do it, and they just did. The latest instruction that applies wins over an earlier one.
+3. A withdrawn permission is withdrawn everywhere: no loop keeps acting on it.
+4. Keep the proof that still holds. Mark outputs the change made obsolete and drop them; stop branches that are now off topic; tell every loop already started.
+5. Go back to the step the change touches: a new audience goes back to Orient; a new scope to Decide.
 
-**Example.** The audience was "the shop's team", and the person adds "and I will present it to their director". The deliverable now needs a one-page summary. Orient again, keep the findings, add the summary to the plan.
+**Example.** The audience was "the shop's team", and the person adds "and I will present it to their director". The deliverable now needs a one-page summary. Orient again, keep the findings and their evidence, add the summary to the plan.
 
 **Limit.** A reply to a question is not a change of goal: it fills the card. A change that makes Success easier to reach, made by anyone but the person, is a drift: see [failures](failures.md#the-goal-that-moved).

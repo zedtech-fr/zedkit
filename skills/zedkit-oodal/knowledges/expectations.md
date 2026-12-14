@@ -21,7 +21,14 @@ Find out what the reader does right after: decide, fix, buy, forward, nothing. T
 ## Shape of the deliverable
 <!-- aliases: deliverable shape; forme du livrable -->
 
-Settle three things before writing: the **shape** (list, text, table, plan, code), the **size** (one page, five items) and the **level of detail** (enough for the audience to act without asking you). When the person gave a number (five frictions), the output has that number.
+Settle three things before writing: the **shape** (list, text, table, plan, code), the **size** (one page, five items) and the **level of detail** (enough for the audience to act without asking you). When the person gave a number (five frictions), aim at it, but never reach it by padding. Three frictions proven give three findings and one line saying that the other two could not be established. A hypothesis is not a finding, and a repeated finding is not two.
+
+## Who is who
+<!-- aliases: requester subject audience; posture; confidentialité -->
+
+Keep four things apart: the **requester** (who asks), the **subject** (what the work is about), the **audience** (who receives the deliverable) and **what links them** (owner, consultant, customer, unknown). Speak to the person you are talking with, in their language and register; a report for a third party can speak in another voice and use the third person where a third party is really meant.
+
+If you do not know who owns the subject, stay neutral: write nothing that assumes the requester owns it or may sell to it. A prospecting history, a personal preference or a contact you know is not a mandate, and does not go into a document that will be sent on.
 
 ## What the requester expects without saying it
 <!-- aliases: implicit expectations; attentes implicites -->

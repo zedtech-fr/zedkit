@@ -1,31 +1,33 @@
 # Delegation: handing off to a loop, with or without sub-agents
 
-A nested loop starts with nothing but its hand-off. What is not in the hand-off does not exist for it.
+A nested loop starts with nothing but its assignment. What is not in the assignment does not exist for it.
 
 ## What a loop receives
-<!-- aliases: what to hand to a loop; contenu du hand-off -->
+<!-- aliases: what to hand to a loop; contenu du assignment -->
 
 Send, in this order:
 
-1. **The goal card**, whole.
-2. **This loop's goal and its success**, in one line each.
-3. **The skill that owns the work**, and the depth.
-4. **What is already known**: facts, files, outputs of earlier loops, tagged.
+1. **This loop's goal and its success**, in one line each.
+2. **Its scope and its end condition**: what is in, what is out, where it stops.
+3. **The proof expected**, and the skill that owns the work with its depth.
+4. **The card lines that bear on it**: the audience, the constraints, what is already known (facts, files, earlier outputs, tagged). Leave out personal or commercial data the loop does not need.
 5. **What to return**: the output, the proof for each point, the unknowns, and what it could not check.
-6. **What it must not do**: change the card, widen the scope, ask the person.
+6. **What it must not do**: change the card, widen the scope, commit anyone to anything, ask the person.
 
-**Limit.** A hand-off that says only "analyse the checkout" loses the audience and the stop point. If the goal card does not fit in the hand-off, it is too long.
+The parent keeps the one card. A loop works from its assignment and never rewrites the card.
+
+**Limit.** An assignment that says only "analyse the checkout" loses the audience and the stop point. An assignment that copies the whole card, private lines included, spreads what the loop does not need.
 
 ## Running the loops in parallel
 <!-- aliases: loops in parallel; boucles en parallèle -->
 
-Run independent loops in parallel. Give each one a hand-off. When they return:
+Run independent loops in parallel. Give each one an assignment. When they return:
 
 - read each output before using it: "done" is a claim, not a proof;
 - check each against its own success, then against the card;
 - re-run or correct a loop whose output lacks proof, instead of patching it silently.
 
-A sub-agent cannot see the conversation. It does not know what the person said earlier unless the hand-off says it.
+A sub-agent cannot see the conversation. It does not know what the person said earlier unless the assignment says it.
 
 ## Running the loops one by one
 <!-- aliases: loops one after another; boucles à la suite -->
@@ -35,7 +37,7 @@ Run the loops one after another in the same conversation.
 1. Reread the card before each loop.
 2. Work in the loop's goal only; keep its findings apart from the others.
 3. Finish its Learn step before the next starts.
-4. Say in the output that one model played every loop: independent review is not independent.
+4. Do not present the check as independent: one model played every loop. Say so where it limits what the proof shows.
 
 The method is the same; only the isolation is lost. A loop that cannot be isolated is a reason to keep the split small.
 
@@ -49,4 +51,4 @@ The parent owns the card, the consolidation, the check against Success and the a
 ## A loop that gets stuck
 <!-- aliases: sub-loop failure; sous-boucle en échec -->
 
-A nested loop stops after two turns without progress and returns: the status (stalled), the log, the gap. The parent reads [failures](failures.md#telling-the-causes-apart) and chooses where to go back to. It does not restart the same hand-off unchanged.
+A nested loop stops after two turns without progress and returns: the status (stalled), the log, the gap. The parent reads [failures](failures.md#telling-the-causes-apart) and chooses where to go back to. It does not restart the same assignment unchanged.
