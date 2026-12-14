@@ -75,25 +75,19 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 ## Exemple
 
-> **Vous :** Tu peux jeter un œil à ma fiche produit ? Tu changerais quoi en premier ?
+> **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux m’aider stp ?
 
-<details>
-<summary>Voir la fiche produit fictive envoyée à ZedKit</summary>
+<img src="docs/images/coffret-fr.png" width="290" alt="Maquette mobile fictive. Coffret anniversaire à 14,90 €, livraison offerte dès 45 €, champ Votre message, bouton Continuer, expédition sous 48 h et rubrique Emballage cadeau et livraison fermée.">
 
-Coffret anniversaire — 39 €\
-Trois tablettes de chocolat noir, lait et praliné (3 × 80 g), fabriquées à Lyon. Contient du lait et des noisettes.\
-Emballage cadeau et carte personnalisée inclus.\
-Votre message (facultatif, 150 caractères)\
-En stock · Expédition sous 48 h · Livraison offerte en France métropolitaine\
-[Ajouter au panier]
+*Maquette fictive · Réponse adaptée de l’essai avec Claude*
 
-</details>
-
-> **ZedKit :** « Si je commande aujourd’hui, il arrivera avant l’anniversaire ? »\
-> C’est peut-être ce que se demande ton client.\
-> Ta fiche dit quand tu expédies le colis, mais pas quand il arrive.\
-> Affiche sous le bouton « Livraison estimée entre le … et le … ».\
-> Calcule ces dates à partir de tes vrais délais de transporteur, pas au jugé.
+> **ZedKit :** Sans chiffres, je ne sais pas à quelle étape les visiteurs abandonnent. Sur la capture, je vois trois freins possibles.
+>
+> 1. **« Continuer » pour aller où ?** Si le bouton ajoute le coffret au panier, écris « Ajouter au panier ». Si on peut laisser le message vide, indique « Votre message (facultatif) ».
+> 2. **« Combien ça me coûte au total ? »** Le coffret coûte 14,90 €. La livraison est offerte dès 45 €. Pour un seul coffret, les frais restent inconnus. Affiche-les à côté du prix.
+> 3. **« Est-ce qu’il arrivera pour l’anniversaire ? »** « Expédition sous 48 h » donne le délai de départ. Si tu peux estimer l’arrivée, indique « Livraison prévue entre le … et le … » près du bouton.
+>
+> Pour savoir où ça bloque, regarde combien de visiteurs ajoutent le coffret au panier, puis combien vont jusqu’au paiement.
 
 À chaque demande, ZedKit essaie de :
 
