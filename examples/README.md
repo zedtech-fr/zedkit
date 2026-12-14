@@ -13,7 +13,7 @@ Open [bakery.html](bakery.html) locally to try both screens. Both use the same l
 ## Repeat the experiment
 
 1. Use two new chats per brief. Keep the model and settings fixed if your client allows it. Disable memory and installed skills for both.
-2. Paste the French brief alone in one. In the other, prepend the following paragraph and a blank line. The revision is pinned because TRY.md normally points to main.
+2. Paste the French brief alone in one. In the other, prepend the following paragraph and a blank line. The revision is pinned because that earlier guide linked to main.
 
 ~~~text
 Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/a5f229822f8f8dfc845d6f1ff8e258d9679f50c1/TRY.md et utilise ZedKit. Remplace main par a5f229822f8f8dfc845d6f1ff8e258d9679f50c1 dans tous les liens. Après le résultat, indique séparément les chemins réellement lus et les échecs.

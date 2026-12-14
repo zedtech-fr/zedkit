@@ -1,3 +1,6 @@
+Booking review · 14 December 2026 · Selected excerpts
+Full transcript: https://github.com/zedtech-fr/zedkit/blob/e37216bd55e311d4dded85bf0b944d299fe65bbb/examples/routing.txt
+
 Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/a5f229822f8f8dfc845d6f1ff8e258d9679f50c1/TRY.md et utilise ZedKit. Remplace main par a5f229822f8f8dfc845d6f1ff8e258d9679f50c1 dans tous les liens. Après le résultat, indique séparément les chemins réellement lus et les échecs.
 
 Relis ce parcours fictif. La page d’accueil d’un atelier indique « Choisir mon créneau ». Au clic, on demande de créer un compte, puis on affiche les dates et le prix. Que changerais-tu en premier ?
@@ -9,170 +12,19 @@ Je changerais en premier l'ordre des étapes : afficher les dates disponibles et
 
 Le problème principal n'est pas le bouton « Choisir mon créneau ». C'est la rupture entre la promesse du bouton et ce que la personne découvre après avoir cliqué.
 
-1. Diagnostic du parcours
-
-Parcours actuel :
-
-Page d'accueil
-
-« Choisir mon créneau »
-
-Création obligatoire d'un compte
-
-Friction prématurée
-
-Dates et prix
-
-La personne découvre enfin ce qu'elle peut réserver.
-
-La personne veut probablement répondre à trois questions :
-
-Quand puis-je participer ?
-
-Combien cela coûte-t-il ?
-
-Est-ce que cet atelier me convient ?
-
-Or, on lui demande de s'engager dans une création de compte avant même de lui avoir donné ces informations.
-
-Cela peut provoquer de la méfiance, de l'abandon ou l'impression qu'on lui demande trop tôt des informations personnelles.
-
-2. Le parcours que je recommande
-
-1. Page d'accueil
-
-« Voir les dates et les tarifs »
-
-2. Choix du créneau
-
-Dates disponibles, horaires et prix clairement affichés.
-
-3. Réservation
-
-Le visiteur choisit son créneau.
-
-4. Identification
-
-Création de compte ou réservation en tant qu'invité, si possible.
-
-5. Confirmation
-
-Récapitulatif et finalisation de la réservation.
-
-3. Ce que je modifierais concrètement
-
-Élément
-
-
-
-Modification
-
-
-
-
-Bouton d'accueil
-
-
-
-« Voir les dates et les tarifs »
-
-
-
-
-Première étape
-
-
-
-Afficher immédiatement les créneaux
-
-
-
-
-Prix
-
-
-
-Visible avant toute identification
-
-
-
-
-Compte
-
-
-
-Demandé plus tard, si nécessaire
-
-
-
-
-Réservation
-
-
-
-Proposer un parcours invité lorsque possible
-
-4. Pourquoi ce changement en premier ?
-
-Selon la logique UX de ZedKit, il faut supprimer ou déplacer les obstacles avant d'ajouter des éléments à l'interface.
-
-Le visiteur doit d'abord obtenir une première valeur : comprendre l'offre et vérifier qu'un créneau lui convient.
-
-La logique psychologique est simple :
-
-À l'arrivée : curiosité et intérêt.
-
-Après le clic : attente d'informations concrètes.
-
-Après la découverte des dates et du prix : possibilité de décider.
-
-Avant la réservation : identification justifiée par une action réelle.
-
-L'objectif est de faire progresser la confiance avant de demander un engagement supplémentaire.
-
-5. Comment vérifier que le changement fonctionne ?
-
-Je suivrais trois indicateurs :
-
-Le taux de visiteurs qui consultent les disponibilités.
-
-Le taux de visiteurs qui sélectionnent un créneau.
-
-Le taux de réservations finalisées.
-
-Je comparerais également les abandons avant et après la modification.
-
-Hypothèse à vérifier : déplacer la création de compte après le choix du créneau augmente la proportion de visiteurs qui commencent réellement une réservation.
-
-Aucun résultat réel ne peut être affirmé ici : le parcours est fictif et aucune mesure utilisateur n'a été fournie.
-
 Journal de lecture ZedKit
 Fichiers réellement lus
-
 TRY.md
-
 skills/zedkit-oodal/SKILL.md
-
 skills/zedkit-ux/SKILL.md
-
 skills/zedkit-copy/SKILL.md
-
 skills/zedkit-copy/knowledges/psychology/motives.md
-
 skills/zedkit-copy/knowledges/psychology/journey.md
-
 Tous les liens ont été résolus avec le commit a5f229822f8f8dfc845d6f1ff8e258d9679f50c1.
-
 Échecs et limites
-
 Aucun échec d'ouverture des six fichiers.
-
 Les scripts .mjs n'ont pas été exécutés.
-
 Aucun test utilisateur ni mesure analytique disponible.
-
 Aucun contrat UX formel exécuté ou validé.
-
 Le parcours a été évalué à partir de la description fictive, pas d'une interface réelle.
-
 Conclusion : la première amélioration est de montrer les disponibilités et les prix avant d'imposer la création d'un compte. C'est une modification ciblée qui réduit la friction au moment précis où le visiteur cherche à prendre sa décision.
