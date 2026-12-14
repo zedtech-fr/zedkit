@@ -1,0 +1,30 @@
+Booking review · 14 December 2026 · Selected excerpts
+Full transcript: https://github.com/zedtech-fr/zedkit/blob/e37216bd55e311d4dded85bf0b944d299fe65bbb/examples/routing.txt
+
+Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/a5f229822f8f8dfc845d6f1ff8e258d9679f50c1/TRY.md et utilise ZedKit. Remplace main par a5f229822f8f8dfc845d6f1ff8e258d9679f50c1 dans tous les liens. Après le résultat, indique séparément les chemins réellement lus et les échecs.
+
+Relis ce parcours fictif. La page d’accueil d’un atelier indique « Choisir mon créneau ». Au clic, on demande de créer un compte, puis on affiche les dates et le prix. Que changerais-tu en premier ?
+
+Verdict ZedKit — UX du parcours de réservation
+Recommandation prioritaire identifiée
+
+Je changerais en premier l'ordre des étapes : afficher les dates disponibles et le prix avant de demander la création d'un compte.
+
+Le problème principal n'est pas le bouton « Choisir mon créneau ». C'est la rupture entre la promesse du bouton et ce que la personne découvre après avoir cliqué.
+
+Journal de lecture ZedKit
+Fichiers réellement lus
+TRY.md
+skills/zedkit-oodal/SKILL.md
+skills/zedkit-ux/SKILL.md
+skills/zedkit-copy/SKILL.md
+skills/zedkit-copy/knowledges/psychology/motives.md
+skills/zedkit-copy/knowledges/psychology/journey.md
+Tous les liens ont été résolus avec le commit a5f229822f8f8dfc845d6f1ff8e258d9679f50c1.
+Échecs et limites
+Aucun échec d'ouverture des six fichiers.
+Les scripts .mjs n'ont pas été exécutés.
+Aucun test utilisateur ni mesure analytique disponible.
+Aucun contrat UX formel exécuté ou validé.
+Le parcours a été évalué à partir de la description fictive, pas d'une interface réelle.
+Conclusion : la première amélioration est de montrer les disponibilités et les prix avant d'imposer la création d'un compte. C'est une modification ciblée qui réduit la friction au moment précis où le visiteur cherche à prendre sa décision.

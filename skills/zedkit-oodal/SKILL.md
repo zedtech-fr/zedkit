@@ -9,6 +9,10 @@ description: The entry point of ZedKit. Start here when someone calls ZedKit by 
 **When not**: a one-line change or a lookup: the loop costs more than the task. A request that names one skill ("use zedkit-copy on this title") goes straight to it.
 **Why**: it settles what the work is for before doing it, keeps each step aimed at that goal, and sends each retry to the step that failed.
 
+## Before drafting or judging a human decision
+
+For a new ad, product page, dashboard or journey review, pass the decision to the owner below even if the answer fits on one line. Have `zedkit-copy` apply its reader step before writing or evaluating the words. For an interface, `zedkit-ux` checks the task first. Carry the reader's question and the available evidence across screens. Check whether they actually affected the result. Keep this internal unless asked. Skip for mechanical fixes and lookups.
+
 ## Intake: is the intent clear?
 
 Read the message and what came with it: this exchange, a link, a file, the project. Then one of these ([intake](knowledges/intake.md)):

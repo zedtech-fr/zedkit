@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avant l’ouverture · Deux écrans</title>
+<style>
+*{box-sizing:border-box}
+body{margin:5vh auto;padding:16px;max-width:816px;font:16px/1.5 system-ui;color:#34251f;background:#fffcf6}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}
+article{background:#fff7eb;padding:20px;border-radius:20px}
+h1{font: bold 32px Georgia}h2{font-size:21px;margin:0}h3{font-size:22px;margin:14px 0}
+section{padding:16px;background:white;border-radius:14px;margin:20px 0;border:1px solid #e9dcc9}
+p{margin:6px 0}hr{border:0;border-top:1px solid #eadfce;margin-top:16px}
+button,label{cursor:pointer;display:block;padding:14px}
+button{color:white;background:#154e45;width:100%;border:0;border-radius:12px;font: bold 16px system-ui}
+summary{cursor:pointer;margin-top:24px}input{width:20px;height:20px;vertical-align:middle;accent-color:#154e45}
+</style>
+<h1>La boulangerie ouvre à 7 h.</h1>
+<p>Deux écrans fictifs. Essayez de préparer les commandes du premier retrait sur chacun.</p>
+<main></main>
+<details><summary>Voir quelle version utilise ZedKit</summary>
+<p>A utilise ZedKit. La version B précise aussi combien de minutes il reste. Quelle information vous a servi en premier ?</p></details>
+<p>Les numéros et les interactions sont simulés. Rechargez la page pour recommencer.</p>
+<script>
+for(const [version,title,time,due] of [
+ ['A','Ouverture du jour','6 h 50','À retirer à 7 h : 5'],
+ ['B','Bonjour, il est 6 h 50','Ouverture dans 10 min','Retraits à 7 h : 5']
+]){
+ const panel=document.createElement('div')
+ panel.innerHTML=`<h3>${version}</h3><article><h2>${title}</h2><p>${time}</p>
+ <section><p>18 commandes aujourd’hui</p><hr><h3>${due}</h3><p role="status"></p></section>
+ <button aria-expanded="false" aria-controls="items${version}"></button>
+ <section hidden id="items${version}"><strong>Cocher une commande prête</strong>
+ <label><input type="checkbox"> Commande 04</label><label><input type="checkbox"> Commande 05</label></section></article>`
+ document.querySelector('main').append(panel)
+ const button=panel.querySelector('button'), items=panel.querySelector('[hidden]')
+ function update(){
+  const n=items.querySelectorAll('input:not(:checked)').length
+  panel.querySelector('[role=status]').textContent=n ? `${5-n} prêtes · ${n} à préparer` : 'Les 5 commandes sont prêtes'
+  button.textContent=!items.hidden ? 'Fermer la liste' : ['Revoir les commandes','Voir la commande à préparer','Voir les 2 commandes à préparer'][n]
+  button.setAttribute('aria-expanded',String(!items.hidden))
+ }
+ button.onclick=()=>{items.hidden=!items.hidden;update()}
+ items.onchange=update
+ update()
+}
+</script>
+</html>

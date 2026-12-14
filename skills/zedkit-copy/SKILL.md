@@ -11,13 +11,13 @@ description: Write, rewrite and review anything that will be read - by a person,
 
 ## How far to go
 
-Pick by what is at stake. The person can force one: "quick", "standard" or "deep".
+Pick by what is at stake. Creating an ad or product page that asks for a decision starts at standard even for a short deliverable. The person can force one: "quick", "standard" or "deep".
 
 | Depth | For | Do | Proof |
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
-| standard | write, rewrite or analyse a text | the targeting line, choose with `zedkit-www`, then count | the count and the checklist |
-| deep | a campaign, a sales page, a comparison | the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
+| standard | write, rewrite or analyse a text | reader step (§2) for human decisions, targeting line, choose with `zedkit-www`, then count | the count and the checklist |
+| deep | a campaign, a sales page, a comparison | reader step (§2) across the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
 
 A typo or a plain correction needs no card: fix it. Say what changed only if asked, or if you changed more than was asked.
 
@@ -39,6 +39,17 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 ## 2. Why a human would read on
 
 The order: **reader → need and motive → state on arrival → emotion wanted → technique.** Pick the technique last.
+
+For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
+
+For these decisions, map each key passage before drafting or reviewing. Use one row for a single choice. For a sequence, include each handoff.
+
+| Passage | Reader question or hesitation (hypothesis) | Relevant fact or missing information | Wording, placement or next action |
+|---|---|---|---|
+
+Check the result against each row. Keep the map out of copy-only deliveries. Include it when the user asks for the journey or supporting evidence.
+
+In a review, compare what is promised with what the reader can actually do next. In a rewrite, preserve material limits where they affect the choice. Never invent reassurance. Reuse an assessment already made for this decision. If a reference is unavailable, state the gap in the report and work from known facts.
 
 | Settle | Open |
 |---|---|
