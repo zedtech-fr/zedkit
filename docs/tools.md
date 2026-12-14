@@ -62,7 +62,7 @@ Without Node or without `zedkit-find`, the route tables of each skill still work
 
 ## Call a skill by name
 
-Where a client lists skills by name, you can call one directly: "Use zedkit-copy to improve this", "Use zedkit-ux to plan the CSV import", `/zedkit-oodal` followed by your goal. Which syntax works depends on the client; see the usage section of the [README](../README.md#usage).
+Where a client lists skills by name, you can call one directly: "Use zedkit-copy to improve this", "Use zedkit-ux to plan the CSV import", `/zedkit-oodal` followed by your goal. Which syntax works depends on the client; see "How to call it in your assistant" in the [README](../README.md#what-to-ask).
 
 ## Read the knowledge without an assistant
 

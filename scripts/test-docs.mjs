@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { READMES, SECTIONS, docErrors, docFiles, linkErrors, withInventory } from "./lib/docs.mjs";
 import { facts, inventoryBlock } from "./lib/facts.mjs";
 import { headings, lines, links, slug } from "./lib/md.mjs";
-import { KEYWORDS, LONG, PROMPTS, SHORT, SUMMARY, TAGLINE } from "./lib/positioning.mjs";
+import { KEYWORDS, LONG, PROMPTS, SHORT } from "./lib/positioning.mjs";
 import { runNode } from "./lib/proc.mjs";
 import { validateSkills } from "./lib/skills.mjs";
 
@@ -54,8 +54,6 @@ test("the opening keeps its shape in both languages", () => {
     const top = read(name).split("\n").slice(0, 16).join("\n");
     assert.match(top, /^# ZedKit$/m);
     assert.ok(top.includes("[English](README.md) · [Français](README.fr.md)"), name);
-    assert.ok(top.includes(`**${TAGLINE[lang]}**`), name);
-    assert.ok(top.includes(SUMMARY[lang]), name);
   }
   assert.match(read("README.md"), /what you had for lunch\.\*/);
   assert.match(read("README.fr.md"), /votre dernier déjeuner\.\*/);
@@ -65,21 +63,16 @@ test("the opening keeps its shape in both languages", () => {
 
 test("the shipping example keeps the difference between sending and arriving, and says it is invented", () => {
   assert.match(read("README.md"), /Ships within 48 hours[\s\S]*Will I have it by Saturday[\s\S]*when the parcel leaves[\s\S]*when it arrives[\s\S]*invented/);
-  assert.match(read("README.fr.md"), /Expédition sous 48 h[\s\S]*avant samedi[\s\S]*quand le colis part[\s\S]*quand il arrive[\s\S]*inventée/);
+  assert.match(read("README.fr.md"), /Expédition sous 48 h[\s\S]*avant samedi[\s\S]*quand le colis part[\s\S]*quand il arrive[\s\S]*inventés/);
 });
 
-test("the three modest knowledge sections and the three levels of verification are in both READMEs", () => {
-  assert.match(read("README.md"), /### 🧠 A few fundamentals of user psychology[\s\S]*### 🧭 A few fundamentals of user experience[\s\S]*### ✍️ A few fundamentals of copywriting/);
-  assert.match(read("README.fr.md"), /### 🧠 Quelques bases en psychologie utilisateur[\s\S]*### 🧭 Quelques bases en expérience utilisateur[\s\S]*### ✍️ Quelques bases en copywriting/);
-  assert.match(read("README.md"), /\| Compliance \|[\s\S]*\| Quality \|[\s\S]*\| Real effect \|/);
-  assert.match(read("README.fr.md"), /\| Conformité \|[\s\S]*\| Qualité \|[\s\S]*\| Effet réel \|/);
+test("the three modest knowledge bullets are in both READMEs, and the three levels of verification in docs/evaluation.md", () => {
+  assert.match(read("README.md"), /\*\*\[A few fundamentals of user psychology\][\s\S]*\*\*\[A few fundamentals of user experience\][\s\S]*\*\*\[A few fundamentals of copywriting\]/);
+  assert.match(read("README.fr.md"), /\*\*\[Quelques bases en psychologie utilisateur\][\s\S]*\*\*\[Quelques bases en expérience utilisateur\][\s\S]*\*\*\[Quelques bases en copywriting\]/);
+  assert.match(read("docs/evaluation.md"), /Compliance[\s\S]*Quality[\s\S]*Real effect/);
 });
 
-test("the usage section answers the five questions in both languages", () => {
-  for (const name of Object.values(READMES)) {
-    const usage = headings(read(name)).filter((h) => h.level === 3);
-    assert.ok(usage.length >= 7, `${name}: ${usage.map((h) => h.title).join(" | ")}`);
-  }
+test("each client is named in the call table of both READMEs", () => {
   for (const client of ["Claude Code", "Claude", "ChatGPT", "Codex"]) for (const name of Object.values(READMES)) assert.match(read(name), new RegExp(`\\| ${client} \\|`), `${name}: ${client}`);
 });
 
@@ -158,12 +151,11 @@ const DRIFT = [
   ["a skill link that disappeared", (d) => edit(d, "README.fr.md", (t) => t.replace("(skills/zedkit-find/SKILL.md)", "(skills/zedkit-gone/SKILL.md)")), /zedkit-find is not listed|broken link skills\/zedkit-gone/],
   ["a broken anchor with a French accent", (d) => edit(d, "README.fr.md", (t) => t.replace("](#ce-que-zedkit-ne-sait-pas)", "](#ce-que-zedkit-ne-sait-pas-vraiment)")), /no heading for anchor #ce-que-zedkit-ne-sait-pas-vraiment/],
   ["a section added by mistake", (d) => edit(d, "README.md", (t) => t.replace("## Contributing", "## Philosophy\n\nWords.\n\n## Contributing")), /the sections must be, in order|philosophy/],
-  ["a duplicated section", (d) => edit(d, "README.md", (t) => t + "\n### Getting started\n\nAgain.\n"), /appears twice/],
+  ["a duplicated section", (d) => edit(d, "README.md", (t) => t + "\n### What to ask\n\nAgain.\n"), /appears twice/],
   ["a doc nobody links", (d) => writeFileSync(join(d, "docs/orphan.md"), "# Orphan\n"), /docs\/orphan\.md is not linked/],
   ["a signature at the bottom", (d) => edit(d, "README.md", (t) => t + "\nBuilt by Romain Piveteau.\n"), /no signature/],
   ["a team that does not exist", (d) => edit(d, "README.md", (t) => t.replace("I have no idea.", "We have no idea.")), /never "we" or "nous"/],
   ["a README that no longer links what the other links", (d) => edit(d, "README.fr.md", (t) => t.replaceAll("(docs/evaluation.md)", "(docs/tools.md)")), /does not link docs\/evaluation\.md|does not link/],
-  ["a tagline that was reworded in one README only", (d) => edit(d, "README.md", (t) => t.replace(TAGLINE.en, "Make your AI persuasive.")), /the tagline differs/],
   ["a Claude description that was reworded alone", (d) => edit(d, ".claude-plugin/plugin.json", (t) => t.replace("Open source.", "Open source and free.")), /plugin\.json: description differs from scripts\/lib\/positioning\.mjs/],
   ["a Cursor plugin description that was reworded alone", (d) => edit(d, ".cursor-plugin/plugin.json", (t) => t.replace("Open source.", "Open source and free.")), /\.cursor-plugin\/plugin\.json: description differs from scripts\/lib\/positioning\.mjs/],
   ["Cursor dropped from a README install table", (d) => edit(d, "README.fr.md", (t) => t.replaceAll("--target cursor", "--target cur")), /the install command "--target cursor" is missing/],
@@ -186,15 +178,6 @@ for (const [name, mutate, expected] of DRIFT) {
     });
   });
 }
-
-test("the install page is refused when its wording drifts from the READMEs", () => {
-  withCopy((dir) => {
-    edit(dir, "scripts/lib/positioning.mjs", (t) => t.replace(`en: "${TAGLINE.en}"`, 'en: "Another line."'));
-    const r = check(dir);
-    assert.equal(r.code, 1);
-    assert.match(r.out, /README\.md: the tagline differs/);
-  });
-});
 
 test("anchors keep their accents, as GitHub does", () => {
   const text = "# T\n\n## Ce que ZedKit ne sait pas\n\n## Épilogue : été\n\n## Pourquoi ZedKit ?\n\n[a](#ce-que-zedkit-ne-sait-pas) [b](#épilogue--été) [c](#pourquoi-zedkit-)\n";

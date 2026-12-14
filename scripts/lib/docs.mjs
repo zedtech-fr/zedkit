@@ -11,8 +11,8 @@ export const READMES = { en: "README.md", fr: "README.fr.md" };
 
 /** The level-2 sections, in order, by GitHub anchor. */
 export const SECTIONS = {
-  en: ["why-zedkit", "installation", "usage", "knowledge", "how-it-works", "what-zedkit-cannot-know", "contributing", "license"],
-  fr: ["pourquoi-zedkit-", "installation", "utilisation", "connaissances", "fonctionnement", "ce-que-zedkit-ne-sait-pas", "contribuer", "licence"],
+  en: ["get-started", "example", "what-to-ask", "whats-inside", "what-zedkit-cannot-know", "contributing", "license"],
+  fr: ["démarrer", "exemple", "quoi-demander", "ce-quil-y-a-dedans", "ce-que-zedkit-ne-sait-pas", "contribuer", "licence"],
 };
 
 /** Commands a reader is told to run: each must still be in the text (test-dist.mjs and test-docs.mjs run them). */
@@ -84,11 +84,9 @@ export function docErrors(root, skills) {
       seen.add(key);
     }
     if (marks.some((h) => /philosoph/i.test(h.title))) errors.push(`${name}: no standalone philosophy section`);
-    if (!text.includes(TAGLINE[lang])) errors.push(`${name}: the tagline differs from scripts/lib/positioning.mjs`);
-    if (!text.includes(SUMMARY[lang])) errors.push(`${name}: the product summary differs from scripts/lib/positioning.mjs`);
     if (!INVENTORY.test(text)) errors.push(`${name}: the inventory markers ${START} and ${END} are missing`);
     const words = prose(text);
-    if (/(?<![-\w])we\b|\bour team\b|(?<![/\w])nous\b|\bnotre équipe\b/i.test(words)) errors.push(`${name}: the project is one person's: say "I" or "ZedKit", never "we" or "nous"`);
+    if (/(?<![-/\w])we\b|\bour team\b|(?<![/\w])nous\b|\bnotre équipe\b/i.test(words)) errors.push(`${name}: the project is one person's: say "I" or "ZedKit", never "we" or "nous"`);
     if (/Piveteau|newsletter/i.test(words)) errors.push(`${name}: no signature, biography or newsletter`);
     for (const command of README_COMMANDS) if (!text.includes(command)) errors.push(`${name}: the install command "${command}" is missing`);
     for (const skill of skills) if (!text.includes(`(skills/${skill}/SKILL.md)`)) errors.push(`${name}: ${skill} is not listed`);
