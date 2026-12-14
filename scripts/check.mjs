@@ -121,6 +121,20 @@ const front = readFileSync(readme, "utf8");
 if (!DEMO.test(front)) errors.push("README.md: the demo markers are missing");
 refresh(readme, front.replace(DEMO, (_, head, tail) => `${head}${demo}\n${tail}`));
 
+// Every skill is in the README, and skills point down, never back.
+const listing = readFileSync(join(ROOT, "README.md"), "utf8");
+const edges = new Map();
+for (const skill of skills) {
+  if (!listing.includes(`(skills/${skill}/SKILL.md)`)) errors.push(`README.md: ${skill} is not listed`);
+  const text = [...docs].filter(([path]) => rel(path).startsWith(`skills/${skill}/`)).map(([, t]) => t).join("\n");
+  edges.set(skill, skills.filter((other) => other !== skill && text.includes(`\`${other}\``)));
+}
+const visit = (skill, path) => {
+  if (path.includes(skill)) return errors.push(`skills point at each other: ${[...path.slice(path.indexOf(skill)), skill].join(" -> ")}`);
+  for (const next of edges.get(skill)) visit(next, [...path, skill]);
+};
+for (const skill of skills) visit(skill, []);
+
 errors.forEach((e) => console.log(e));
 console.log(`${skills.length} skills, ${cards} cards, ${errors.length} errors`);
 process.exit(errors.length ? 1 : 0);

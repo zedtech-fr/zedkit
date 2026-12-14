@@ -1,12 +1,12 @@
 ---
 name: zedkit-copy
-description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, in English or French. Use for any request to write or improve a text, including "just the title".
+description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself.
 ---
 
 # Copy
 
 **When**: something will be read, and it must work.
-**When not**: legal wording, or a problem that is in the offer and not in the words. Say so.
+**When not**: legal wording, a problem in the offer rather than the words, or the steps of a flow: settle the steps first, then come back for their words.
 **Why**: a text is written for someone. Without knowing who, no rule is right.
 
 ## How far to go
@@ -17,7 +17,7 @@ Pick by what is at stake. The person can force one: "quick", "standard" or "deep
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
 | standard | write, rewrite or analyse a text | the targeting line, choose with `zedkit-www`, then count | the count and the checklist |
-| deep | a campaign, a sales page, a comparison | the full journey, the `zedkit-oodal` loop, several variants | persona review against the journey, then real numbers |
+| deep | a campaign, a sales page, a comparison | the full journey, several variants, loop until the proof holds | persona review against the journey, then real numbers |
 
 At every depth: no invented fact, and nothing in [limits](references/limits.md) crossed.
 
@@ -30,7 +30,7 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 | a human | a reason to stop, trust and act | [who/human.md](who/human.md), then steps 2 and 3 |
 | an AI agent | when to use it, reasons, a definition of done | [who/agent.md](who/agent.md) |
 | a search engine | one question answered, clearly, on an indexable page | [who/search.md](who/search.md) |
-| a machine | a contract followed | [who/machine.md](who/machine.md) |
+| a machine: code comments, commit messages, config, data | a contract followed | [who/machine.md](who/machine.md), always for a commit message |
 
 ## 2. Why a human would read on
 
@@ -74,5 +74,7 @@ A card with no **Evidence** line is a craft rule, not tested by us.
 At standard and deep depth, count a text people will read: `node <skill folder>/scripts/measure.mjs draft.md`.
 
 See whole texts rewritten, with the cards used: [ad](examples/ad.md) · [cold email](examples/cold-email.md) · [landing opening](examples/landing.md).
+
+**Facts.** In working notes, tag each item **fact** (given or checked, with its source) or **assumption**. The text ready to send holds facts only. A personal line that needs a fact you lack is left out, or you ask for that one fact.
 
 Give the text first. At quick depth, add one line. Otherwise say in a few lines who it is for, the targeting line, the techniques used, the proof done and the facts still missing. Write in the reader's language.

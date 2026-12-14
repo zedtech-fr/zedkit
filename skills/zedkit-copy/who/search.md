@@ -62,4 +62,4 @@ A page that is not indexed cannot be shown: check it is not blocked, and read it
 
 **Use it when** you publish. **Not when** the page must stay private.
 
-*Evidence: Google's guide to its AI features says no special files or markup are needed; it does not use `llms.txt`.*
+*Evidence: [Google's guide to its AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says no special files or markup are needed; Search does not use `llms.txt`.*

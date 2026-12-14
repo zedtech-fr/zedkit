@@ -4,7 +4,9 @@ This repository is **public**.
 
 ## Design rule
 
-A skill says what the agent can do. A technique says how. `zedkit-www` says who reads and why here. `zedkit-oodal` drives the whole.
+A skill says what the agent can do. A technique says how. `zedkit-www` says who reads or acts, and why here. `zedkit-oodal` drives the whole.
+
+Skills may point down, never back: `zedkit-oodal` to the others, `zedkit-ux` to `zedkit-copy` and `zedkit-www`, `zedkit-copy` to `zedkit-www`. The check refuses a cycle.
 
 ```
 skills/zedkit-<job>/
@@ -12,7 +14,7 @@ skills/zedkit-<job>/
   who/           one file per kind of reader
   psychology/    motives, emotions, the journey: why a human reads on
   techniques/    one file per family, one "##" card per technique
-  examples/      whole texts, before and after
+  examples/      whole texts or journeys, before and after
   references/    facts to look up
   scripts/       Node, no dependency
 ```
@@ -36,5 +38,5 @@ Write in English. French formulas may be quoted when the technique is about them
 ```bash
 node scripts/check.mjs            # cards, index, links, counts in examples
 node scripts/check.mjs --write    # refresh the counts after editing an example
-node --test scripts/test.mjs      # the counting scripts
+node --test scripts/test.mjs scripts/test-ux.mjs   # the scripts
 ```

@@ -26,6 +26,18 @@ Only the person who asked may change the card. If success cannot be written, ask
 | Act | execute, then check each proof | the result and its proofs |
 | Learn | note whether the choices were right | an observation, not yet a rule |
 
+**Who handles what.**
+
+| The work | Skill | Proof |
+|---|---|---|
+| a low-risk wording fix | `zedkit-copy` | the reread |
+| a small, reversible adjustment on one screen | `zedkit-ux`, quick | one targeted proof in the PR |
+| a visible feature, even "build the CSV import" | `zedkit-ux`, standard, at Decide before building | its contract, again before calling it done |
+| several steps, payment, loss, permissions, anything irreversible | `zedkit-ux`, deep | contract, named human review, error path |
+| an internal change with no visible effect | none of them | tests |
+
+A one-word confirmation that triggers something irreversible is deep.
+
 One critical unknown is enough to ask a question. Look in the files first. Use a script or a measure rather than a model when one can do the step.
 
 ## End of each turn: is it closer?
@@ -36,13 +48,32 @@ One critical unknown is enough to ask a question. Look in the files first. Use a
 
 Two "not closer" in a row: stop and hand back, with the log (turn, change, verdict, gap).
 
+## Limits
+
+- **Attempts**: five turns, unless the person set another limit. Count them in the log.
+- **A proof you cannot get** (no access, no data, no person to ask) is recorded as missing. Never wait or retry for it: carry on, and report it.
+
+## Every exit ends with an answer
+
+Reached, blocked, stalled or out of turns, finish with:
+
+```
+Status       reached / blocked / stalled / limit reached
+Result       what exists now, usable as it is or not
+Proof        what was checked, and how
+Missing      what was not proven, and why
+Next         the one step that would change the status
+```
+
+Never end on a question alone, and never end silently.
+
 ## Proof
 
-| Level | Copy | Code |
-|---|---|---|
-| Conformity | length, format, banned words | build, lint, tests |
-| Quality | persona review (deep copy work, `zedkit-copy`) | fits the need, maintainable |
-| Real effect | replies, sales | the user's problem is solved |
+| Level | Copy | Code | User journey |
+|---|---|---|---|
+| Conformity | length, format, banned words | build, lint, tests | transition tests |
+| Quality | persona review (deep copy work, `zedkit-copy`) | fits the need, maintainable | the `zedkit-ux` review contract |
+| Real effect | replies, sales | the user's problem is solved | measured in use, or "unmeasured" |
 
 Say which level you could not check.
 
@@ -55,7 +86,7 @@ Say which level you could not check.
 | the need was misread | Orient |
 | a new fact contradicts an assumption | Observe |
 
-Set a limit on time and attempts.
+See Limits above.
 
 ## Learn
 

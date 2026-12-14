@@ -2,9 +2,9 @@
 
 **Give your AI a way to decide what to do, when to do it, and why.**
 
-An open-source toolkit for AI-assisted work. One skill keeps the work on its goal. One picks the technique. One puts both to work on writing.
+An open-source toolkit for AI-assisted work. One skill keeps the work on its goal. One picks the technique. Two put them to work: on writing, and on what a user can do in a product.
 
-**Copywriting is the first application.**
+**Copywriting and user journeys are the first applications.**
 
 ## Before and after
 
@@ -43,17 +43,78 @@ An invented bike shop, rewritten with the kit.
 
 See also [a cold email](skills/zedkit-copy/examples/cold-email.md) and [the top of a landing page](skills/zedkit-copy/examples/landing.md).
 
-## The three skills
+## The four skills
 
 | Skill | Does |
 |---|---|
 | [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | keeps the work on its goal, with proof |
-| [zedkit-www](skills/zedkit-www/SKILL.md) | asks who reads, then what, when, why |
+| [zedkit-www](skills/zedkit-www/SKILL.md) | asks who reads or acts, then what, when, why |
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | writes, rewrites and reviews what gets read |
+| [zedkit-ux](skills/zedkit-ux/SKILL.md) | designs and reviews what a user can do, from arrival to leaving and coming back |
 
 Copy asks who reads first: a [human](skills/zedkit-copy/who/human.md), an [AI agent](skills/zedkit-copy/who/agent.md), a [search engine](skills/zedkit-copy/who/search.md) or a [machine](skills/zedkit-copy/who/machine.md). For a human, it then asks why they would read on. What moves them: [motives](skills/zedkit-copy/psychology/motives.md). What they should feel: [emotions](skills/zedkit-copy/psychology/emotions.md). How that changes from the first line to the action: the [journey](skills/zedkit-copy/psychology/journey.md). The technique comes last.
 
 It works at three depths: quick for a title, standard for a text, deep for a campaign. The [skill](skills/zedkit-copy/SKILL.md) lists every technique by name, and the [basics](skills/zedkit-copy/techniques/basics.md) show what to count.
+
+## User journeys
+
+`zedkit-ux` works before building and again before calling a feature done. It asks what the person wants to finish, what the product can spare them, how they keep control, and how they leave and come back.
+
+Before: a new import screen shows 30% progress on arrival, ticks three steps at once, and says "Saved" before the server answers. The unit tests are green.
+
+After: only "File imported" is ticked. Two column matches are marked "Suggested" until the person confirms them. "Saved at 14:02" appears once it is true, and a refused save keeps the work. See [the quote import](skills/zedkit-ux/examples/quote-import.md).
+
+Which skill, at which depth:
+
+| The work | Use | Proof |
+|---|---|---|
+| a low-risk wording fix | zedkit-copy | the reread |
+| a small, reversible adjustment on one screen | zedkit-ux, quick | one targeted proof in the PR |
+| a visible feature | zedkit-ux, standard | a review contract |
+| several steps, payment, loss, permissions, anything irreversible | zedkit-ux, deep | a contract, a named human review, an exercised error path |
+
+A one-word confirmation that triggers something irreversible is deep.
+
+Each standard or deep feature gets a review contract: eight checks, each with its evidence. A script derives the verdict and never says "validated":
+
+```bash
+node zedkit/skills/zedkit-ux/scripts/check-review.mjs review.plan.json                    # while planning: PLAN OK
+node zedkit/skills/zedkit-ux/scripts/check-review.mjs --require-delivery review.json      # before shipping
+```
+
+| What | Who enforces it |
+|---|---|
+| a contract for every change to visible behaviour | your project's rule, in its agent instructions (below) |
+| the contract is complete, coherent, proven, and every change since the plan is recorded | the script, in CI with `--require-delivery`: exit 1 invalid, 2 blocked, 3 unverified |
+| the evidence is true | a person, who opens each reference |
+
+Paste this into your project's `AGENTS.md` or `CLAUDE.md`:
+
+```markdown
+## User journeys
+Before building a change to what users see or can do, use the zedkit-ux skill.
+Quick (small, reversible, one screen): one targeted proof in the PR.
+Standard and deep: commit a plan contract (PLAN OK), keep it, and before
+shipping complete a delivery contract that points to it with plan_file, then run
+`node path/to/zedkit-ux/scripts/check-review.mjs --require-delivery <contract>.json`.
+Only READY FOR REVIEW may ship; a person then opens each reference.
+Anything irreversible is deep. Internal changes with no visible effect, and
+low-risk wording fixes, are exempt.
+```
+
+Ask directly: "Use zedkit-ux to plan the CSV import." Or through the loop: `/zedkit-oodal Build the CSV import`. The loop opens zedkit-ux before building and runs its review at the end. A report looks like this:
+
+```
+UX · CSV import · standard
+First value: a preview from their own file, prices checked
+Removed: the column-mapping step for known columns · Added: suggested matches, editable
+Checks: entry pass · value pass · progress pass · control pass · recovery fail · ...
+Verdict (script): BLOCKED, recovery: a timeout duplicates the draft
+Field effect: unmeasured
+Next proof: five people prepare a quote with a wrong match, and resume after a break
+```
+
+Installing a skill does not make every assistant load it: the project rule is what makes it a step.
 
 ## Install
 
@@ -64,7 +125,7 @@ git clone https://github.com/zedtech-fr/zedkit.git
 node zedkit/scripts/install.mjs
 ```
 
-It copies three folders into `~/.claude/skills`. It stops if one is already there, so nothing gets overwritten. Give another folder as an argument if you need one.
+It copies the skill folders into `~/.claude/skills`. It stops if one is already there, so nothing gets overwritten. Give another folder as an argument if you need one.
 
 Then paste a title and ask: "Use zedkit-copy to improve this." Or type `/zedkit-oodal` and your goal.
 
@@ -76,7 +137,7 @@ node zedkit/skills/zedkit-copy/scripts/measure.mjs draft.md
 
 ## What is not proven
 
-Most techniques are craft rules. A few cite research. None has been measured with this kit on real readers. The examples are invented.
+Most techniques are craft rules. A few cite research. None has been measured with this kit on real readers or users. The examples are invented, and no product result is shown.
 
 ## Licence
 

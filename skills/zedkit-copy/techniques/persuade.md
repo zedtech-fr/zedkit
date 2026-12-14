@@ -64,7 +64,7 @@ Give the reason with the request.
 
 **Use it when** you ask for something. **Not when** the reason is empty or selfish.
 
-*Evidence: Langer and colleagues (1978), small requests only.*
+*Evidence: [Langer, Blank and Chanowitz (1978)](https://doi.org/10.1037/0022-3514.36.6.635), small requests only.*
 
 ## Reframe
 Give the same true fact another frame.
@@ -76,7 +76,7 @@ Give the same true fact another frame.
 
 **Use it when** the first frame hides the value. **Not when** it hides the real cost.
 
-*Evidence: framing effects, Tversky and Kahneman (1981).*
+*Evidence: framing effects, [Tversky and Kahneman (1981)](https://pubmed.ncbi.nlm.nih.gov/7455683/).*
 
 ## Anchor
 Give the reference figure before yours.

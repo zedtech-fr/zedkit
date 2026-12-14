@@ -3,7 +3,13 @@
 //   node ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
 // Example: node ab-verdict.mjs 1200 18 1180 31
 
-const [shownA, a, shownB, b] = process.argv.slice(2).map(Number);
+// Check the raw text first: Number("") and Number(" ") are 0, which would invent results.
+const raw = process.argv.slice(2);
+if (raw.length !== 4 || raw.some((x) => !/^\d+$/.test(x))) {
+  console.error("Usage: ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B (four whole numbers, 0 allowed for actions)");
+  process.exit(1);
+}
+const [shownA, a, shownB, b] = raw.map(Number);
 const valid = (n, k) => Number.isInteger(n) && Number.isInteger(k) && n > 0 && k >= 0 && k <= n;
 if (!valid(shownA, a) || !valid(shownB, b)) {
   console.error("Usage: ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B (actions between 0 and shown)");

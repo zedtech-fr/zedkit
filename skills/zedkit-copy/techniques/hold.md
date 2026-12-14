@@ -42,7 +42,7 @@ Headings alone should carry the argument and leave one thing to find.
 
 **Use it when** it is read on a screen. **Not when** it is a short message.
 
-*Evidence: Nielsen Norman Group on how people scan web pages.*
+*Evidence: [Nielsen Norman Group](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/) on how people scan web pages.*
 
 ## Curiosity bullets
 Name a benefit precisely and hold back how.

@@ -50,6 +50,14 @@ const strip = (text) =>
 export const wordsOf = (sentence) =>
   sentence.replace(/(\d)\s(\d{3})/g, "$1$2").match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 
+const sentencesOf = (paragraph) =>
+  paragraph
+    .replace(/(\d)\.(\d)/g, "$1<DOT>$2")
+    .replace(/(?<![\p{L}])(M|Mme|Dr|etc|ex|e\.g|i\.e|vs|p|pp|n°)\./gu, "$1<DOT>")
+    .split(/(?<=[.!?…])["»”)]*\s+/)
+    .map((s) => s.replaceAll("<DOT>", ".").trim())
+    .filter((s) => /[\p{L}\p{N}]/u.test(s));
+
 // Blocks: paragraphs, list items, headings and tables.
 function blocks(text) {
   const out = [];
@@ -69,19 +77,14 @@ function blocks(text) {
     }
     flush();
   }
-  // A short first line with no punctuation is a title, however it was typed: "#", bold or plain.
+  // A title counts the same however it was typed ("#", bold or plain): a lone short first line,
+  // followed by more text, that does not end like a sentence. A question or an exclamation
+  // can be a title; a line ending with a full stop is a real first sentence and stays in the body.
   const [kind, first] = out[0] ?? [];
-  if (out.length > 1 && kind === "p" && !/[.!?…,:;]["»”)]*$/.test(first) && wordsOf(first).length <= 20) out[0] = ["h", first];
+  if (out.length > 1 && kind === "p" && !/[.…,:;]["»”)]*$/.test(first) && sentencesOf(first).length === 1 && wordsOf(first).length <= 12)
+    out[0] = ["h", first];
   return out;
 }
-
-const sentencesOf = (paragraph) =>
-  paragraph
-    .replace(/(\d)\.(\d)/g, "$1<DOT>$2")
-    .replace(/(?<![\p{L}])(M|Mme|Dr|etc|ex|e\.g|i\.e|vs|p|pp|n°)\./gu, "$1<DOT>")
-    .split(/(?<=[.!?…])["»”)]*\s+/)
-    .map((s) => s.replaceAll("<DOT>", ".").trim())
-    .filter((s) => /[\p{L}\p{N}]/u.test(s));
 
 function syllables(word, lang) {
   let w = word.toLowerCase().replaceAll("’", "'");

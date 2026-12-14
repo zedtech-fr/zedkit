@@ -20,7 +20,7 @@ Do not name the feeling: show the sign of it, in a scene.
 
 **Use it when** the moment is common to your readers. **Not when** you are guessing, or it hurts. Once per text.
 
-*Evidence: self-referencing, Burnkrant and Unnava (1995), Escalas (2007). What follows must hold up.*
+*Evidence: self-referencing, [Burnkrant and Unnava (1995)](https://econpapers.repec.org/RePEc:oup:jconrs:v:22:y:1995:i:1:p:17-26), [Escalas (2007)](https://doi.org/10.1086/510216). What follows must hold up.*
 
 ## Picture the after
 Describe the next moment as if the step were taken.
@@ -32,7 +32,7 @@ Describe the next moment as if the step were taken.
 
 **Use it when** the reader is weighing the change. **Not when** the picture shows the effort, or a result you cannot deliver.
 
-*Evidence: Elder and Krishna (2012), mental simulation raises intent; it backfires on unpleasant use.*
+*Evidence: [Elder and Krishna (2012)](https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/661531), mental simulation raises intent; it backfires on unpleasant use.*
 
 ## It is like
 Turn an abstract point into a thing they can see. If you cannot draw it, it is not an image.
