@@ -114,7 +114,7 @@ Say which level you could not check: **conformity** (build, tests), **quality** 
 
 ## Learn
 
-Ask whether the right thing was done, then whether it was done well ([learning](knowledges/learning.md)).
+Ask whether the right thing was done, then whether it was done well ([learning](knowledges/learning.md)). A lesson becomes a rule only after it held.
 
 ## Knowledge, on demand
 

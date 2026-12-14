@@ -42,6 +42,7 @@ const INVALID = [
   [" #" + " in a plain value", head("Use it for issue #12 and # tags"), /comment/],
   ["a value that starts with a quote it never closes", head('"Write and review'), /never closed/],
   ["text after a closing quote", head('"Write" and review'), /after the closing/],
+  ["a comment glued to the closing quote", head('"Write and review"# note'), /after the closing/],
   ["a value that starts with an indicator", head("[draft] Write and review"), /starts with/],
   ["a number as description", head("123"), /not as text/],
   ["a boolean as description", head("true"), /not as text/],
@@ -319,7 +320,7 @@ test("the parser is a pinned, locked development dependency, and nothing that sh
   walk(join(ROOT, "skills"));
   for (const file of [...shipped, join(ROOT, "scripts/install.mjs"), join(ROOT, "scripts/lib/skills.mjs"), join(ROOT, "scripts/lib/frontmatter.mjs")])
     if (/\.(mjs|js)$/.test(file)) assert.ok(!/from "yaml"|import\("yaml"\)|require\("yaml"\)/.test(readFileSync(file, "utf8")), `${file} imports the parser`);
-  for (const b of buildAll(ROOT)) assert.ok(!b.entries.some((n) => /package(-lock)?\.json$|node_modules|validate-skills-yaml|strict-skills/.test(n.replace(/^plugin\.json$/, "")) ), `${b.fileName} ships a development file`);
+  for (const b of buildAll(ROOT)) assert.ok(!b.entries.some((n) => /package(-lock)?\.json$|node_modules|validate-skills-yaml|strict-skills|qa-grade|grade-reply/.test(n.replace(/^plugin\.json$/, "")) ), `${b.fileName} ships a development file`);
 });
 
 // ---- The workflows ----------------------------------------------------------------------------------------------------

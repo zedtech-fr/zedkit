@@ -46,8 +46,8 @@ function readValue(raw) {
       } else out += c;
     }
     if (i >= v.length) return { error: `has an opening ${quote} that is never closed` };
-    const rest = v.slice(i + 1).trim();
-    if (rest && !rest.startsWith("#")) return { error: `has text after the closing ${quote}` };
+    const rest = v.slice(i + 1);
+    if (rest.trim() && !/^\s+#/.test(rest)) return { error: `has text after the closing ${quote}, or a # not preceded by a space` };
     if (out.trim() === "") return { error: "is empty" };
     return { value: out };
   }

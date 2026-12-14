@@ -116,11 +116,15 @@ export function declaredName(text) {
       } else value += c;
     }
     if (i >= raw.length) return { error: "its name has a quote that is never closed" };
-    const rest = raw.slice(i + 1).trim();
-    if (rest && !rest.startsWith("#")) return { error: "its name has text after the closing quote" };
+    const rest = raw.slice(i + 1);
+    if (rest.trim() && !/^\s+#/.test(rest)) return { error: "its name has text after the closing quote, or a # not preceded by a space" };
     return value.trim() ? { name: value } : { error: "its name is empty" };
   }
-  return raw ? { name: raw } : { error: "its name is empty" };
+  if (!raw) return { error: "its name is empty" };
+  // A plain value: YAML reads `: ` and ` #` as syntax, an indicator at the start as syntax, and true, 007 or ~ as not text.
+  if (/^[-?:,[\]{}#&*!|>'"%@`]/.test(raw) || raw.includes(": ") || raw.endsWith(":") || /\s#/.test(raw)) return { error: "its name is not a plain value YAML reads as text" };
+  if (/^(true|false|null|yes|no|on|off|y|n|~|[-+]?(\d[\d_]*\.?\d*|\.\d+)([eE][-+]?\d+)?|0x[0-9a-fA-F]+|0o[0-7]+)$/i.test(raw)) return { error: "its name is not a plain value YAML reads as text" };
+  return { name: raw };
 }
 
 /** Every recognised skill folder: zedkit-<letters>, a real folder, with a SKILL.md that declares this very name. */

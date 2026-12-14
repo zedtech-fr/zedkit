@@ -94,4 +94,4 @@ Order, under the host's own rules: truth, safety, privacy and authorisation; the
 - A fact the text cannot be true without, and you lack, is neither invented nor slipped into the text. Write the text without it if you can. If you cannot, say so in one short line apart from the text, or ask the one essential question. A limit that matters never rides inside copy-ready text.
 - The latest instruction wins: "actually, only the final copy" drops the explanation asked for before.
 
-**Otherwise**, the text first. At quick depth add one line, at most. At standard or deep depth say in a few lines who it is for, the targeting line, the techniques used, the proof done and the facts still missing. Explain, compare or justify when asked to. Write in the reader's language.
+**Otherwise**, the text first; a plain correction comes back as the correction. At quick depth add one line, at most. At standard or deep depth say in a few lines who it is for, the targeting line, the techniques used, the proof done and the facts still missing. Explain, compare or justify when asked to. Write in the reader's language.

@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { discover } from "../skills/zedkit-find/scripts/find.mjs";
+import { declaredName, discover } from "../skills/zedkit-find/scripts/find.mjs";
 import { parseFrontMatter } from "./lib/frontmatter.mjs";
 import { runNode } from "./lib/proc.mjs";
 import { loadYaml, strictFront, validateStrict } from "./lib/strict-skills.mjs";
@@ -92,6 +92,7 @@ const CASES = [
   ["extra spaces after the colon", head("name:   zedkit-ux   "), "zedkit-ux"],
   ["CRLF", head("name: zedkit-ux").replace(/\n/g, "\r\n"), "zedkit-ux"],
   ["CRLF, double-quoted", head('name: "zedkit-ux"').replace(/\n/g, "\r\n"), "zedkit-ux"],
+  ["a comment glued to the closing quote", head('name: "zedkit-ux"# note'), null],
   ["escaped quote kept in a quoted name", head('name: "zedkit-\\"ux"'), 'zedkit-"ux'],
   ["a doubled single quote in a single-quoted name", head("name: 'zedkit-''ux'"), "zedkit-'ux"],
   ["a different valid name", head("name: zedkit-www"), "zedkit-www"],
@@ -125,6 +126,34 @@ test("the structural check, the strict check and the runtime lookup read a name 
       assert.equal(YAML.parse(headText, { uniqueKeys: true }).name, expected, `${label}: the strict parser`);
     }
   }
+});
+
+test("generated spellings of a name: the two lightweight readers agree exactly, and the strict parser agrees with whatever they accept", () => {
+  const gaps = [" ", "  ", "\t", ""];
+  const values = ["zedkit-ux", '"zedkit-ux"', "'zedkit-ux'", '"zedkit-\\"ux"', "'zedkit-''ux'", '"zedkit-ux', "'zedkit-ux", '"zedkit-ux\\q"', '""', "''", "zedkit-ux: x", "zedkit-ux #c", "[zedkit-ux]", "&zedkit-ux", "!!str zedkit-ux", "true", "007", "|", ">", "~", ""];
+  const tails = ["", " ", "  # c", "# c", " x", ":", " '", ' "'];
+  const eols = ["\n", "\r\n"];
+  let n = 0;
+  let accepted = 0;
+  for (const gap of gaps) for (const value of values) for (const tail of tails) for (const eol of eols) {
+    const text = `---${eol}name:${gap}${value}${tail}${eol}description: A short description.${eol}---${eol}`;
+    const light = parseFrontMatter(text);
+    const lightName = light.errors.length ? null : (light.meta.name ?? null);
+    const found = declaredName(text).name ?? null;
+    assert.equal(found, lightName, `the runtime and the structural reader disagree on ${JSON.stringify(text.split(/\r?\n/)[1])}`);
+    n += 1;
+    if (lightName === null) continue;
+    accepted += 1;
+    const headText = text.split(/\r?\n/).slice(1, 3).join("\n");
+    let strictName = null;
+    try {
+      strictName = YAML.parse(headText, { uniqueKeys: true, strict: true, version: "1.2" })?.name ?? null;
+    } catch {
+      strictName = null;
+    }
+    assert.equal(strictName, lightName, `the strict parser reads ${JSON.stringify(text.split(/\r?\n/)[1])} differently`);
+  }
+  assert.ok(n > 1000 && accepted > 50, `${n} spellings, ${accepted} accepted: the table lost its coverage`);
 });
 
 test("the runtime lookup discovers a skill exactly when the contract accepts its name, and names why when it does not", () => {
