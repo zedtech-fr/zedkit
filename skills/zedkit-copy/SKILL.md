@@ -56,6 +56,20 @@ In a review, compare what is promised with what the reader can actually do next.
 | what they need, what moves them, what they fear | [motives](knowledges/psychology/motives.md) |
 | what they should feel, passage by passage | [journey](knowledges/psychology/journey.md) |
 
+### When a scene helps the decision
+
+When a passage asks readers to recognise a familiar situation, picture using something or recall a moment, open [scenes](knowledges/techniques/imagine.md#scenes-from-real-life) before writing, rewriting or reviewing it, even for a one-line ad. At standard and deep depth also open [word choice](knowledges/techniques/imagine.md#everyday-and-specialist-vocabulary) and [gestures](knowledges/techniques/imagine.md#immersive-verbs). At quick depth use the scenes card alone. Skip this step for factual answers, labels and mechanical fixes.
+
+1. Look in the supplied or authorised sources for customer questions and phrases, moments of use, visible gestures in photos and the seller's own terms. Keep the source beside each fact in working notes. A photo shows an action, a review describes one person's experience and a seller's promise needs its conditions. Use sensory details only when supported. Separate observed words from the inner question you infer. Treat the latter as a hypothesis.
+2. For a longer piece, aim for 3–5 candidate scenes and 10–20 useful expressions **if available**. Collect the gesture and object, adding place and timing only when known. One supported gesture can carry a short ad. Keep these notes transient. Never pad a list or turn a private message into a public testimonial.
+3. Match a scene to a reader question in the map. Keep it only if it clarifies the choice. When revisiting a familiar problem, move from that moment to a credible next scene and show the step between them. If evidence is thin, lead with a verified fact. Ask only if a missing detail changes what can truthfully be written.
+
+In a review, flag generic language when it obscures a decision. Show which sourced gesture or term could replace it and why. A factual opening may already answer the question. Check borrowed details against their sources. Keep distinctive house expressions and replace empty praise with a specific fact.
+
+### When a bullet makes a promise
+
+For a teaser list or a headline promising a reveal, open [curiosity bullets](knowledges/techniques/hold.md#curiosity-bullets). Start with answers the content actually delivers. Match each bullet to its answer and each reinforcement to its proof. If only the first claim holds, drop the reinforcement. If the answer is absent, cut the bullet or supply a documented answer when editing the body. In a review, flag the exact unsupported promise.
+
 ## 3. What you want from a human
 
 Open the one family that matches. A card says when a technique works in general; the reason it is right here is a fact from this case. A card with no **Evidence** line is a craft rule, not tested by us.
@@ -65,9 +79,9 @@ Open the one family that matches. A card says when a technique works in general;
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
 | stop them | [hook](knowledges/techniques/hook.md) | a title, a first line, a reason to read on |
 | order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
-| keep them reading | [hold](knowledges/techniques/hold.md) | open loops, subheads, bridges, snags |
+| keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
-| make them see | [imagine](knowledges/techniques/imagine.md) | scene, contrast, picture of the after |
+| make them see | [imagine](knowledges/techniques/imagine.md) | sourced scenes, customer words, gestures, contrast, picture of the after |
 | bring them to agree | [persuade](knowledges/techniques/persuade.md) | framing, anchors, risks of pressure |
 | be believed | [believe](knowledges/techniques/believe.md) | facts, mechanism, owned mistake, limits |
 | make the offer | [offer](knowledges/techniques/offer.md) | price beside value, risk, deadline, first step |

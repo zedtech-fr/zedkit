@@ -29,7 +29,7 @@ After each action, say whether it is done, running, partly done, saved locally o
 *Evidence: [WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG21/Understanding/status-messages): results, waits, progress and errors are announced by assistive technology without moving focus.*
 
 ## Explain the score
-<!-- aliases: expliquer la note; score incompréhensible; contester un score; indicateur opaque -->
+<!-- aliases: expliquer la note; note sur 100; score incompréhensible; contester un score; indicateur opaque -->
 A score shows what it is made of, and the person can contest or correct it.
 
 - ❌ "Risk: 72/100. Upgrade to see why."

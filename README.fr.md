@@ -20,7 +20,7 @@ Elle y trouvera quelques bases en psychologie utilisateur, en UX et en copywriti
 
 
 <!-- zedkit:inventory:start -->
-5 skills · 47 fichiers de connaissances · 132 fiches pratiques · 528 exemples et contre-exemples · 5 petits scripts
+5 skills · 47 fichiers de connaissances · 135 fiches pratiques · 542 exemples et contre-exemples · 5 petits scripts
 <!-- zedkit:inventory:end -->
 
 

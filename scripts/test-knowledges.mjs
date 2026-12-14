@@ -52,7 +52,13 @@ A test card that exists only in a temporary copy.
 `;
 const FAMILY = "skills/zedkit-ux/knowledges/techniques/control.md";
 
-// ---- Conservation -------------------------------------------------------------------------------
+// Check changes relative to the untouched corpus as it grows.
+const baselineCards = validateSkills(SKILLS).cards;
+function assertCardDelta(output, delta) {
+  const match = output.match(/\b(\d+) cards\b/);
+  assert.ok(match, output);
+  assert.equal(Number(match[1]), baselineCards + delta, output);
+}
 
 // ---- Scalability --------------------------------------------------------------------------------
 
@@ -63,7 +69,7 @@ test("a new card in an existing family is found and checked without touching any
     // A new card makes the README inventory stale: a warning, never a failure.
     const checked = run(dir, "check.mjs");
     assert.equal(checked.code, 0, checked.out);
-    assert.match(checked.out, /133 cards/);
+    assertCardDelta(checked.out, 1);
     const catalog = run(dir, "catalog.mjs", "--skill", "zedkit-ux", "--json");
     assert.ok(JSON.parse(catalog.out).some((c) => c.id === "zedkit-ux:knowledges/techniques/control.md#probe-card"));
     assert.equal(readFileSync(join(dir, "skills/zedkit-ux/SKILL.md"), "utf8"), before);
@@ -119,7 +125,7 @@ test("a new family needs a route; with one it passes, and the method needs no ot
     edit(dir, "skills/zedkit-ux/SKILL.md", (t) => t.replace("| a test with people", "| something new | [probe](knowledges/techniques/probe.md) | the probe |\n| a test with people"));
     const routed = run(dir, "check.mjs");
     assert.equal(routed.code, 0, routed.out);
-    assert.match(routed.out, /134 cards/);
+    assertCardDelta(routed.out, 2);
   });
 });
 
@@ -128,7 +134,7 @@ test("a heading inside a code block is not a card, and is not in the catalog", (
     appendFileSync(join(dir, FAMILY), "\n```markdown\n## Fake card inside an example\n```\n");
     const r = run(dir, "check.mjs");
     assert.equal(r.code, 0, r.out);
-    assert.match(r.out, /132 cards/);
+    assertCardDelta(r.out, 0);
     assert.ok(!JSON.parse(run(dir, "catalog.mjs", "--json").out).some((c) => c.title.includes("Fake card")));
   });
 });
