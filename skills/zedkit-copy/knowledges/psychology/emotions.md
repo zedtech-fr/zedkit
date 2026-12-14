@@ -1,5 +1,7 @@
 # Emotions: what they should feel
 
+<!-- cards -->
+
 Pick one emotion per passage. Each card says which techniques carry it and where it can lead next.
 
 ## Curiosity

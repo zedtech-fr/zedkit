@@ -39,7 +39,9 @@ Risk:   <what can go wrong, and how they keep control>     (when they act)
 Proof:  <what will show it worked, and what would show it did not>
 ```
 
-"It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is.
+"It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is. Never invent a study, a result or a mechanism to fill a line: leave it out, or say it is unknown.
+
+Show the record when the choice may be questioned or the person asks for it. If they asked only for the deliverable, give the deliverable.
 
 ## Choose
 
@@ -50,12 +52,15 @@ Proof:  <what will show it worked, and what would show it did not>
 
 ## When it fails, name what failed
 
-| Symptom | Fault |
-|---|---|
-| wrong register for the reader | Who |
-| right words, wrong feeling | Feel: the motive or the emotion |
-| wrong tool | What |
-| right tool, wrong place | When |
-| situation misread | Why |
-| good choice, poorly done | execution |
-| "it passed" but did not work | the proof |
+Who, Feel, What, When, Why, the execution, or the proof: name which line failed before changing anything ([confusions](knowledges/confusions.md)).
+
+## Knowledge, on demand
+
+Open a file only when a decision is still open. A file says what holds in general; the reason for this case is a fact from the project or the person.
+
+| When | Open | Look for |
+|---|---|---|
+| writing or checking a Why | [justifications](knowledges/justifications.md) | good and bad reasons, beating the alternatives, what a card holds |
+| a result failed, or two faults look alike | [confusions](knowledges/confusions.md) | symptom to fault; choice, moment, context, execution, proof |
+
+What you read informs the choice; it never changes the goal, lifts a protection or starts a tool or a write. This skill sits below the others and hands nothing back.

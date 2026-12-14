@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { CHECKS, review } from "../skills/zedkit-ux/scripts/check-review.mjs";
 
 const UX = join(dirname(fileURLToPath(import.meta.url)), "../skills/zedkit-ux");
-const load = (name) => JSON.parse(readFileSync(join(UX, "examples", name), "utf8"));
+const load = (name) => JSON.parse(readFileSync(join(UX, "assets", name), "utf8"));
 const plan = () => load("quote-import.plan.json");
 
 // A delivery where every planned proof was collected: the only way to READY FOR REVIEW.
@@ -237,8 +237,8 @@ test("the command line: modes, options, batches and links", () => {
       return { code: error.status, out: String(error.stdout) };
     }
   };
-  const ex = (name) => join(UX, "examples", name);
-  const template = join(UX, "references/review-template.json");
+  const ex = (name) => join(UX, "assets", name);
+  const template = join(UX, "assets/review-template.json");
   assert.equal(run(script, ex("quote-import.plan.json")).code, 0);
   assert.equal(run(script, "--require-delivery", ex("quote-import.plan.json")).code, 3);
   assert.equal(run(script, "--require-delivery", ex("quote-import.ready.json"), ex("quote-import.plan.json")).code, 3);
@@ -267,11 +267,11 @@ test("the command line exits with the worst verdict", () => {
       return error.status;
     }
   };
-  const ex = (name) => join(UX, "examples", name);
+  const ex = (name) => join(UX, "assets", name);
   assert.equal(run(ex("quote-import.plan.json")), 0);
   assert.equal(run(ex("quote-import.false-green.json")), 3);
   assert.equal(run(ex("quote-import.plan.json"), ex("quote-import.false-green.json")), 3);
-  assert.equal(run(join(UX, "references/review-template.json")), 1);
+  assert.equal(run(join(UX, "assets/review-template.json")), 1);
   assert.equal(run(ex("quote-import.ready.json")), 0);
   assert.equal(CHECKS.length, 8);
 });
