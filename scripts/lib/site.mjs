@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO, versionOf } from "./dist.mjs";
+import { SHORT, SUMMARY, TAGLINE } from "./positioning.mjs";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -9,7 +10,9 @@ const T = {
   en: {
     lang: "en",
     title: "Install ZedKit",
-    lede: "ZedKit is five skills for AI assistants: keep a task on its goal, choose a technique from facts, write copy, design user journeys, and find the right passage from a problem. Open source, MIT. Pick your assistant.",
+    tagline: TAGLINE.en,
+    short: SHORT.en,
+    lede: `${SUMMARY.en} MIT licence. Pick your assistant.`,
     claudeCode: "Claude Code",
     claudeCodeBody: "From a Claude Code session:",
     claudeCodeNote: "Skills then appear as /zedkit:zedkit-copy, /zedkit:zedkit-ux and so on. This command reads the main branch of the repository: it gives this version once the version is merged there. From a clone, point it at the folder: /plugin marketplace add ./zedkit.",
@@ -33,7 +36,7 @@ const T = {
     migrateImported: "A plugin imported in ChatGPT: its help page describes “Upload new version” for a plugin uploaded as a ZIP, when that option is shown. The Claude help page describes uploading a plugin file, not replacing one: add the new package as a new plugin, check that it lists five skills, then remove the old one.",
     tryIt: "Then try",
     tryBody: "In your assistant:",
-    tryItems: ["Use zedkit-copy to improve this title: …", "Use zedkit-ux to plan the CSV import.", "Use zedkit-find: the table is empty after a filter."],
+    tryItems: ["What might be driving visitors away from my website?", "Where might I lose my reader in this text?", "Review this journey from a first-time user's perspective."],
     honest: "This is a preview. The download links work once the matching release is published. Installing a skill does not make every assistant use it: say its name, or add a rule to your project. The techniques are craft rules and a few cited sources; none has been measured with this kit on real readers or users. The ChatGPT, Claude app and Codex steps follow those products' own documentation and may change.",
     docs: ["Claude plugins", "ChatGPT plugins", "Codex skills"],
     source: "Source and licence",
@@ -42,32 +45,34 @@ const T = {
   fr: {
     lang: "fr",
     title: "Installer ZedKit",
-    lede: "ZedKit, ce sont cinq skills pour assistants IA : garder une tâche sur son objectif, choisir une technique à partir de faits, écrire, concevoir des parcours utilisateur, et retrouver le bon passage à partir d'un problème. Open source, MIT. Choisis ton assistant.",
+    tagline: TAGLINE.fr,
+    short: SHORT.fr,
+    lede: `${SUMMARY.fr} Licence MIT. Choisissez votre assistant.`,
     claudeCode: "Claude Code",
     claudeCodeBody: "Dans une session Claude Code :",
-    claudeCodeNote: "Les skills apparaissent ensuite sous /zedkit:zedkit-copy, /zedkit:zedkit-ux, etc. Cette commande lit la branche main du dépôt : elle donne cette version une fois la version fusionnée là. Depuis un clone, pointe vers le dossier : /plugin marketplace add ./zedkit.",
+    claudeCodeNote: "Les skills apparaissent ensuite sous /zedkit:zedkit-copy, /zedkit:zedkit-ux, etc. Cette commande lit la branche main du dépôt : elle donne cette version une fois la version fusionnée là. Depuis un clone, pointez vers le dossier : /plugin marketplace add ./zedkit.",
     claudeApp: "Application Claude",
-    claudeAppBody: "Télécharge le paquet, puis ouvre Personnaliser, Plugins, et importe le fichier.",
+    claudeAppBody: "Téléchargez le paquet, puis ouvrez Personnaliser, Plugins, et importez le fichier.",
     chatgpt: "ChatGPT",
-    chatgptBody: "Télécharge le paquet, puis ajoute-le comme ZIP de plugin dans ChatGPT sur le web. L'option n'est pas disponible sur tous les forfaits.",
+    chatgptBody: "Téléchargez le paquet, puis ajoutez-le comme ZIP de plugin dans ChatGPT sur le web. L'option n'est pas disponible sur tous les forfaits.",
     codex: "Codex et autres agents",
-    codexBody: "Codex lit les skills dans ~/.agents/skills. Télécharge le paquet de skills et décompresse-le là :",
-    codexOther: "Un autre agent qui lit des dossiers contenant un SKILL.md : décompresse le même paquet dans son dossier de skills.",
+    codexBody: "Codex lit les skills dans ~/.agents/skills. Téléchargez le paquet de skills et décompressez-le là :",
+    codexOther: "Un autre agent qui lit des dossiers contenant un SKILL.md : décompressez le même paquet dans son dossier de skills.",
     clone: "Depuis un clone",
     cloneBody: "Demande Node 18 ou plus. Rien n'est écrasé.",
     download: "Télécharger",
     verify: "Vérifier un téléchargement",
-    verifyBody: "Mets le paquet et son fichier .sha256 dans le même dossier, puis lance la ligne de ce paquet :",
-    verifyAll: "Les trois sont téléchargés ? Un seul fichier les vérifie ensemble. Il signale FAILED pour un paquet absent du dossier : pour un seul paquet, utilise sa propre ligne.",
-    verifyNote: "OK veut dire que le fichier est arrivé intact, pas qui l'a publié : télécharge depuis la page de release de ce dépôt.",
+    verifyBody: "Mettez le paquet et son fichier .sha256 dans le même dossier, puis lancez la ligne de ce paquet :",
+    verifyAll: "Les trois sont téléchargés ? Un seul fichier les vérifie ensemble. Il signale FAILED pour un paquet absent du dossier : pour un seul paquet, utilisez sa propre ligne.",
+    verifyNote: "OK veut dire que le fichier est arrivé intact, pas qui l'a publié : téléchargez depuis la page de release de ce dépôt.",
     migrate: "Une préversion plus ancienne est installée ?",
-    migrateBody: "Les préversions avaient quatre skills et le même numéro, 0.1.0. L'installateur n'écrase jamais, et décompresser par-dessus des dossiers que tu as pu modifier mélangerait les versions. Mets les anciens dossiers de côté, installe, compte cinq. Claude Code, puis Codex :",
-    migrateBack: "Pour revenir en arrière, écarte les nouveaux dossiers et remets les anciens :",
-    migrateImported: "Un plugin importé dans ChatGPT : son aide décrit « Upload new version » pour un plugin déposé en ZIP, lorsque l'option est affichée. L'aide de Claude décrit l'import d'un fichier de plugin, pas son remplacement : ajoute le nouveau paquet comme un nouveau plugin, vérifie qu'il liste cinq skills, puis retire l'ancien.",
-    tryIt: "Ensuite, essaie",
-    tryBody: "Dans ton assistant :",
-    tryItems: ["Utilise zedkit-copy pour améliorer ce titre : …", "Utilise zedkit-ux pour planifier l'import CSV.", "Utilise zedkit-find : le tableau est vide après un filtre."],
-    honest: "C'est une préversion. Les liens de téléchargement fonctionnent une fois la release correspondante publiée. Installer un skill ne fait pas que chaque assistant l'utilise : nomme-le, ou ajoute une règle à ton projet. Les techniques sont des règles de métier et quelques sources citées ; aucune n'a été mesurée avec ce kit sur de vrais lecteurs ou utilisateurs. Les étapes pour ChatGPT, l'application Claude et Codex suivent la documentation de ces produits et peuvent changer.",
+    migrateBody: "Les préversions avaient quatre skills et le même numéro, 0.1.0. L'installateur n'écrase jamais, et décompresser par-dessus des dossiers que vous avez pu modifier mélangerait les versions. Mettez les anciens dossiers de côté, installez, comptez cinq. Claude Code, puis Codex :",
+    migrateBack: "Pour revenir en arrière, écartez les nouveaux dossiers et remettez les anciens :",
+    migrateImported: "Un plugin importé dans ChatGPT : son aide décrit « Upload new version » pour un plugin déposé en ZIP, lorsque l'option est affichée. L'aide de Claude décrit l'import d'un fichier de plugin, pas son remplacement : ajoutez le nouveau paquet comme un nouveau plugin, vérifiez qu'il liste cinq skills, puis retirez l'ancien.",
+    tryIt: "Ensuite, essayez",
+    tryBody: "Dans votre assistant :",
+    tryItems: ["Qu'est-ce qui pourrait faire fuir mes visiteurs ?", "À quel moment mon lecteur risque-t-il de décrocher ?", "Analyse ce parcours du point de vue d'un nouvel utilisateur."],
+    honest: "C'est une préversion. Les liens de téléchargement fonctionnent une fois la release correspondante publiée. Installer un skill ne fait pas que chaque assistant l'utilise : nommez-le, ou ajoutez une règle à votre projet. Les techniques sont des règles de métier et quelques sources citées ; aucune n'a été mesurée avec ce kit sur de vrais lecteurs ou utilisateurs. Les étapes pour ChatGPT, l'application Claude et Codex suivent la documentation de ces produits et peuvent changer.",
     docs: ["Plugins Claude", "Plugins ChatGPT", "Skills Codex"],
     source: "Source et licence",
     otherLang: "English",
@@ -118,7 +123,7 @@ export function render(root, lang) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="${esc(t.lede)}">
-<title>${esc(t.title)}</title>
+<title>${esc(`${t.title}: ${t.short}`)}</title>
 <style>
 :root{color-scheme:light dark;--bg:#fcfbf8;--fg:#173a3c;--mut:#4d6769;--card:#fff;--line:#ddd8cc;--acc:#1a4d4f}
 @media (prefers-color-scheme:dark){:root{--bg:#0f2a2b;--fg:#fcfbf8;--mut:#b8c9c6;--card:#163b3d;--line:#2a5557;--acc:#d99459}}
@@ -137,6 +142,7 @@ a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <main>
 <header>${logo}<a href="${other}" hreflang="${lang === "en" ? "fr" : "en"}">${t.otherLang}</a></header>
 <h1>${esc(t.title)} <span class="mut">${v}</span></h1>
+<p><strong>${esc(t.tagline)}</strong></p>
 <p>${esc(t.lede)}</p>
 <section aria-labelledby="cc"><h2 id="cc">${esc(t.claudeCode)}</h2><p>${esc(t.claudeCodeBody)}</p>${pre(c.claudeCode)}<p class="mut">${esc(t.claudeCodeNote)}</p></section>
 <section aria-labelledby="ca"><h2 id="ca">${esc(t.claudeApp)}</h2><p>${esc(t.claudeAppBody)}</p>${dl(`ZedKit-Claude-${v}.zip`)}</section>

@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { createZip, sha256 } from "./zip.mjs";
+import { CHATGPT_LONG, KEYWORDS, LONG, PROMPTS, SHORT } from "./positioning.mjs";
 
 export const REPO = "zedtech-fr/zedkit";
 const JUNK = /(^|\/)(\.DS_Store|__pycache__|node_modules|\.git)(\/|$)|\.pyc$/;
@@ -87,6 +88,23 @@ export function consistency(root) {
     if (m.version !== v) say(`${rel}: version ${m.version} is not VERSION ${v}`);
     if (m.license !== "MIT") say(`${rel}: license must be MIT`);
     if (m.repository !== `https://github.com/${REPO}`) say(`${rel}: repository must be https://github.com/${REPO}`);
+  }
+  // The public wording is shared: one source (positioning.mjs), checked here, so a surface cannot drift alone.
+  const same = (rel, field, got, want) => JSON.stringify(got) === JSON.stringify(want) || say(`${rel}: ${field} differs from scripts/lib/positioning.mjs`);
+  for (const [rel, m] of [[".claude-plugin/plugin.json", claude], ["distribution/chatgpt/plugin.json", chat]]) {
+    if (!m) continue;
+    same(rel, "description", m.description, LONG.en);
+    same(rel, "keywords", m.keywords, KEYWORDS);
+  }
+  if (chat) {
+    const ui = chat.extensions?.["com.openai"]?.interface ?? {};
+    same("chatgpt plugin.json", "shortDescription", ui.shortDescription, SHORT.en);
+    same("chatgpt plugin.json", "longDescription", ui.longDescription, CHATGPT_LONG);
+    same("chatgpt plugin.json", "defaultPrompt", ui.defaultPrompt, PROMPTS.en);
+  }
+  if (market) {
+    same("marketplace.json", "metadata.description", market.metadata?.description, SHORT.en);
+    for (const entry of market.plugins ?? []) same("marketplace.json", `plugin ${entry.name} description`, entry.description, SHORT.en);
   }
   if (chat) {
     if (chat.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json") say("chatgpt plugin.json: $schema");
