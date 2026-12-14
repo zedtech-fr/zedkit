@@ -72,9 +72,13 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 ## Example
 
-> **You:** What would make a visitor hesitate on this product page? *(text pasted)*
+> **You:** My product page says “Ships within 48 hours.” What might make a visitor hesitate?
 >
-> **ZedKit:** [TODO: paste a real `zedkit-oodal` answer on the "Ships within 48 hours" page, cut to 5 or 6 lines]
+> **ZedKit:** Your customer will wonder, “When will I get it?”\
+> “Ships within 48 hours” doesn’t tell them when it will arrive.\
+> Try “Ships within 48 hours. Delivered in [actual delivery time].”\
+> Replace [actual delivery time] with a timeframe your carrier can reliably meet.\
+> Then check that the product page, cart and confirmation email all show the same timeframe.
 
 On every request, ZedKit tries to:
 

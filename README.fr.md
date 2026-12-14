@@ -75,9 +75,13 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 ## Exemple
 
-> **Vous :** Qu'est-ce qui pourrait faire hésiter un visiteur sur cette fiche produit ? *(texte collé)*
+> **Vous :** Ma fiche produit indique « Expédition sous 48 h ». Qu’est-ce qui pourrait faire hésiter un visiteur ?
 >
-> **ZedKit :** [TODO : coller une vraie réponse de `zedkit-oodal` sur la fiche « Expédition sous 48 h », coupée à 5 ou 6 lignes]
+> **ZedKit :** Votre client se demandera : « Quand vais-je le recevoir ? »\
+> « Expédition sous 48 h » ne lui donne pas de date d’arrivée.\
+> Écrivez plutôt : « Expédié sous 48 h, livré en [votre délai réel]. »\
+> Remplacez [votre délai réel] par le délai que votre transporteur tient vraiment.\
+> Vérifiez ensuite que ce délai est le même sur la fiche produit, dans le panier et dans l’e-mail de confirmation.
 
 À chaque demande, ZedKit essaie de :
 
