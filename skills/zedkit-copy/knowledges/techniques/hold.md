@@ -49,19 +49,23 @@ Headings alone should carry the argument and leave one thing to find.
 *Evidence: [Nielsen Norman Group](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/) on how people scan web pages.*
 
 ## Curiosity bullets
-<!-- aliases: liste à puces; contenu du guide -->
-Name a benefit precisely and hold back how.
+<!-- aliases: liste à puces; contenu du guide; fascinations; puces-promesses; liste à double détente; double détente; puces à double détente; double trigger -->
+A curiosity bullet names a specific gain and leaves the method open, while a double trigger (*double détente*) adds a second supported reason to care.
+
+The second beat can remove an obstacle (*without…*, *in [verified time]*, *even if…*) or extend the gain (*and then…*). A second adjective adds no promise. Each bullet should make sense on its own.
 
 - ❌ Tips to improve your checkout.
-- ✅ The setting that hides your pay button on phones, fixed in two minutes.
+- ✅ The setting that hides your pay button on phones, and how to fix it without a developer.
 - ❌ Advice on pricing.
-- ✅ The line to add when a client asks for a discount.
+- ✅ The line to use when a client asks for a discount, and how to turn the work you set aside into a separate proposal.
+- ❌ Everything you need to bake bread.
+- ✅ How to tell when the dough is ready, even if your kitchen is cold.
 
-**Use it when** you list what is inside. **Not when** the content cannot pay each one.
+**Use it when** a guide or section delivers the method and any promised extra. **Not when** the second promise lacks support or the reader needs the answer now. Keep prices, restrictions and required steps visible.
 
 ## Bridge lines
-<!-- aliases: phrase de transition; transition; enchaînement entre paragraphes -->
-End a paragraph or a screen on a line that asks for the next.
+<!-- aliases: phrase de transition; mots-ponts; transition; enchaînement entre paragraphes -->
+Bridge a change of idea with a line that invites the next one or a single cue for an example (*par exemple*), contrast (*pourtant*), consequence (*donc*) or sequence (*ensuite*).
 
 - ❌ That is our process.
 - ✅ That worked. Until the first invoice.

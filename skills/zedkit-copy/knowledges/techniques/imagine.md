@@ -1,5 +1,44 @@
 # Imagine: make them see and feel
 
+## Scenes from real life
+<!-- aliases: chercher les scènes; scènes réelles; situations vécues; scene mining -->
+Build the scene around one gesture visible in a photo or described in a review.
+
+- ❌ An unforgettable afternoon for mother and daughter.
+- ✅ Shape your bowls side by side.
+- ❌ A bag for every adventure.
+- ✅ Fold the bag and slip it under the train seat.
+
+**Use it when** a gesture helps someone picture the experience. **Not when** it requires inventing relationships, feelings or results.
+
+## Everyday and specialist vocabulary
+<!-- aliases: mots des clients; mots du métier; verbatim client -->
+Pair the words people use in their questions with the precise name of the tool, material or gesture.
+
+- ❌ A complete ceramics experience.
+- ✅ Taking your bowl home? Pick it up two weeks after firing.
+- ❌ Advanced mounting technology.
+- ✅ Open the quick-release clamp to adjust the saddle.
+
+**Use it when** the audience recognises the expression. **Not when** it discloses private details or borrows another shop's testimonials.
+
+## Immersive verbs
+<!-- aliases: mots magiques; plongez; verbes d'immersion; verbes de geste; magic words -->
+Name the movement someone can picture making with the object.
+
+French prompts by gesture, to adapt to the actual product:
+
+- Enter a scene — *plongez les mains dans l’argile*, *créez côte à côte*.
+- Handle or sense — *attrapez*, *touchez*, *écoutez*, *sentez*, *goûtez*.
+- Return to a familiar moment — *retrouvez*, *remettez*, *revivez*.
+
+- ❌ Dive into the heart of leatherworking.
+- ✅ Pick a clasp and fasten it to your bag.
+- ❌ Enjoy the art of baking.
+- ✅ Press your thumb into the dough. Watch it spring back.
+
+**Use it when** the gesture belongs to the reader. **Not when** someone else performs it or it hides a condition.
+
 ## Show the emotion
 <!-- aliases: montrer l'émotion; détails sensoriels -->
 Do not name the feeling: show the sign of it, in a scene.
@@ -12,7 +51,7 @@ Do not name the feeling: show the sign of it, in a scene.
 **Use it when** a sentence names an emotion. **Not when** you lack the real details: ask for them.
 
 ## You know that moment
-<!-- aliases: situation familière; reconnaissance -->
+<!-- aliases: situation familière; reconnaissance; souvenir partagé; souvenez-vous -->
 "You know how it goes" (*vous savez comment c'est*): point at a moment they have lived, and their memory draws it.
 
 - ❌ Imagine your visitors buying without hesitating.
@@ -20,7 +59,9 @@ Do not name the feeling: show the sign of it, in a scene.
 - ❌ Picture yourself using a great calendar.
 - ✅ You know that moment: two clients at the door, one slot.
 
-**Use it when** the moment is common to your readers. **Not when** you are guessing, or it hurts. Once per text.
+Choose one cue for the memory: a familiar situation (*vous savez ce que c’est*), a specific occasion (*la dernière fois que…*), a present gesture (*ce moment où…*), an experience the author genuinely shares (*moi aussi…*) or a change in habits (*vous vous rappelez quand…*). One concrete detail is enough. Follow a frustration with the next useful step.
+
+**Use it when** the moment is common to your readers. **Not when** you are guessing or invoking a painful private memory. Once per text.
 
 *Evidence: self-referencing, [Burnkrant and Unnava (1995)](https://econpapers.repec.org/RePEc:oup:jconrs:v:22:y:1995:i:1:p:17-26), [Escalas (2007)](https://doi.org/10.1086/510216). What follows must hold up.*
 
