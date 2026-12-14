@@ -28,7 +28,7 @@ Elle y trouvera quelques bases en psychologie utilisateur, en UX et en copywriti
 Pour les boutiques, les indépendants et les développeurs qui travaillent avec une IA.  
 Claude, Claude Code, ChatGPT, Codex, Cursor · Open source, licence MIT · Fichiers rédigés en anglais
 
-[Démarrer](#démarrer) · [Exemple](#exemple) · [Quoi demander](#quoi-demander) · [Ce qu'il y a dedans](#ce-quil-y-a-dedans) · [Ce que ZedKit ne sait pas](#ce-que-zedkit-ne-sait-pas) · [Contribuer](#contribuer)
+[Démarrer](#démarrer) · [Exemples](#exemples) · [Quoi demander](#quoi-demander) · [Ce qu'il y a dedans](#ce-quil-y-a-dedans) · [Ce que ZedKit ne sait pas](#ce-que-zedkit-ne-sait-pas) · [Contribuer](#contribuer)
 
 ## Démarrer
 
@@ -73,22 +73,57 @@ Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs
 
 
 
-## Exemple
+<a id="exemple"></a>
 
-> **Vous :** Voilà ma fiche produit, mais presque personne ne commande. Tu peux me proposer une nouvelle version mobile et m’expliquer ce que tu changerais ?
+## Exemples
 
-La fiche présente un coffret anniversaire à **14,90 €**. La livraison est offerte dès **45 €**.
+Deux conversations ChatGPT distinctes par exercice. Même brief, une seule avec ZedKit. Choisissez avant d’ouvrir la réponse.
 
-**Trois coffrets, ça fait 44,70 €.** Il manque 30 centimes pour profiter de la livraison offerte. Et si je n’en achète qu’un, combien vais-je payer au total ?
+### Quelle annonce vous donnerait envie de cliquer ?
 
-Sur la capture, impossible de le savoir. ZedKit propose d’afficher les frais de livraison près du prix, puis de simplifier la commande :
+Un atelier de poterie fictif propose aux débutants de façonner un bol samedi. Le lien ouvre le calendrier.
 
-- Replier le champ « Votre message » et préciser qu’il est facultatif, si c’est le cas.
-- Remplacer « Continuer » par « Ajouter au panier · 14,90 € » si c’est bien ce que fait le bouton.
+**A**
 
-La capture seule ne dit pas où les visiteurs abandonnent. Pour le vérifier, comparez les visites, les ajouts au panier, les passages au paiement et les commandes.
+> Envie de créer de vos mains ? Découvrez la poterie lors d’un atelier débutant pour adultes, chaque samedi de 10 h à 12 h. Façonnez votre propre bol, cuisson sur place incluse. 38 € tout compris. Votre création sera à récupérer deux semaines plus tard !
+>
+> Réservez votre date
+>
+> **Voir les dates**
 
-[Voir la fiche fictive, la proposition et l’échange avec Claude Sonnet 5.5](https://github.com/zedtech-fr/zedkit/pull/9)
+**B**
+
+> Envie de créer votre premier bol ? Lors de notre atelier pour adultes débutants, façonnez-le à la main samedi, de 10 h à midi. Cuisson sur place après la séance, puis retrait deux semaines plus tard. 38 €, tout compris.
+>
+> **Voir les dates**
+
+<details>
+<summary>Quelle annonce utilise ZedKit ?</summary>
+
+**B.** Elle commence par le bol et précise que la cuisson a lieu après la séance. A annonce « chaque samedi », une fréquence que le brief ne précisait pas.
+
+[Lire le brief et les réponses originales](examples/ad.md) · [Explorer les motivations](skills/zedkit-copy/knowledges/psychology/motives.md)
+
+</details>
+
+### La boulangerie ouvre dans dix minutes. Par quoi commencez-vous ?
+
+| A | B |
+| :---: | :---: |
+| ![Ouverture du jour, 6 h 50. Sur les cinq retraits de 7 h, deux commandes restent à préparer.](examples/bakery-fr-a.svg) | ![Bonjour, il est 6 h 50. Ouverture dans dix minutes. Deux commandes restent à préparer.](examples/bakery-fr-b.svg) |
+
+<details>
+<summary>Quel écran utilise ZedKit ?</summary>
+
+**A.** Les deux indiquent ce qu’il reste à préparer. B donne aussi le temps disponible. Les textes viennent des deux conversations. La mise en page est commune.
+
+[Lire les deux réponses](examples/dashboard.md) · [Essayer les deux écrans en local](examples/bakery.html) · [Explorer le parcours](skills/zedkit-copy/knowledges/psychology/journey.md)
+
+</details>
+
+[Comparer deux fiches produit](examples/product.md) · [Reproduire les essais](examples/README.md)
+
+Aucun effet sur les clics, les ventes ou le temps de préparation n’a été mesuré.
 
 À chaque demande, ZedKit essaie de :
 

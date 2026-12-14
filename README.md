@@ -24,7 +24,7 @@ It will find a few fundamentals of user psychology, UX and copywriting there. En
 For shop owners, freelancers and developers who work with AI.\
 Claude, Claude Code, ChatGPT, Codex, Cursor · Open source, MIT license
 
-[Get started](#get-started) · [Example](#example) · [What to ask](#what-to-ask) · [What's inside](#whats-inside) · [What ZedKit cannot know](#what-zedkit-cannot-know) · [Contributing](#contributing)
+[Get started](#get-started) · [Examples](#examples) · [What to ask](#what-to-ask) · [What's inside](#whats-inside) · [What ZedKit cannot know](#what-zedkit-cannot-know) · [Contributing](#contributing)
 
 ## Get started
 
@@ -70,22 +70,57 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 </details>
 
-## Example
+<a id="example"></a>
 
-> **You:** Here’s my product page. Hardly anyone orders. Could you show me a new mobile version and explain what you’d change?
+## Examples
 
-The page offers a birthday gift box for **€14.90**. Delivery is free on orders of **€45** or more.
+Two fresh ChatGPT conversations per task. Same brief, only one with ZedKit. Pick a version before opening the answer. The originals are in French.
 
-**Three boxes come to €44.70.** That’s 30 cents short of free delivery. And if I only want one box, how much will I pay in total?
+### Which ad would you click?
 
-The screenshot doesn’t say. ZedKit suggests showing the delivery fee next to the price and making two changes to the order form:
+A fictional pottery studio offers a Saturday class for beginners. The link opens a calendar.
 
-- If the message is optional, collapse the field and label it “Add a message (optional)”.
-- If “Continue” adds the box to the cart, rename it “Add to cart · €14.90”.
+**A**
 
-A screenshot alone can’t tell you where shoppers drop off. Compare visits, adds to cart, checkout starts and completed orders to find out.
+> Feel like making something with your hands? Discover pottery in a beginner class for adults every Saturday from 10 am to noon. Shape your own bowl, firing included on site. €38 all in. Pick up your creation two weeks later!
+>
+> Book your date
+>
+> **See dates**
 
-[See the fictional product page, proposed design and original conversation with Claude Sonnet 5.5 in French](https://github.com/zedtech-fr/zedkit/pull/9)
+**B**
+
+> Want to make your first bowl? Shape it by hand at our workshop for adult beginners this Saturday, from 10 am to noon. We’ll fire it on site after class. Pick it up two weeks later. €38 all in.
+>
+> **See dates**
+
+<details>
+<summary>Which ad used ZedKit?</summary>
+
+**B.** It leads with the bowl and explains when firing happens. A says “every Saturday”, a schedule the brief never promised.
+
+[Read the brief and original replies](examples/ad.md) · [Explore reader motives](skills/zedkit-copy/knowledges/psychology/motives.md)
+
+</details>
+
+### The bakery opens in ten minutes. What do you do first?
+
+| A | B |
+| :---: | :---: |
+| ![Opening today, 6:50 am. Two of five orders for 7 am still need preparing.](examples/bakery-en-a.svg) | ![Morning, it’s 6:50 am. Opening in ten minutes. Two orders still need preparing.](examples/bakery-en-b.svg) |
+
+<details>
+<summary>Which screen used ZedKit?</summary>
+
+**A.** Both show the two orders still to prepare. B also tells you how much time you have. The chats supplied the words. Both screens use the same layout.
+
+[Read both replies](examples/dashboard.md) · [Try both screens locally](examples/bakery.html) · [Explore the reader journey](skills/zedkit-copy/knowledges/psychology/journey.md)
+
+</details>
+
+[Compare two product pages](examples/product.md) · [Repeat the experiment](examples/README.md)
+
+No clicks, sales or preparation times were measured.
 
 On every request, ZedKit tries to:
 
