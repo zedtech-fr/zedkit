@@ -66,6 +66,8 @@ Only the person who asked may change the card. If Success cannot be written, ask
 | several steps, payment, loss, permissions, anything irreversible | `zedkit-ux`, deep | contract, human review, error path |
 | an internal change with no visible effect | none of them | tests |
 
+When the work asks a person to choose, trust, start, continue or return, pass that decision and the evidence available at that moment to the owner above. This includes audits and new designs, even when nobody asks for psychology. For multiple surfaces, check that the next screen fulfils the previous promise. The owner applies its own depth rules. Keep this check internal when the person asks for the result alone.
+
 A one-word confirmation that triggers something irreversible is deep.
 
 ## Nested loops

@@ -40,6 +40,10 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 
 The order: **reader → need and motive → state on arrival → emotion wanted → technique.** Pick the technique last.
 
+For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
+
+In a review, compare what is promised with what the reader can actually do next. In a rewrite, preserve material limits where they affect the choice. Never invent reassurance. Reuse an assessment already made for this decision. If a reference is unavailable, state the gap in the report and work from known facts.
+
 | Settle | Open |
 |---|---|
 | what they need, what moves them, what they fear | [motives](knowledges/psychology/motives.md) |
