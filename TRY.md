@@ -23,9 +23,11 @@ Resolve a skill's relative paths from its own directory. For example, `knowledge
 
 For a new ad, product page, dashboard or audit where a person must decide what to do, follow the reader step even for short output. Read the relevant sections of [motives](skills/zedkit-copy/knowledges/psychology/motives.md) and [journey](skills/zedkit-copy/knowledges/psychology/journey.md) before choosing the words or layout. Use [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md) when a change of state matters. Skip for mechanical fixes.
 
+For an article, guide, sales page, long email or other long piece, follow [long writing and audits](skills/zedkit-copy/SKILL.md#long-writing-and-audits) automatically. Before writing, show the section map with word budgets and the media decision, including why if none. For long text alone, use the separate one-line note specified there. For audits, reconstruct from the original. Skip this planning for explicitly short pieces and mechanical fixes.
+
 ## 4. Limits of this mode
 
-- Scripts (`.mjs` files) cannot run here. Skip the step that needs them, and say so.
+- Scripts (`.mjs` files) cannot run here. For [word budgets](skills/zedkit-copy/SKILL.md#word-budgets), count manually by section and in total, correct deviations and recount before delivery. A short text with a target needs only a total. Report the method and any remaining uncertainty where the format allows. For other unavailable checks, use the documented fallback or state what was skipped.
 - If a link does not open, say which one and carry on with what you have.
 - If `raw.githubusercontent.com` is blocked, try the same path on `https://github.com/zedtech-fr/zedkit/blob/<same-revision>/<path>`. If that fails too, ask the person to paste the content of `skills/zedkit-oodal/SKILL.md` into the chat, or to install ZedKit (see the README). Do not reconstruct a skill from memory.
 - Never claim to have read a file you did not open.

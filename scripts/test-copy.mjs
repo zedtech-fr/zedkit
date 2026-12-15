@@ -1,6 +1,6 @@
 // Run with: node --test scripts/test.mjs
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -70,4 +70,44 @@ test("ab-verdict refuses missing or blank numbers, and keeps an explicit zero", 
     assert.doesNotMatch(r.out, /wins/);
   }
   assert.equal(run("1000", "0", "1000", "20").code, 0);
+});
+
+function measure(input, ...args) {
+  return spawnSync(process.execPath, [join(SCRIPTS, "measure.mjs"), ...args], { input, encoding: "utf8" });
+}
+
+test("word budgets include both boundaries, round down and keep the raw count on failure", () => {
+  for (const [target, min, max] of [[37, 35, 39], [159, 152, 166]]) {
+    for (const words of [min - 1, min, max, max + 1]) {
+      const result = measure("word ".repeat(words), "--budget", String(target), "--lang", "en", "--json");
+      const ok = words === min || words === max;
+      assert.equal(result.status, ok ? 0 : 2, result.stderr);
+      const data = JSON.parse(result.stdout);
+      assert.equal(data.words, words);
+      assert.deepEqual(data.budget, { target, min, max, ok });
+    }
+  }
+});
+
+test("opposite section errors cannot be detected from the combined budget alone", () => {
+  const part = (n) => "## Heading\n\n- L’atelier ouvre-t-il demain ?\n- " + "mot ".repeat(n) + "\n";
+  const a = part(44), b = part(30);
+  for (const section of [a, b]) {
+    const result = measure(section, "--lang", "fr", "--budget", "40");
+    assert.equal(result.status, 2);
+    assert.match(result.stdout, /revise/);
+  }
+  const combined = measure(a + b, "--budget", "80", "--json");
+  assert.equal(combined.status, 0);
+  assert.equal(JSON.parse(combined.stdout).words, 80);
+});
+
+test("measure keeps its original output by default and rejects invalid budgets", () => {
+  const input = "The gate opens.";
+  assert.deepEqual(JSON.parse(measure(input, "--json").stdout), analyse(input));
+  for (const args of [[], ["0"], ["-1"], ["2.5"], ["five"], ["8", "--budget", "9"]]) {
+    const result = measure(input, "--budget", ...args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /--budget/);
+  }
 });
