@@ -23,6 +23,8 @@ Resolve a skill's relative paths from its own directory. For example, `knowledge
 
 For a new ad, product page, dashboard or audit where a person must decide what to do, follow the reader step even for short output. Read the relevant sections of [motives](skills/zedkit-copy/knowledges/psychology/motives.md) and [journey](skills/zedkit-copy/knowledges/psychology/journey.md) before choosing the words or layout. Use [emotions](skills/zedkit-copy/knowledges/psychology/emotions.md) when a change of state matters. Skip for mechanical fixes.
 
+For persuasive copy, including short ads, sales pages and emails, follow [the reader’s goal and angle choice](skills/zedkit-copy/SKILL.md#start-from-the-readers-goal) even from a list of facts. Run the [final check](skills/zedkit-copy/SKILL.md#4-ship) without scripts. Keep minimal edits narrow and audits diagnostic.
+
 For an article, guide, sales page, long email or other long piece, follow [long writing and audits](skills/zedkit-copy/SKILL.md#long-writing-and-audits) automatically. Before writing, show the section map with word budgets and the media decision, including why if none. For long text alone, use the separate one-line note specified there. For audits, reconstruct from the original. Skip this planning for explicitly short pieces and mechanical fixes.
 
 ## 4. Limits of this mode

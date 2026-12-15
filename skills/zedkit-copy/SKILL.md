@@ -25,11 +25,31 @@ A typo or a plain correction needs no card: fix it. Say what changed only if ask
 
 At every depth, never: an invented number, client, story or testimonial; a fake deadline, stock or "was" price; pre-ticked or bundled consent; a guilt button; a fake "Re:" or fake personalisation; fear aimed at a vulnerable reader; a figure from simulated readers shown as real. Test: would the person accept the technique if you explained it to them? The reasons, what to do instead and the legal floor are in [limits](knowledges/references/limits.md).
 
+## Start from the reader’s goal
+
+For persuasive work (including ads, sales pages and outreach emails), start here even for a single line or a bare list of facts. Honour the scope first. Fix typos directly. For a minimal edit or a locked opening, change only what is free. Skip creative exploration for transactional notices, factual answers and labels.
+
+Before adopting any framing, separate **what the reader wants to experience or resolve** from **what the piece should help them do next**. Use §2 to ground both in the audience, moment and available facts. Treat the reader’s goal as a hypothesis unless known. Extract evidence, conditions, voice and explicit constraints from the source. Its order, premise and emphasis are optional. A request to improve copy allows a fresh start.
+
+### Choose the angle
+
+At quick depth make one direct judgement without a variant exercise. For an audit, first assess the original unchanged, including any required panel. Then diagnose its fit to the goal. Stop at findings unless edits were requested.
+
+**Scale the work before drafting or outlining.** At standard depth, judge one angle directly if the facts already give a clear, distinctive reason to care or the copy is very short with only one possible action. Skip steps 1 and 2 and go straight to step 3. Keep the reader’s goal, next action and final cold read.
+
+**Explore instead** if several genuine reasons compete, the original is generic or interchangeable, the stakes warrant comparison or the user requests alternatives. These triggers override brevity at standard depth. For full exploration at standard depth and for deep drafting or rewriting, open [different reasons to care](knowledges/techniques/hook.md#different-reasons-to-care) and choose what might move this reader. For a scene, open [picture the after](knowledges/techniques/imagine.md#picture-the-after). For a feeling or the excitement of getting started, open [emotions](knowledges/psychology/emotions.md) and find the real detail that could spark it. Any one can carry the piece. Exclamation marks and claims of excitement prove nothing. Follow all three steps.
+
+1. **Start on a blank page.** From the goals and facts alone, sketch a natural opening and what it might evoke. Try another reason to care, such as a pleasure in using the product, a familiar snag removed or pride in the result. Add a plain, direct option. Changing synonyms, order or punctuation earns no extra option. Never invent a benefit to fill a slot.
+2. **Compare on equal terms.** Include the original if supplied. For each, ask what the reader might picture, feel or be eager to try, why that matters, and whether the next step follows. Reject unsupported claims and misleading omissions. Choose the most credible, distinctive route to the goal. Keep a strong original on a tie, strengthen a weak spot, rewrite a good idea in human language, change the angle or start over if the premise gets in the way.
+3. **Carry the idea through.** In an ad, connect the opening to what the click opens. On a sales page, show the experience in use, what makes it possible and the limits before commitment. In an email, give the recipient a reason to answer without pretending to know their day. Keep required facts and decision-changing conditions visible. Leave optional detail for a verified destination only where postponing it cannot mislead.
+
+Keep exploration internal. Deliver the requested number of versions. When explaining the choice, point to the reader’s goal, the exact words and the trade-off. Never predict a lift from a preference.
+
 ## Long writing and audits
 
 Before drafting, rewriting or auditing a whole article, sales page, guide or long email, or any piece expected to exceed roughly 600 words, open [Plan a long piece](knowledges/techniques/structure.md#plan-a-long-piece) and [Media that earns its place](knowledges/techniques/structure.md#media-that-earns-its-place). No outline request is needed. A brief audit of a long article still checks its structure. Keep explicitly short pieces, short summaries, isolated headings and mechanical corrections light even with a long source. Respect an explicit quick pass.
 
-**Before drafting or rewriting, show the section map first.** Start with the reader and §2 where applicable. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
+**Before drafting or rewriting, show the section map first.** Settle the [angle](#choose-the-angle) for persuasive work and use §2 where applicable. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
 
 | Heading | Reader question | Job | Evidence or scene | Words | Media | Exit line |
 |---|---|---|---|---|---|---|
@@ -108,7 +128,7 @@ Open the one family that matches. A card says when a technique works in general;
 | You want to | Open | Look for |
 |---|---|---|
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
-| stop them | [hook](knowledges/techniques/hook.md) | a title, a first line, a reason to read on |
+| stop them | [hook](knowledges/techniques/hook.md) | a reason to care, an angle, a title or a first line |
 | order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
 | keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
@@ -129,6 +149,10 @@ Without a profile, write plainly and invent no biography or opinion.
 To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledges/justifications.md`. **If it is not installed**, write the reason from the facts you have and say what you could not read.
 
 ## 4. Ship
+
+**Read persuasive copy cold before delivery.** Cover the brief. What comes to mind, if anything? What do you feel or suddenly want to try? Which exact words did that? What would they want to do next, and why? A vivid picture of the product alone can still leave the reader outside it. A problem needs a credible way forward. A direct answer can win when certainty is the goal. Read aloud for language a person would actually use. If a competitor could swap in its name unchanged, look for a more specific cue.
+
+When free to rewrite, if all options feel interchangeable or none serves the goal, reject the set. Try a different premise once within scope, then check facts, action and length again. If evidence runs out, give the strongest honest version and flag the gap where allowed. Never force a scene or a winner. Respect review limits and copy-only output.
 
 | Need | Open |
 |---|---|

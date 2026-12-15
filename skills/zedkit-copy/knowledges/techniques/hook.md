@@ -1,5 +1,21 @@
 # Hook: the title and first lines
 
+## Different reasons to care
+<!-- aliases: angle créatif; changer d’angle; repartir de zéro; creative angle; angle publicitaire -->
+An angle changes the reason a reader wants the result, even when the offer stays the same.
+
+Fictional workshop: beginners screen-print their own design on a tote and take it home. Two ways in are the reveal and the pleasure of using something you made.
+
+- ❌ Join our printing workshop. / Discover our printmaking class.
+- ✅ Lift the screen. There’s your drawing on the bag. / Next time someone asks where you got your bag, you can say you printed it.
+
+Fictional calendar: a shared rota shows who is on duty and lets colleagues swap shifts. One person wants an answer, another wants a change.
+
+- ❌ Smarter scheduling for teams. / Team scheduling made simple.
+- ✅ Who’s opening tomorrow? Check the rota. / Need Friday off? Offer your shift to a colleague.
+
+**Use it when** several truthful routes lead to the same decision. **Not when** the reader needs one exact instruction or the wording is fixed.
+
 ## Plain promise
 <!-- aliases: headline; heading; accroche; titre; promesse -->
 Give the gain, or the pain avoided, in about eight words.
