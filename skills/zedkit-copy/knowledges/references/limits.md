@@ -32,6 +32,12 @@ A claim states something the reader could later check: a number, a result, a gua
 
 Test: could a reader say "you promised X and it did not happen"? If yes, it is a claim: source it or cut it. If the only thing they could say is "it did not feel like that", it is imagery: keep it, and do not flag it as hype. The sector rules below still apply to anything about health, weight or ageing: imagery must not imply a measurable effect there.
 
+- ❌ Wake up one morning 6 kg lighter. (a figure, a result)
+- ❌ Your old jeans will fit again. (a result the reader can check)
+- ✅ One day you will want to take your old jeans out again, just to see. (a gesture and a wish; nothing asserted)
+
+A scene imagined inside a story or an article is free. Next to an offer, a changed body is a result: show the gesture or the wish, never that it will happen.
+
 ## Legal floor
 
 - **Meta ads**: never assert or imply a personal attribute (health, weight, age, money, religion, orientation). Talk about the benefit: "Are you in debt?" → "Check your budget in 20 minutes."
