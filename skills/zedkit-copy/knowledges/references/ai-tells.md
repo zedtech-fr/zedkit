@@ -13,7 +13,7 @@ It runs from [Ship](../../SKILL.md#4-ship): it removes the tells below and touch
 - Facts given: vegetable-tanned calf leather, sewn by hand in Lyon, 240 €, ships in 5 days. Before: Unique craftsmanship for exceptional bags. 240 €, ships in 5 days. After: Vegetable-tanned leather, sewn by hand in Lyon. 240 €, ships in 5 days.
 - Facts given: 240 €, ships in 5 days, nothing else. Same before. After: 240 €, ships in 5 days. Apart from the text: "Missing: what the bag is made of or who makes it. One detail would replace the line I cut." Not: "We make bags."
 
-For « coûte » or “costs” in an offer, see [Value beside price](../techniques/offer.md#value-beside-price).
+For « coûte » or “costs” in an offer, see [Value before price](../techniques/offer.md#value-before-price).
 
 **The test.** Read the line aloud. Would a person say it to one other person? If not, rewrite that line, and only that line.
 
