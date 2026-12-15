@@ -21,10 +21,21 @@ Test: would the person accept the technique if you explained it to them?
 
 Each refusal protects the reader's ability to check what they are told. A made-up number, deadline or story cannot be checked, and a figure from simulated readers describes the simulation, not the market. A pre-ticked box or a guilt button takes the choice away while pretending to leave it. Fear aimed at someone vulnerable wins attention against their interest. When a case is borderline, the explanation test above settles it: if you would not say the technique aloud, do not use it.
 
+## Claim or imagery
+<!-- aliases: promise; unprovable claim; figurative language; sensation; imaginaire; promesse -->
+A claim states something the reader could later check: a number, a result, a guarantee, a deadline, a before and after. It needs a source you opened, or it goes. Imagery speaks of a feeling or a scene and asserts no result. It is allowed, and it is often the point of the text.
+
+- ❌ Lose 3 kg in a month. (a result nobody here can show)
+- ✅ Let the winter slip away. (a sensation; nothing to measure)
+- ❌ Wrinkles gone in a week.
+- ✅ A gentle hour, hands that know the face.
+
+Test: could a reader say "you promised X and it did not happen"? If yes, it is a claim: source it or cut it. If the only thing they could say is "it did not feel like that", it is imagery: keep it, and do not flag it as hype. The sector rules below still apply to anything about health, weight or ageing: imagery must not imply a measurable effect there.
+
 ## Legal floor
 
 - **Meta ads**: never assert or imply a personal attribute (health, weight, age, money, religion, orientation). Talk about the benefit: "Are you in debt?" → "Check your budget in 20 minutes."
-- **France, consumers**: the final order button must state the obligation to pay (Code de la consommation, L221-14). No unprovable claim.
+- **France, consumers**: the final order button must state the obligation to pay (Code de la consommation, L221-14). No unprovable factual claim (see [claim or imagery](#claim-or-imagery)).
 - **France, sectors**: strict rules for alcohol (loi Évin), health, slimming, cosmetics, food, finance.
 - **Email, B2B in France and EU**: relevant to their job, say who you are and where the address comes from, opt-out from the first message. Consumers generally need prior consent.
 - **Tracking pixels in email** (France): generally need prior consent, with narrow exemptions (CNIL recommendation, published April 2026). Simplest: none.
