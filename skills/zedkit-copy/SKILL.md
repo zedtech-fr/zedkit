@@ -135,7 +135,7 @@ Open the one family that matches. A card says when a technique works in general;
 | make them see | [imagine](knowledges/techniques/imagine.md) | sourced scenes, customer words, gestures, contrast, picture of the after |
 | bring them to agree | [persuade](knowledges/techniques/persuade.md) | framing, anchors, risks of pressure |
 | be believed | [believe](knowledges/techniques/believe.md) | facts, mechanism, owned mistake, limits |
-| make the offer | [offer](knowledges/techniques/offer.md) | price beside value, risk, deadline, first step |
+| make the offer | [offer](knowledges/techniques/offer.md) | value before price, risk, deadline, first step |
 | get the action | [act](knowledges/techniques/act.md) | one action, reassurance, the reply |
 | fix the sentences | [style](knowledges/techniques/style.md) | rhythm, concrete words, cutting |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths and shapes of an ad, an email, a page |

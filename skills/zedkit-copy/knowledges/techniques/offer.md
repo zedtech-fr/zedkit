@@ -1,13 +1,19 @@
 # Offer: price, risk, reason to act
 
 ## Value beside price
-<!-- aliases: afficher le prix; justifier le prix; grille de prix -->
-Show what the price buys, or what the problem costs.
+<!-- aliases: afficher le prix; justifier le prix; grille de prix; coûte; price framing; value above price -->
+Show what the price buys first: a gesture, material, duration, result or proof from the facts you have. Put the price under that value, as a plain fact, not as what the product costs the reader. On a page, give the value more space and a larger type size; put the price below it, smaller but still easy to read. In prose, lead with value even when there is no layout to change.
 
-- ❌ 120 €.
-- ✅ 120 €, once: a visit, a drawing of your kitchen and the list of parts.
-- ❌ Membership: 30 € a month.
-- ✅ 30 € a month: all classes, and you stop when you want.
+- Facts: vegetable-tanned leather, hand-sewn in Lyon, €240, ships within five days.
+- ❌ Chaque sac coûte 240 € et part sous 5 jours.
+- ✅ Cuir à tannage végétal, cousu main à Lyon.<br>240 €, expédié sous 5 jours.
+- Same facts, on a product card.
+- ❌ Large heading: « 240 € ». Small line below: « Cuir à tannage végétal, cousu main à Lyon ».
+- ✅ Large heading: « Cuir à tannage végétal, cousu main à Lyon ». Smaller line below: « 240 € · Expédié sous 5 jours ».
+
+Price can lead when it is itself the reason to look: a real dated offer, a like-for-like comparison or a verified price that makes the offer accessible. Example, with the offer and date confirmed: « 19 € jusqu’au 12 juin. Toutes les séances du samedi comprises. »
+
+Watch for « coûte », « coût », « seulement », « pas cher » and « prix cassé » (or “costs”, “cost”, “only”, “cheap” and “slashed price”) when they turn the price into a burden or cheapen the offer. This is not a banned list: an actual cost comparison can need the word “cost”. Keep « seulement » or “only” as a price qualifier only if the comparison is substantiated right beside it.
 
 **Use it when** you ask for money. **Not when** the comparison is not true.
 
