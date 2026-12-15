@@ -55,3 +55,44 @@ List the doubts (price, time, risk, "I can do it myself") and answer each where 
 - ✅ "Never cooked? The first box has three-step recipes."
 
 **Use it when** the reader hesitates. **Not when** you would raise a doubt they never had.
+
+## Plan a long piece
+<!-- aliases: texte long; article long; découper un article; plan de rédaction; plan détaillé; planifier un guide; rythme de lecture; long-form writing; section map -->
+A section earns its place by answering the next question on the way to the ending.
+
+Fictional 1,000-word guide. The reader needs to design a comparison. Use PAS to move from a crack through the cost of guessing to a test. The firing log suggests a hypothesis. It cannot establish the cause.
+
+| Heading | Reader question | Job | Evidence or scene | Words | Media | Exit line |
+|---|---|---|---|---|---|---|
+| Two bowls, one crack | Which bowl cracked? | Recognise | Photo of a cracked rim | 150 | Rim photo at opening (“Only one rim cracked”) | Both bowls came from the same kiln. |
+| The labels differ | What differed? | Prove | Firing log and glaze labels | 300 | None | Only the cracked bowl had the new glaze. |
+| What the log leaves out | What else could explain it? | Deepen | Missing thickness measurements | 250 | None | How could we isolate the glaze? |
+| Change one glaze at a time | How do I compare glazes? | Turn | Matched tile experiment | 200 | Labelled tile diagram | There’s one thing to do before dipping. |
+| Mark the pair | Where do I start? | Land | Labelling step | 100 | None | Label the tiles before you dip them. |
+
+Pacing cues for this draft only: reveal the labels near word 300, expose the missing measurement near 600, then close the labelling question near 900. The diagram beside the test uses the proposed setup. Its caption reads “Same clay and thickness, different glazes.” It illustrates a procedure without predicting a result.
+
+- ❌ A guide with headings “Background”, “Overview”, “More details”.
+- ✅ “Two bowls, one crack”, “What the log leaves out”, “Change one glaze at a time”.
+- ❌ A sales page repeats the promise through the middle.
+- ✅ Follow the promise with a worked example, answer the remaining objection and end with the next step.
+
+**Use it when** a sustained argument needs several passages. **Not when** a brief reply or a local correction is enough.
+
+## Media that earns its place
+<!-- aliases: visuel dans un article; schéma explicatif; graphique sourcé; illustration utile; vidéo de démonstration; chart placement; diagram placement -->
+Choose the medium that resolves a particular doubt at the point where it arises.
+
+| Reader needs to see | Candidate | Evidence needed |
+|---|---|---|
+| A detail or contrast | Close-up or matched images | Original assets and comparable conditions |
+| How parts connect | Annotated diagram | Verified sequence, labels and relationships |
+| A difference in scale | Chart | Source values, dates, units and denominators |
+| A movement | Short clip | Observable gesture, viewpoint and sequence |
+
+- ❌ A photograph of a smiling team above a repair guide.
+- ✅ Beside the fitting step, mark the notch in the supplied photograph. Caption it “The notch faces the hinge.”
+- ❌ A rising curve backed by a single month's figures.
+- ✅ State that month's figure in one line and omit the trend.
+
+**Use it when** seeing the detail helps more than another sentence. **Not when** the medium is decorative, unavailable on the channel or redundant.

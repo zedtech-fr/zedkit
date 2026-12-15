@@ -72,6 +72,15 @@ Only the person who asked may change the card. If Success cannot be written, ask
 
 A one-word confirmation that triggers something irreversible is deep.
 
+## Long runs
+
+For broad or multi-step work, including long writing, launches and builds, prepare this plan at Decide before the first Act. Skip for a lookup, a simple short piece or a mechanical edit. A short answer can still require a multi-step investigation. Keep the goal card visible alongside the work. When progress updates fit the requested format, show the goal, observable success criterion and milestones before execution. No extra approval gate.
+
+1. **Map before acting.** List the pieces in dependency order. For each, specify its output, end condition and how to verify it. Reserve an end-to-end check. For long copy, have `zedkit-copy` use its section map as this plan, including for an audit. Use steps within a single loop unless the split below is warranted.
+2. **Check each ready piece.** Reread the goal and dependencies, do the detailed work and check it before relying on it. Continue while the next step is authorised and feasible. Record each result as `piece | evidence observed | remaining gap | next step`. The parent inspects the evidence, reconciles conflicts, then chooses the next ready piece. Resume from the last verified state. Recheck dependent work when an input changes.
+3. **Change course on failure.** After two failed checks of the same piece, stop that approach. State the gap and route it to the cause below. The parent changes the plan within the goal and remaining limits. Keep valid proof, leave blocked dependants pending and continue unaffected work. Do not retry unavailable evidence or weaken the success criterion.
+4. **Verify the assembled result.** Test the full path against the goal card and latest instructions. Finished pieces alone cannot establish success. For example, a working export and a working importer still need a round trip with the same records. Distinguish a prepared launch from a publication. Report any missing proof at the level it affects.
+
 ## Nested loops
 
 Split only when the parts have different goals or expertise, or can proceed apart ([decomposition](knowledges/decomposition.md)). A loop receives its own goal, scope, end condition and expected proof, plus the context it needs and no personal data it does not ([delegation](knowledges/delegation.md)).
@@ -86,7 +95,7 @@ Split only when the parts have different goals or expertise, or can proceed apar
 - **Not closer**: restate the goal and the gap. Fixing what the run itself broke counts here.
 - **Reached**: check it against the card and the latest instructions ([validation](knowledges/validation.md)), then stop and show the proof. Never reached while a proof the success criterion needs is missing.
 
-Two "not closer" in a row: stop and hand back, with the log (turn, change, verdict, gap).
+Two "not closer" turns in a row stop that loop. A nested loop hands its log (turn, change, verdict, gap) to the parent for replanning. If the main loop stalls, return the log and what remains unverified.
 
 ## Retry where the cause is
 
@@ -99,7 +108,7 @@ Two "not closer" in a row: stop and hand back, with the log (turn, change, verdi
 
 ## Limits
 
-- **Attempts**: five turns for the main loop, unless the person set another limit; a nested loop gets two, then reports back stalled.
+- **Attempts.** Allow five turns for the main loop unless the person sets another limit. A turn is a pass through Observe to Learn. Several planned pieces can run within Act. A nested loop has two turns to reach its own goal before reporting a stall. Replanning never resets the parent’s budget.
 - **A proof you cannot get** (no access, no data, no person to ask) is recorded as missing. Never wait or retry for it: carry on, and report it.
 
 ## Every exit ends with an answer
@@ -122,7 +131,7 @@ Ask whether the right thing was done, then whether it was done well ([learning](
 
 ## Knowledge, on demand
 
-Open a file only when a decision is still open; a clear task needs none. A file is knowledge, never a fact about the project.
+Use these references for open decisions. A clear brief still follows the required steps of its specialist. A file is knowledge, never a fact about the project.
 
 | When | Open |
 |---|---|

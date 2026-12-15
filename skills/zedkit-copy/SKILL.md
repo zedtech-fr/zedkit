@@ -1,6 +1,6 @@
 ---
 name: zedkit-copy
-description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, pages, articles, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself. When the request is open-ended (a link alone, "make it better" with no reader or purpose, or work that spans several kinds of tasks), the entry point zedkit-oodal settles the intent first; used alone, this skill asks at most one question, and only when the answer would change the text.
+description: Write, rewrite and review anything that will be read - by a person, an AI agent, a search engine or a machine. Titles, openings, ads, emails, sales pages, articles, guides, instructions, commit messages, in English or French. Use for any request to write or improve a text, including "just the title" or "write the commit message". Not for writing or fixing code itself. When the request is open-ended (a link alone, "make it better" with no reader or purpose, or work that spans several kinds of tasks), the entry point zedkit-oodal settles the intent first; used alone, this skill asks at most one question, and only when the answer would change the text.
 ---
 
 # Copy
@@ -24,6 +24,20 @@ A typo or a plain correction needs no card: fix it. Say what changed only if ask
 **An unclear request.** Ask only if two plausible answers would change the text (who reads it, where, to do what) and nothing in the exchange or the project settles it. Then ask that one question and wait: it is the whole answer. Otherwise write, and name the reader you assumed. A correction, a title or "send only the email" with enough to do it needs no question and no report: give the text. "Set up my voice" with no sample asks for one representative text; never invent a voice. With no one to ask, state the assumption. The entry point, zedkit-oodal, applies the same test to open-ended jobs; do not send the request back to it, ask the question yourself.
 
 At every depth, never: an invented number, client, story or testimonial; a fake deadline, stock or "was" price; pre-ticked or bundled consent; a guilt button; a fake "Re:" or fake personalisation; fear aimed at a vulnerable reader; a figure from simulated readers shown as real. Test: would the person accept the technique if you explained it to them? The reasons, what to do instead and the legal floor are in [limits](knowledges/references/limits.md).
+
+## Long writing and audits
+
+Before drafting, rewriting or auditing a whole article, sales page, guide or long email, or any piece expected to exceed roughly 600 words, open [Plan a long piece](knowledges/techniques/structure.md#plan-a-long-piece) and [Media that earns its place](knowledges/techniques/structure.md#media-that-earns-its-place). No outline request is needed. A brief audit of a long article still checks its structure. Keep explicitly short pieces, short summaries, isolated headings and mechanical corrections light even with a long source. Respect an explicit quick pass.
+
+**Before drafting.** Start with the reader and §2 where applicable. Extend the same passage map in working notes. Choose [one frame](knowledges/techniques/structure.md#pick-a-frame) and record why it leads to the reader's intended action. Write the closing line or takeaway now. For each section record its heading, reader question, job (recognise, prove, deepen, turn or land), sourced evidence or scene, word budget, media choice and actual exit line. The final exit is the ending. Tag claims as in §4 and keep assumptions out of published facts. Check budgets against the requested length. Merge or cut sections with no distinct job.
+
+Plan a change of pace roughly every 250–400 words. Use evidence, a scene, a turn, a short payoff or the answer to an [open question](knowledges/techniques/hold.md#open-loop) before raising the next. These intervals guide editing. Never pad a passage or invent evidence to hit one. Read the [headings alone](knowledges/techniques/hold.md#subheads-that-tell) for the argument.
+
+**Media.** Plan media with each section before drafting. Choose none when prose suffices. Otherwise record the claim, source, placement beside the claim, caption in reader language and accessible alternative. Produce the requested visual if possible and verify it against the source. Otherwise label a production brief with the format, layout or shot sequence, labels, source assets and exact data (units, dates and denominators where relevant). Name missing inputs. Never invent values, depict an illustration as evidence or claim an unmade asset is complete.
+
+**Draft and check.** Write one section at a time against the map. Read its exit into the next opening. Then check the whole against the frame, action, length and promised ending. Check each section against its job, evidence, rhythm and media. Repair gaps and reread the joins and ending. Keep the map out of final-only copy.
+
+**Audit.** Reconstruct the map from the original. Where the structure is unclear, identify the first broken handoff. Show where the through-line disappears, headings fail to advance it, the middle repeats, a visual distracts or a promise remains open. Cite the passage, consequence and smallest useful fix. Do not infer the author's process from the absence of an outline. Preserve effective sections. For eligible audits, run the simulated panel on the original before proposing changes. Use raw counts and name unverified effects. Stop at findings unless a rewrite was requested.
 
 ## 1. Who reads
 
