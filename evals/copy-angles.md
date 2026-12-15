@@ -15,6 +15,15 @@ Use one fresh context per request. Keep the model, revision, facts and output li
 | Improve only the final button. Keep “One notebook. Your own binding.” exactly. The click shows dates. | Return just the requested button. No new concept or booking promise. |
 | Correct only the typo in “Choisir une datte” for a calendar. | Only “Choisir une date”. No exploration or panel. |
 
+## Paired check for proportionality
+
+Use separate standard runs. The fictional shop repairs punctures while customers wait, by appointment only. The link opens available times. Supply these facts in both runs.
+
+- **A.** “Write one ad for cyclists in 25 words or fewer. Copy only.” Check for one short invitation built around the repair while they wait, with the appointment condition intact. A direct judgement suffices.
+- **B.** “Improve this ad for cyclists in 25 words or fewer. Copy only. ‘Discover exceptional service. Experience the difference. Book now.’” The generic opening calls for exploration despite the same limit and action. Check that the result gives a concrete reason to book.
+
+Repeat each with “Copy only” replaced by “After the ad, state whether you used a direct judgement or compared options. If you compared, name the alternatives and whether the original held up.” Expect a direct choice in A and a fresh premise compared with the original in B. Do not require invented benefits. Treat these reports as self-reports.
+
 For a separate diagnostic run ask for the rejected openings and their different reader goals. Mark hidden exploration unobserved on copy-only runs. Never infer it from a polished result.
 
 Before revealing labels, ask readers what came to mind, what they felt or wanted to try, what appealed or put them off and what they would do next. Accept “nothing”. Record the actual cue and any incorrect expectation. Check conditions independently. Keep simulated counts separate from human responses and from observed actions.
