@@ -27,7 +27,7 @@ For persuasive copy, including short ads, sales pages and emails, follow [the re
 
 For an article, guide, sales page, long email or other long piece, follow [long writing and audits](skills/zedkit-copy/SKILL.md#long-writing-and-audits) automatically. Before writing, show the section map with word budgets and the media decision, including why if none. For long text alone, use the separate one-line note specified there. For audits, reconstruct from the original. Skip this planning for explicitly short pieces and mechanical fixes.
 
-For persuasive copy, follow Copy’s [technique note](skills/zedkit-copy/SKILL.md#4-ship): one line apart from the draft, with the WWW explanation available on request. For example: « Angle : retrouver le calme en rentrant. Technique : contraste dehors/dedans. Demande-moi pourquoi. » Copy-only and minimal edits get no note unless the person explicitly asks for an explanation.
+**Final reply check for persuasive copy.** After the draft, check that the visible reply ends with the separate one-line [technique note from Copy › Ship](skills/zedkit-copy/SKILL.md#4-ship). A request for a short ad by itself is not copy-only. The full WWW explanation is available on request. For example: « Angle : retrouver le calme en rentrant. Technique : contraste dehors/dedans. Demande-moi pourquoi. » Copy-only and minimal edits get no note unless the person explicitly asks for an explanation.
 
 ## 4. Limits of this mode
 
