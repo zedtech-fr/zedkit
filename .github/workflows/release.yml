@@ -1,28 +1,35 @@
-name: release
-# Push a tag such as v0.2.0 (the same number as the VERSION file). The workflow tests, builds the packages and
-# publishes on a GitHub Release: the three ZIP files, one <package>.sha256 for each, and SHA256SUMS for all.
-# The install page is built with them (dist/site) and is not published: putting it online is a manual step.
-# It needs no secret: the token of the run is enough.
+name: Publish ZedKit v0.5.2
 on:
   push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    branches: [publish/v0.5.2]
 permissions:
   contents: write
 jobs:
   release:
+    if: github.repository == 'zedtech-fr/zedkit' && github.event.created
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 5c4887ba8c7525a34e31aa2669d5b50329539484
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: The tag is the version
-        run: test "${GITHUB_REF_NAME}" = "v$(cat VERSION)"
+      - run: test "$(cat VERSION)" = 0.5.2 && test "$(git rev-parse HEAD)" = 5c4887ba8c7525a34e31aa2669d5b50329539484
       - run: npm ci
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - name: Verify archives
+        run: |
+          cd dist
+          test "$(ls *.zip | wc -l)" = 3
+          sha256sum -c SHA256SUMS
+          for archive in *.zip; do unzip -tq "$archive"; done
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 dist/SHA256SUMS --title "ZedKit $GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: |
+          test "$(gh api repos/zedtech-fr/zedkit/commits/main --jq .sha)" = 5c4887ba8c7525a34e31aa2669d5b50329539484
+          gh release create v0.5.2 dist/*.zip dist/*.sha256 dist/SHA256SUMS --target 5c4887ba8c7525a34e31aa2669d5b50329539484 --title "ZedKit v0.5.2" --generate-notes
