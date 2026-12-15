@@ -1,12 +1,17 @@
 # AI tells
 
-Patterns that make a text read as machine-written. Each one costs the reader's trust and carries no fact. All examples are fictional.
+Patterns that make a text read as machine-written. Each one costs the reader's trust and carries no fact. All examples are fictional. In the pairs under The tells, each After assumes its details were supplied by the writer.
 
 ## The human pass
 <!-- aliases: ai slop; humanize; humanizer; stop slop; sounds like AI; AI writing tics; tics d'écriture; sonne comme une IA; humaniser un texte -->
 It runs from [Ship](../../SKILL.md#4-ship): it removes the tells below and touches nothing else.
 
 **The rule.** A word is a tell when it carries no fact. Ask what it proves: cut it, or show the proof beside it. "Seamless" followed by "import your list in one file" can stay. This is not a list of banned words to delete on sight.
+
+**Replace, never invent.** A cut leaves a hole: fill it with a true detail from the facts you have, such as a gesture, a material, a duration, a place or a condition. If no fact carries the line, cut it and say in one line, apart from the text, which detail is missing. A flagged gap gives the writer something to supply; a neutral sentence gives nothing.
+
+- Facts given: vegetable-tanned calf leather, sewn by hand in Lyon, 240 €, ships in 5 days. Before: Unique craftsmanship for exceptional bags. 240 €, ships in 5 days. After: Vegetable-tanned leather, sewn by hand in Lyon. 240 €, ships in 5 days.
+- Facts given: 240 €, ships in 5 days, nothing else. Same before. After: Each bag costs 240 € and ships in 5 days. Apart from the text: "Missing: what the bag is made of or who makes it. One detail would replace the line I cut." Not: "We make bags."
 
 **The test.** Read the line aloud. Would a person say it to one other person? If not, rewrite that line, and only that line.
 
