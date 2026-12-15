@@ -13,6 +13,8 @@ description: The entry point of ZedKit. Start here when someone calls ZedKit by 
 
 For a new ad, product page, dashboard or journey review, pass the decision to the owner below even if the answer fits on one line. Have `zedkit-copy` apply its reader step before writing or evaluating the words. For an interface, `zedkit-ux` checks the task first. Carry the reader's question and the available evidence across screens. Check whether they actually affected the result. Keep this internal unless asked. Skip for mechanical fixes and lookups.
 
+For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows. Preserve explicit edit limits and audit-only scope.
+
 ## Intake: is the intent clear?
 
 Read the message and what came with it: this exchange, a link, a file, the project. Then one of these ([intake](knowledges/intake.md)):
