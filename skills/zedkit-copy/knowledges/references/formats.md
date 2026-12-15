@@ -22,3 +22,5 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 - **Offer page**: the reader's questions, in order (see [structure](../techniques/structure.md)).
 - **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.
 - **Article**: one idea, three first lines, subheads that tell the story, takeaway and one action.
+
+For articles, guides, sales pages and long emails, use the [section map](../techniques/structure.md#plan-a-long-piece) and [media choices](../techniques/structure.md#media-that-earns-its-place). Keep explicitly short pieces brief.

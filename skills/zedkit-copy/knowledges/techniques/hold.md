@@ -1,7 +1,7 @@
 # Hold: keep them reading
 
 ## Open loop
-<!-- aliases: boucle ouverte; suspense; garder l'attention; retenir le lecteur -->
+<!-- aliases: boucle ouverte; suspense; garder l'attention; retenir le lecteur; milieu qui s'essouffle; relance d'intérêt -->
 Raise a question, answer it later.
 
 - ❌ Here are three fixes.
