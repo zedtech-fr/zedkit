@@ -255,7 +255,7 @@
    "en": "how to present my prices without scaring people off",
    "also": "price shown next to the value",
    "targets": [
-    "zedkit-copy:knowledges/techniques/offer.md#value-beside-price",
+    "zedkit-copy:knowledges/techniques/offer.md#value-before-price",
     "zedkit-copy:knowledges/techniques/offer.md#clear-levels",
     "zedkit-copy:knowledges/techniques/persuade.md#anchor"
    ]

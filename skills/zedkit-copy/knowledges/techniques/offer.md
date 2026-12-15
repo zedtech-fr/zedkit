@@ -1,6 +1,6 @@
 # Offer: price, risk, reason to act
 
-## Value beside price
+## Value before price
 <!-- aliases: afficher le prix; justifier le prix; grille de prix; coûte; price framing; value above price -->
 Show what the price buys first: a gesture, material, duration, result or proof from the facts you have. Put the price under that value, as a plain fact, not as what the product costs the reader. On a page, give the value more space and a larger type size; put the price below it, smaller but still easy to read. In prose, lead with value even when there is no layout to change.
 
@@ -11,9 +11,12 @@ Show what the price buys first: a gesture, material, duration, result or proof f
 - ❌ Large heading: « 240 € ». Small line below: « Cuir à tannage végétal, cousu main à Lyon ».
 - ✅ Large heading: « Cuir à tannage végétal, cousu main à Lyon ». Smaller line below: « 240 € · Expédié sous 5 jours ».
 
+- One-off, with the scope supplied: A visit, a drawing of your kitchen and the list of parts. 120 €, once.
+- Subscription, with the terms supplied: All classes included. Stop whenever you want. 30 € a month.
+
 Price can lead when it is itself the reason to look: a real dated offer, a like-for-like comparison or a verified price that makes the offer accessible. Example, with the offer and date confirmed: « 19 € jusqu’au 12 juin. Toutes les séances du samedi comprises. »
 
-Watch for « coûte », « coût », « seulement », « pas cher » and « prix cassé » (or “costs”, “cost”, “only”, “cheap” and “slashed price”) when they turn the price into a burden or cheapen the offer. This is not a banned list: an actual cost comparison can need the word “cost”. Keep « seulement » or “only” as a price qualifier only if the comparison is substantiated right beside it.
+Watch for « coûte », « coût », « seulement », « pas cher » and « prix cassé » (or “costs”, “cost”, “only”, “cheap” and “slashed price”) when they turn the price into a burden or cheapen the offer. The problem or inaction can cost the reader a documented amount ([loss framing](persuade.md#loss-framing)); state the product’s own price plainly rather than saying it “costs” them. Keep « seulement » or “only” as a price qualifier only if the comparison is substantiated right beside it.
 
 **Use it when** you ask for money. **Not when** the comparison is not true.
 
