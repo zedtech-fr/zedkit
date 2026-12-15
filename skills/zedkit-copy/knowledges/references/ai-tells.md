@@ -11,7 +11,9 @@ It runs from [Ship](../../SKILL.md#4-ship): it removes the tells below and touch
 **Replace, never invent.** A cut leaves a hole: fill it with a true detail from the facts you have, such as a gesture, a material, a duration, a place or a condition. If no fact carries the line, cut it and say in one line, apart from the text, which detail is missing. A flagged gap gives the writer something to supply; a neutral sentence gives nothing.
 
 - Facts given: vegetable-tanned calf leather, sewn by hand in Lyon, 240 €, ships in 5 days. Before: Unique craftsmanship for exceptional bags. 240 €, ships in 5 days. After: Vegetable-tanned leather, sewn by hand in Lyon. 240 €, ships in 5 days.
-- Facts given: 240 €, ships in 5 days, nothing else. Same before. After: Each bag costs 240 € and ships in 5 days. Apart from the text: "Missing: what the bag is made of or who makes it. One detail would replace the line I cut." Not: "We make bags."
+- Facts given: 240 €, ships in 5 days, nothing else. Same before. After: 240 €, ships in 5 days. Apart from the text: "Missing: what the bag is made of or who makes it. One detail would replace the line I cut." Not: "We make bags."
+
+For « coûte » or “costs” in an offer, see [Value beside price](../techniques/offer.md#value-beside-price).
 
 **The test.** Read the line aloud. Would a person say it to one other person? If not, rewrite that line, and only that line.
 
