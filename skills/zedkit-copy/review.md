@@ -41,4 +41,4 @@ node <skill folder>/scripts/ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
 - [ ] The title's promise is kept by the text.
 - [ ] One action.
 - [ ] Nothing in [limits](knowledges/references/limits.md) is crossed.
-- [ ] Standard and deep: `node <skill folder>/scripts/measure.mjs draft.md` (see [basics](knowledges/techniques/basics.md)). A count is a warning light, not a judge.
+- [ ] Check [word budgets](SKILL.md#word-budgets) after edits, manually if necessary. At standard and deep depth use [readability measures](knowledges/techniques/basics.md) as guidance when available.

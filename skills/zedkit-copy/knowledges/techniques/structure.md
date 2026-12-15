@@ -64,13 +64,21 @@ Fictional 1,000-word guide. The reader needs to design a comparison. Use PAS to 
 
 | Heading | Reader question | Job | Evidence or scene | Words | Media | Exit line |
 |---|---|---|---|---|---|---|
-| Two bowls, one crack | Which bowl cracked? | Recognise | Photo of a cracked rim | 150 | Rim photo at opening (“Only one rim cracked”) | Both bowls came from the same kiln. |
+| Two bowls, one crack | Which bowl cracked? | Recognise | Photo of a cracked rim | 150 | Rim photo at opening (“Look at the lip”) | Both bowls came from the same kiln. |
 | The labels differ | What differed? | Prove | Firing log and glaze labels | 300 | None | Only the cracked bowl had the new glaze. |
 | What the log leaves out | What else could explain it? | Deepen | Missing thickness measurements | 250 | None | How could we isolate the glaze? |
 | Change one glaze at a time | How do I compare glazes? | Turn | Matched tile experiment | 200 | Labelled tile diagram | There’s one thing to do before dipping. |
 | Mark the pair | Where do I start? | Land | Labelling step | 100 | None | Label the tiles before you dip them. |
 
-Pacing cues for this draft only: reveal the labels near word 300, expose the missing measurement near 600, then close the labelling question near 900. The diagram beside the test uses the proposed setup. Its caption reads “Same clay and thickness, different glazes.” It illustrates a procedure without predicting a result.
+Pacing cues for this draft only: reveal the labels near word 300, expose the missing measurement near 600, then close the labelling question near 920.
+
+The fictional guide uses two visuals.
+
+- The opening photo locates the crack. Alt text “A hairline crack runs down from the rim.” The log and labels identify the glaze.
+- Diagram brief beside the test, based on the proposed setup. Draw two matching tiles side by side, labelled “old glaze” and “new glaze”. Caption “Same clay and thickness, different glazes.” Alt text “Two identical test tiles differ only in which glaze is applied.” Leave results blank.
+- For a text-only edition, omit both visuals because the location and the single variable each fit in one sentence.
+
+Example manual check for the same budgets. The opening ran to 170 words and the test to 180. The total still came to 1,000. Cut the repeated setup and restore the missing comparison steps. After recounting, the five sections have 150, 300, 250, 200 and 100 words respectively.
 
 - ❌ A guide with headings “Background”, “Overview”, “More details”.
 - ✅ “Two bowls, one crack”, “What the log leaves out”, “Change one glaze at a time”.
