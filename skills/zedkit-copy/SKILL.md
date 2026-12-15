@@ -152,10 +152,13 @@ To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledge
 
 **Read persuasive copy cold before delivery.** Cover the brief. What comes to mind, if anything? What do you feel or suddenly want to try? Which exact words did that? What would they want to do next, and why? A vivid picture of the product alone can still leave the reader outside it. A problem needs a credible way forward. A direct answer can win when certainty is the goal. Read aloud for language a person would actually use. If a competitor could swap in its name unchanged, look for a more specific cue.
 
+**Human pass.** Before delivering persuasive copy or long-form, hunt the [AI tells](knowledges/references/ai-tells.md): inflated significance, buzzwords, padded triplets, reflex "not just X", "serves as", decorative punctuation, summary endings, uniform rhythm, French filler. A word is a tell when it carries no fact: cut it or prove it. Facts, numbers, conditions, the angle and a supplied voice never move. Skip the pass for a correction-only, minimal-edit or copy-only request; there, fix what was asked and nothing else.
+
 When free to rewrite, if all options feel interchangeable or none serves the goal, reject the set. Try a different premise once within scope, then check facts, action and length again. If evidence runs out, give the strongest honest version and flag the gap where allowed. Never force a scene or a winner. Respect review limits and copy-only output.
 
 | Need | Open |
 |---|---|
+| text that reads as machine-written | [AI tells](knowledges/references/ai-tells.md): the tells, before and after, what never moves |
 | standard audit panel, deep persona review, real people and results | [review.md](review.md); the sizes and moments are in [panels](knowledges/references/panels.md) |
 
 At standard and deep depth, measure reader-facing text with `node <skill folder>/scripts/measure.mjs draft.md` when available. Apply [word budgets](#word-budgets) even without scripts. For human copy, follow [review.md](review.md#persona-review) at deep depth and for standard audits or reviews that ask an unfamiliar reader to act (click an ad, reply to a cold email, book or buy). Run it before proposing changes, including when a rewrite follows. Standard drafting alone needs no panel. Respect explicit opt-outs. Report only completed simulations and keep the requested output format.

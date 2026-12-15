@@ -18,7 +18,7 @@ ZedKit is years of notes, Post-its and checklists that were lying around everywh
 It will find a few fundamentals of user psychology, UX and copywriting there. Enough to cut down this kind of mistake, hard to see in the heat of the work.
 
 <!-- zedkit:inventory:start -->
-5 skills · 47 knowledge files · 138 practical cards · 554 examples and counterexamples · 5 small scripts
+5 skills · 48 knowledge files · 138 practical cards · 554 examples and counterexamples · 5 small scripts
 <!-- zedkit:inventory:end -->
 
 For shop owners, freelancers and developers who work with AI.\
