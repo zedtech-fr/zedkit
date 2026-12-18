@@ -15,12 +15,12 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 ## Shapes
 <!-- aliases: cold email; prospecting; email froid; prospection; landing page -->
 
-- **Ad**: hook, then what, where, one fact, one action. Do not repeat what the image shows.
+- **Ad**: one [visible reason to care](../techniques/hook.md#preview-zone), a detail that supports it and one action. Let the destination carry optional specs. Keep terms that affect the click visible.
 - **Cold email**: specific subject, relevant observation or problem, something useful to offer, [one easy reply](../techniques/act.md#easy-to-answer). Keep sender and opt-out clear. Aim for plain text under 100 words.
 - **Follow-ups**: answer the question they raised or bring one useful fact. Stop on refusal.
-- **Landing page**: default to the entry promise, proof, three steps and one repeated action. Use fewer steps if the process is simpler.
+- **Landing page**: entry promise, proof, how it works and one action repeated where useful.
 - **Sales or offer page**: [order the questions](../techniques/sales-pages.md#start-with-the-decision) around what the reader still needs to decide.
-- **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.
+- **Checkout**: what you receive, total and terms, needed fields and the exact payment action.
 - **Article**: one idea, three first lines, subheads that tell the story, takeaway and one action.
 
 ## Breathing by channel

@@ -77,14 +77,14 @@ End on the point in one or two lines, recalling a detail from the opening.
 
 ## Postscript
 <!-- aliases: post-scriptum; PS; après la signature -->
-After the signature, one reason: a gift, a true date, the guarantee.
+Reserve a postscript for a useful aside the reader can safely miss.
 
 - ❌ PS: as I said above, contact us.
 - ✅ PS: the checklist is yours even if you never write back.
 - ❌ PS: do not forget to reply.
-- ✅ PS: the offer holds until the 30th, when the oven is serviced.
+- ✅ PS: The printable recipe fits on one page.
 
-**Use it when** you write an email or a letter. **Not when** it repeats the message.
+**Use it when** the aside helps independently. **Not when** it repeats the message or holds the only mention of a material term.
 
 ## Invite their story
 <!-- aliases: inviter à répondre; commentaires des lecteurs; demander leur histoire; faire réagir -->

@@ -33,7 +33,7 @@ A one-word confirmation button can trigger something irreversible: that is deep.
 4. When it is done, can they close the product calmly? If the task repeats, what event in their life justifies coming back?
 5. What must we observe to accept the journey, and what observation would prove us wrong?
 
-For standard and deep designs and audits, identify the decision most likely to change the outcome. When motivation, trust or uncertainty could change the order of information or the next action, use the routes below before deciding the flow. At each step that asks for a decision, name the doubt likely at that moment and the verified fact that answers it; show conditions that change the decision before the commitment; prefer removing a step to adding reassuring copy. Reuse this context for the later wording pass. Keep the current design if there is no evidence for a useful change. Skip this detour for purely mechanical fixes.
+For standard and deep work, start with the decision most likely to change the outcome. Use the routes below if motivation, trust or uncertainty could change the flow. Compare **what looks required** with **what actually blocks progress**. Try skipping optional inputs through to the first result. Report untested paths as such. Show decisive conditions before commitment. Resolve the likely doubt with a verified fact or remove the cause. Reuse this context for wording. Skip mechanical fixes.
 
 ## Method
 
@@ -64,7 +64,7 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 
 | When | Open | Look for |
 |---|---|---|
-| the first screen, an empty state | [start](knowledges/techniques/start.md) | what to show first, examples, what is already done |
+| first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, what can wait |
 | where they are in a process | [progress](knowledges/techniques/progress.md) | milestones, what just happened, scores |
 | defaults, suggestions, choices, exits | [control](knowledges/techniques/control.md) | suggestion against confirmation, reversible defaults |
 | an error, leaving, coming back, a repeat | [recover](knowledges/techniques/recover.md) | safe repeats, stopping cleanly, a reason to return |
