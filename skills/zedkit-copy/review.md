@@ -40,7 +40,7 @@ node <skill folder>/scripts/ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
 <!-- aliases: avant de publier; dernière vérification; prêt à publier -->
 
 - [ ] Every number, name, delay and result comes from the facts given; otherwise mark `[to confirm]`.
-- [ ] The title's promise is kept by the text.
-- [ ] One action.
+- [ ] The text delivers on the title. In a scene, the right person does each part.
+- [ ] One clear action when needed. The next step and any remaining work match the promise. Flag unverified paths.
 - [ ] Nothing in [limits](knowledges/references/limits.md) is crossed.
 - [ ] Check [word budgets](SKILL.md#word-budgets) after edits, manually if necessary. At standard and deep depth use [readability measures](knowledges/techniques/basics.md) as guidance when available.

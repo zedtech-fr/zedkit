@@ -26,10 +26,10 @@ Put the action in the link text, inside a sentence that leaves a choice.
 <!-- aliases: rassurer; lever les craintes; garantie; rassurance -->
 Before asking, answer: what if I am wrong, will it take long, what happens next? Which one, and where: [reassurance for this click](#reassurance-for-this-click).
 
-- ❌ Sign up now.
-- ✅ Two fields, no card. You see your first report right away.
-- ❌ Enter your card to continue.
-- ✅ Nothing is charged today. Cancel from your account.
+- ❌ "Your report is ready." Only the sample opens on signup. Personal reports require an import.
+- ✅ "Explore the sample report now. Import your file when you want to see your figures."
+- ❌ "Enter your card to continue." A seven-day trial renews automatically at £9 a month. Account settings allow cancellation.
+- ✅ "Nothing charged today. After seven days, £9 a month until you cancel in your account."
 
 **Use it when** the step feels risky. **Not when** it costs nothing and they know it.
 

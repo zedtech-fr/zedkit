@@ -22,7 +22,22 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - name: Publish
+      - name: Publish or verify existing release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 dist/SHA256SUMS --title "ZedKit $GITHUB_REF_NAME" --generate-notes --verify-tag
+        shell: bash
+        run: |
+          tag="$GITHUB_REF_NAME"
+          files=(dist/*.zip dist/*.sha256 dist/SHA256SUMS)
+          # Publishing in the web UI can create the tag and start this job.
+          if metadata=$(gh release view "$tag" --json isDraft,isPrerelease); then
+            jq -e '.isDraft == false and .isPrerelease == false' <<< "$metadata"
+            published=$(mktemp -d)
+            gh release download "$tag" --dir "$published"
+            for file in "${files[@]}"; do
+              cmp "$file" "$published/${file##*/}"
+            done
+            echo "Published assets match the build for $tag."
+          else
+            gh release create "$tag" "${files[@]}" --title "ZedKit $tag" --generate-notes --verify-tag
+          fi
