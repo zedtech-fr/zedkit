@@ -68,15 +68,15 @@ Choose one cue for the memory: a familiar situation (*vous savez ce que c’est*
 *Evidence: self-referencing, [Burnkrant and Unnava (1995)](https://econpapers.repec.org/RePEc:oup:jconrs:v:22:y:1995:i:1:p:17-26), [Escalas (2007)](https://doi.org/10.1086/510216). What follows must hold up.*
 
 ## Picture the after
-<!-- aliases: imaginer l'après; projection; scène après l'achat; avant et après; futur désiré -->
-Describe the next moment as if the step were taken.
+<!-- aliases: imaginer l'après; projection; scène après l'achat; avant et après; futur désiré; client héros; donner le premier rôle au client; customer as hero; reader agency -->
+Find the first ordinary moment the reader can take the lead, even when someone else handles the work.
 
-- ❌ Improve your shop's results.
-- ✅ Monday, 8 a.m. The weekend orders are all paid.
-- ❌ Learn to cook better.
-- ✅ Thursday, friends at the table, and you are sitting with them.
+- ❌ A caterer delivers dinner ready to serve. "You dream of being the perfect host."
+- ✅ "Two words for the group chat. 'My place.' We deliver dinner ready to serve."
+- ❌ A class lets each student count in the band and rehearse a verse twice. "Become a fearless performer in one night."
+- ✅ "Count the band in. Play the first verse together. Want another go? Take it from the top."
 
-**Use it when** the reader is weighing the change. **Not when** the picture shows the effort, or a result you cannot deliver.
+**Use it when** a choice, gesture or possible line of dialogue makes the change tangible. **Not when** it assigns the provider's work to the reader, passes invention off as testimony or promises an outcome beyond the facts.
 
 *Evidence: [Elder and Krishna (2012)](https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/661531), mental simulation raises intent; it backfires on unpleasant use.*
 

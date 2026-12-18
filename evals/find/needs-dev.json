@@ -1,5 +1,5 @@
 {
- "note": "Development families, separate from the tune and held families of needs.json. D01–D32 predate changes to French handling. D33–D37 exercise sales page guidance. D38–D41 cover the next decision. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
+ "note": "Development families, separate from the tune and held families of needs.json. D01–D32 predate changes to French handling. D33–D37 exercise sales page guidance. D38–D41 cover the next decision. D42–D43 cover reader agency and access. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
  "families": [
   {
    "family": "D01",
@@ -468,6 +468,28 @@
    "also": "reduce perceived effort in a signup form",
    "targets": [
     "zedkit-ux:knowledges/techniques/start.md#ask-when-it-is-needed"
+   ]
+  },
+  {
+   "family": "D42",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment donner le premier rôle au client quand on fait tout pour lui ?",
+   "en": "How do I make the customer the hero when we handle everything?",
+   "also": "show reader agency in a future scene",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/imagine.md#picture-the-after"
+   ]
+  },
+  {
+   "family": "D43",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Le bouton promet un accès immédiat mais il reste deux étapes après inscription",
+   "en": "The signup button promises instant access but there is more setup",
+   "also": "show remaining steps before the first usable result",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/progress.md#first-usable-result"
    ]
   }
  ]

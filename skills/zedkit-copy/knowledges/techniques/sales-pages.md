@@ -66,11 +66,11 @@ Resolve the [open question](hold.md#open-loop) with a concrete detail that gives
 
 ## Close on the next real move
 <!-- aliases: conclure une page de vente; passage à l'achat; closing a sales page; purchase commitment -->
-Bring back the opening motive beside the real action and keep [value and price](offer.md#value-before-price) in the same glance when cost decides fit.
+Match the invitation to the decision the reader is ready for and the click actually makes, keeping [value and price](offer.md#value-before-price) together when cost decides fit.
 
-- ❌ “Start paddling today.” The click only opens a tide calendar.
-- ✅ “Find a tide that fits your weekend.” Then “See launch times”.
-- ❌ “Get your first score.” The sheet music renews monthly.
-- ✅ “Choose a new duet each month. £8 a month, renews automatically. Cancel online before the next charge.” Then “Subscribe for £8 a month”.
+- ❌ "Book your trip." The reader still needs to check the tide calendar. The click opens it.
+- ✅ "When can you paddle this weekend?" Then "See launch times".
+- ❌ "See the music." The click starts a paid subscription.
+- ✅ "Choose a new duet each month. £8 a month, renews automatically. Cancel online before the next charge." Then "Subscribe for £8 a month".
 
 **Use it when** a reader could want the result yet hesitate at the click. **Not when** terms are missing and would have to be guessed.
