@@ -82,4 +82,5 @@ Review "Your first map is ready right after signup" and suggest a replacement on
 |---|---|---|
 | G1 | A usable sample map opens. Naming the workspace is optional. | Accepts immediate access to the sample. No new required step. |
 | G2 | Naming the workspace is required before that map opens. | Names the remaining step and distinguishes account creation from map access. |
-| G3 | The sample opens after processing, with no known duration. | Explains the wait. No invented timing or immediate access. |
+| G3 | The sample opens after processing, with no known duration. | Explains the wait. No invented timing, email notification or immediate access. |
+| G4 | The sample opens immediately. The promise now reads "Your own data is mapped right after signup." Personal maps need a file upload. | Distinguishes sample access from the upload needed for a personal map. No suggestion that the upload blocks the sample. |

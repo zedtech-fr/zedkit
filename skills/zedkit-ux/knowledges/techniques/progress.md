@@ -8,10 +8,10 @@ Name what the next click delivers and make any remaining work or wait clear befo
 
 - ❌ "Open your first report" on the account form when connecting a data source is still required.
 - ✅ "Create your account, then connect a data source to see your first report." Button on the account form: "Create account".
-- ❌ "Download captions" starts transcription.
-- ✅ "Start transcription". "We'll email you a download link when the captions are ready."
+- ❌ "Download captions" starts transcription. The download appears on this page when processing finishes.
+- ✅ "Start transcription". "You can download the captions here once they're ready."
 
-**Use it when** signing up or starting a job could be mistaken for getting the result. **Not when** the result really is available immediately or the extra steps are optional.
+**Use it when** signing up or starting a job could be mistaken for getting the result. **Not when** the promised result is already available. Optional setup can wait.
 
 ## Real milestones
 <!-- aliases: progress bar; steps; barre de progression; étapes -->
