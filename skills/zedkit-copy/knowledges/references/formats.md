@@ -23,4 +23,23 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 - **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.
 - **Article**: one idea, three first lines, subheads that tell the story, takeaway and one action.
 
+## Breathing by channel
+<!-- aliases: aération par canal; longueur des paragraphes; mobile; troncature; voir plus; paragraph length; mobile reading; truncation; layout by channel -->
+
+How the text is laid out depends on where it is read: the width, the distance, how fast the person scrolls, what they came for, what the platform cuts, and what sits next to the words. These are starting points to check against the real screen, not lengths to impose.
+
+| Where | How it is read | Layout that usually helps |
+|---|---|---|
+| Instagram or Facebook ad | thumb scrolling, image first, text cut at "see more" (see the table above) | the hook complete before the cut; then short paragraphs of one or two sentences; nothing that repeats the image |
+| LinkedIn post | feed, cut after the first few lines (check the current limit) | a first line that stands alone; paragraphs of one to three sentences grouped by idea; never one sentence per line all the way down |
+| Cold email | inbox preview, then a quick read at a desk or on a phone | three or four short paragraphs: why them, what you offer, one question; no isolated slogan lines |
+| Product description | comparison, eyes moving between photos, price and button | the reason to want it first, then grouped facts; size, materials and terms easy to find, not buried in prose |
+| Landing or sales page | scanning first, reading where interest catches | one idea per block, subheads that tell, a claim beside its proof; one isolated line per screen at most |
+| Long article | steady reading, often on a phone | paragraphs of two to five sentences; vary the length; a short paragraph where the argument turns |
+| SaaS interface | doing a task, reading only what blocks it | one sentence where possible, beside the control it explains; no prose blocks |
+| Mobile checkout | cautious, narrow, one hand | the condition that changes the decision visible without scrolling; one line per reassurance, next to what it reassures |
+| Notification or transactional message | glanced at, often on a lock screen | what happened and what to do, in the first line; no decorative breaks |
+
+Check the result where it will be read: the visible width, where the platform truncates, and whether the breaks survive the format (plain text, HTML, Markdown, a JSON string). Never add space that splits a claim from its proof or makes the reader scroll past nothing.
+
 For articles, guides, sales pages and long emails, use the [section map](../techniques/structure.md#plan-a-long-piece) and [media choices](../techniques/structure.md#media-that-earns-its-place). Keep explicitly short pieces brief.

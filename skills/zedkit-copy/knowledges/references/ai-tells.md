@@ -65,6 +65,14 @@ A dash or colon in every sentence, a bold lead-in on every bullet, emoji used as
 
 Keep one dash, one colon or one bold word where it truly helps the eye.
 
+### One sentence per line
+Every sentence on its own line, all the way down, so each ordinary fact is staged like a revelation. Group sentences that do one job, and keep a line alone only where [it earns it](../techniques/style.md#let-one-line-land).
+
+- Before: We started in 2019. / We had one van. / Today we have four. / And we still answer the phone ourselves.
+- After: We started in 2019 with one van; today we have four. We still answer the phone ourselves.
+
+The opposite tell is one unbroken block on a phone screen: see [paragraphs that breathe](../techniques/style.md#paragraphs-that-breathe).
+
 ### Throat-clearing conclusions
 "In conclusion", "Ultimately", a last paragraph that repeats what was just said.
 

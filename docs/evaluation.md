@@ -32,7 +32,7 @@ node scripts/eval-find.mjs --split tune|held|dev   # relevance of find against t
 node scripts/grade-reply.mjs --scenario <id> --file reply.txt   # grade a real reply against a QA scenario that has an executable check
 ```
 
-The scenarios that guard the entry point are in [evals/oodal-qa](../evals/oodal-qa/README.md): a person plays them in a real client.
+The scenarios that guard the entry point are in [evals/oodal-qa](../evals/oodal-qa/README.md): a person plays them in a real client. Copy behaviour has its own manual tables in `evals/`; reasons to care, the moment of each argument, layout and reassurance near a button are in [copy-timing-rhythm](../evals/copy-timing-rhythm.md).
 
 ## Limits of the search
 

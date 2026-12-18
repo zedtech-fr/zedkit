@@ -39,6 +39,8 @@ Risk:   <what can go wrong, and how they keep control>     (when they act)
 Proof:  <what will show it worked, and what would show it did not>
 ```
 
+**When is a moment, not a page.** For each decision the reader or user meets, settle what they are doing right now, what they already know, what they will wonder next, what could stop them, which available fact answers it, and whether saying it here would add worry or noise. An argument right for the whole purchase can still sit at the wrong step; a condition that changes the decision is never postponed past the commitment ([moments](knowledges/moments.md)).
+
 "It will engage the reader" is not a reason. A paragraph, a number, a reader's sentence or a screenshot is. Never invent a study, a result or a mechanism to fill a line: leave it out, or say it is unknown.
 
 Show the record when the choice may be questioned or the person asks for it. If they asked only for the deliverable, give only the deliverable: the record stays inside.
@@ -61,6 +63,7 @@ Open a file only when a decision is still open. A file says what holds in genera
 | When | Open | Look for |
 |---|---|---|
 | writing or checking a Why | [justifications](knowledges/justifications.md) | good and bad reasons, beating the alternatives, what a card holds |
+| where to place an argument, a reassurance or a condition; the same fact appears at several steps | [moments](knowledges/moments.md) | the doubt at this step, anticipate or leave it, conditions that cannot wait |
 | a result failed, or two faults look alike | [confusions](knowledges/confusions.md) | symptom to fault; choice, moment, context, execution, proof |
 
 No row fits, or you only have the person's words? If `zedkit-find` is installed, run its `scripts/find.mjs search --query "<their words>" --owner zedkit-www` (read only, local); without it, use the table and say what you read.

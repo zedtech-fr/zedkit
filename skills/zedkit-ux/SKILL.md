@@ -33,7 +33,7 @@ A one-word confirmation button can trigger something irreversible: that is deep.
 4. When it is done, can they close the product calmly? If the task repeats, what event in their life justifies coming back?
 5. What must we observe to accept the journey, and what observation would prove us wrong?
 
-For standard and deep designs and audits, identify the decision most likely to change the outcome. When motivation, trust or uncertainty could change the order of information or the next action, use the routes below before deciding the flow. Reuse this context for the later wording pass. Keep the current design if there is no evidence for a useful change. Skip this detour for purely mechanical fixes.
+For standard and deep designs and audits, identify the decision most likely to change the outcome. When motivation, trust or uncertainty could change the order of information or the next action, use the routes below before deciding the flow. At each step that asks for a decision, name the doubt likely at that moment and the verified fact that answers it; show conditions that change the decision before the commitment; prefer removing a step to adding reassuring copy. Reuse this context for the later wording pass. Keep the current design if there is no evidence for a useful change. Skip this detour for purely mechanical fixes.
 
 ## Method
 
@@ -74,6 +74,8 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 | a person must choose what deserves attention, start or return | `zedkit-copy:knowledges/psychology/motives.md` | the user's task and a plausible reason to hesitate |
 | a choice spans steps or a promise crosses screens | `zedkit-copy:knowledges/psychology/journey.md` | what must carry over and where evidence belongs |
 | a change in confidence would affect the decision | `zedkit-copy:knowledges/psychology/emotions.md` | one hypothesis to test, including a neutral alternative |
+| an argument, a condition or a reassurance could sit at several steps | `zedkit-www:knowledges/moments.md` | the doubt at this step, what must not wait, what would add worry |
+| a button commits money, data or someone's reputation, or several reassurances compete beside it | `zedkit-copy:knowledges/techniques/act.md#reassurance-for-this-click` | the size of the click, the one fact, adding to cart against paying |
 | the wording of one label or error | `zedkit-copy:knowledges/who/machine.md#errors-that-say-what-to-do` | a message that says what to do |
 
 No row fits, or you only have the person's words? If `zedkit-find` is installed, run its `scripts/find.mjs search --query "<their words>" --owner zedkit-ux` (read only, local); without it, use the table and say what you read.

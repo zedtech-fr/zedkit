@@ -16,6 +16,37 @@ Fictional calendar: a shared rota shows who is on duty and lets colleagues swap 
 
 **Use it when** several truthful routes lead to the same decision. **Not when** the reader needs one exact instruction or the wording is fixed.
 
+## From the name to why it matters
+<!-- aliases: titre produit; nom du produit; désignation produit; liste de caractéristiques; product title; product name; feature list; benefit ladder -->
+A product name says what it is; explore up to five rungs and choose the clearest reason the facts support, even if it is on a lower rung.
+
+The rungs: **is** (jacket, invoicing app), **does** (keeps rain out, sends reminders), **enables** (cycle to work in the rain, approve a reminder without drafting it), **changes** (arrive dry, stop rereading the unpaid list each evening), **matters** (feel put together at the first meeting, stop feeling awkward with a good client). Along the way, look for the frustration or compromise they would no longer accept, the moment of use, and the person they become by choosing it. These are hypotheses about the reader. A rung above **does** can become a headline only if a supplied fact carries it.
+
+Fictional rain jacket, taped seams, dry inside after an hour under a test shower, nothing said about style.
+
+- ❌ Rain jacket. Waterproof. Breathable. / Feel unstoppable in any weather.
+- ✅ Rain jacket with taped seams. Dry inside after an hour under the test shower.
+
+Fictional invoicing app, sends a polite reminder on the due date, the user approves each one.
+
+- ❌ Automated invoice reminders. / Never worry about money again.
+- ✅ Invoice reminders you approve instead of writing. / You approve the reminder. The app sends it on the due date.
+
+**Use it when** you start from a product name, a category or a list of features and the reader must still be given a reason. **Not when** the rung you need is a guess: durability, performance, comfort or a feeling that no fact, test or customer phrase supports. Then stay on **is** or **does**, and say which fact would let you climb.
+
+## Keep the plain title
+<!-- aliases: titre descriptif; garder le titre; nom de produit clair; fiche produit; product listing title; descriptive headline; leave it alone -->
+When the reader is searching, comparing or navigating, the name and its distinguishing attribute can be the best headline.
+
+- ❌ On a category page of twenty jeans: "The one you'll reach for every morning." / In a settings menu: "Take back control of your week."
+- ✅ "Straight jeans, raw denim, 34 length." / In a settings menu: "Notification schedule."
+- ❌ Rewriting "Which nights are still free? See the live calendar." into a story about holidays.
+- ✅ Keeping it: the returning guest wants that answer, and the line gives it.
+
+A benefit can ride beside the name, as a subtitle or the first line of the description, without replacing it. Never trade the product's identification for cleverness.
+
+**Use it when** the page is a listing, a search result, a comparison, a label or a menu; or the original headline already names the thing and the reason, and the alternatives only rephrase it. **Not when** the name is all there is on a page whose job is to make someone want it: then climb the rungs above.
+
 ## Plain promise
 <!-- aliases: headline; heading; accroche; titre; promesse -->
 Give the gain, or the pain avoided, in about eight words.
