@@ -138,3 +138,16 @@ Oppose a practice you have also committed, never a person or a group.
 - ✅ Bread that is soft in the morning and stone by noon.
 
 **Use it when** the reader knows the annoyance. **Not when** it targets someone.
+
+## Indirect suggestion
+<!-- aliases: suggestion indirecte; je me disais que vous auriez peut-être pu; vous auriez pu; conditionnel passé -->
+Offer a possibility as a thought the reader can disagree with, tied to a moment they recognise.
+
+- ❌ Vous avez raté des ventes en fermant à midi.
+- ✅ Je me disais que vous auriez peut-être pu prendre des réservations en ligne pendant la fermeture. Vous aviez envisagé cette option ?
+- ❌ Vous auriez pu comparer les deux versions avant l’envoi.
+- ✅ Je me disais que vous pourriez peut-être comparer les deux versions avant le prochain envoi.
+- ❌ Vous avez sûrement regretté de ne pas avoir le plan en arrivant.
+- ✅ Je me disais que vous auriez peut-être aimé avoir le plan en sortant de la gare.
+
+**Use it when** you are unsure what would help. “Vous pourriez” leaves an option open. “Vous auriez peut-être pu” looks back at an alternative and can sound like blame. “Vous auriez peut-être aimé” asks the reader to consider a preference instead. **Not when** the reader needs a direct instruction or the wording implies an unverified loss.
