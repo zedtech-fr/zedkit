@@ -30,6 +30,8 @@ For a page, an article or a sequence, give each passage one emotion, or none, an
 
 Invented example: an article for freelancers who discount their quotes.
 
+On a [sales page](../techniques/sales-pages.md), track what the person can now judge alongside what they might feel. “I want that”, “I see how this could work for me” and “I'm ready to commit on these terms” can come apart. Someone can start at any of them. A feeling supplies no evidence for a claim.
+
 ## 3. Rules
 
 - One emotion per passage at most. A passage can stay neutral: it informs, nothing more.

@@ -18,8 +18,8 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 - **Ad**: hook, then what, where, one fact, one action. Do not repeat what the image shows.
 - **Cold email**: subject, one thing checked about them (left out if unchecked), the cost, the proposal and its duration, one easy question, a postscript. Plain text, under about 100 words, one link at most.
 - **Follow-ups**: answer the price worry, then the time worry, show a real case, offer a smaller step, then close.
-- **Landing page**: promise, proof, three steps, one repeated action.
-- **Offer page**: the reader's questions, in order (see [structure](../techniques/structure.md)).
+- **Landing page**: match the entry promise, show support and make the next step clear.
+- **Sales or offer page**: [order the questions](../techniques/sales-pages.md#start-with-the-decision) around what the reader still needs to decide.
 - **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.
 - **Article**: one idea, three first lines, subheads that tell the story, takeaway and one action.
 

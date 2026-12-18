@@ -15,6 +15,8 @@ For a new ad, product page, dashboard or journey review, pass the decision to th
 
 For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows. Preserve explicit edit limits and audit-only scope.
 
+For a whole sales page, route to the sales page loop in `zedkit-copy` before outlining. At consolidation, check the assembled page against the intended decision, including what happens after the click. Return a gap to the angle, order, passage or destination that caused it. Reuse the copy checks and respect the requested depth and scope.
+
 ## Intake: is the intent clear?
 
 Read the message and what came with it: this exchange, a link, a file, the project. Then one of these ([intake](knowledges/intake.md)):

@@ -45,11 +45,22 @@ At quick depth make one direct judgement without a variant exercise. For an audi
 
 Keep exploration internal. Deliver the requested number of versions. When explaining the choice, point to the reader’s goal, the exact words and the trade-off. Never predict a lift from a preference.
 
+## Sales pages
+
+For a whole human sales or offer page, including a landing page asking for a purchase or subscription, use deep by default, even below 600 words. Respect explicit depth, short formats, locked fields and edit scope. Skip this loop for standalone ads, catalogue entries, single CTAs, mechanical edits and quick passes. For an audit, inspect the unchanged original and its required panel first. Diagnose the same decisions without drafting replacements.
+
+Open [sales pages](knowledges/techniques/sales-pages.md). Use the existing §2 journey and [section map](#long-writing-and-audits), not another outline. For explicitly short pages keep the reasoning internal and compact.
+
+1. **Work backwards.** Name the reader's desired moment, the seller's goal and what this click actually does. What must a suitable reader know, believe and be willing to do before that click? What might rule it out? Trace the desired change back to an available action, its mechanism and a source. Narrow a promise where that chain breaks. Test the chosen angle against the plain result in the first screen.
+2. **Choose the sequence.** Start at the first unsettled question given the entry context. Compare two orders only if they would change a real decision. Fit the better one inside the chosen frame. In each map row use Job for the change in understanding, Evidence or scene for the fact and the move it supports, Exit line for the handoff or action. Select a pattern only after naming the gap. A plain answer can be enough.
+3. **Build one passage at a time.** Carry in the last answer. Give the reader something new to recognise, try or verify. Read the actual words into the next heading. What can they now decide, and why read on? If removing the passage changes nothing, merge or cut it. If two orders still compete, swap the two passages and compare the transitions. Keep the stronger reading and recheck dependent claims.
+4. **Read two ways.** Follow the whole argument, then skim just the opening, headings, evidence, price and buttons on a phone. Can both readers locate the offer, decisive limit, total or cadence and next commitment without guessing? Check the destination if available. When the chosen depth calls for a [panel](review.md#persona-review), use its responses to locate the first unsupported leap. Repair there within scope, then reread through the close. A well-informed refusal can be the right result.
+
 ## Long writing and audits
 
 Before drafting, rewriting or auditing a whole article, sales page, guide or long email, or any piece expected to exceed roughly 600 words, open [Plan a long piece](knowledges/techniques/structure.md#plan-a-long-piece) and [Media that earns its place](knowledges/techniques/structure.md#media-that-earns-its-place). No outline request is needed. A brief audit of a long article still checks its structure. Keep explicitly short pieces, short summaries, isolated headings and mechanical corrections light even with a long source. Respect an explicit quick pass.
 
-**Before drafting or rewriting, show the section map first.** Settle the [angle](#choose-the-angle) for persuasive work and use §2 where applicable. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
+**Before drafting or rewriting, show the section map first.** Settle the [angle](#choose-the-angle) for persuasive work and use §2 where applicable. For [sales pages](#sales-pages), choose the order before filling the rows. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
 
 | Heading | Reader question | Job | Evidence or scene | Words | Media | Exit line |
 |---|---|---|---|---|---|---|
@@ -71,7 +82,7 @@ Plan a change of pace roughly every 250–400 words. Use evidence, a scene, a tu
 Apply to new or rewritten long copy and any requested word count. A short piece needs just one count. Leave mechanical edits alone.
 
 - **Bounds.** Aim for the target. For each section and the whole allow ±5%, rounded down to whole words, with a minimum allowance of two words. This is an editorial default. Exact counts, ranges, hard limits and the user's counting convention take precedence. Never move a target to fit a draft.
-- **Scope.** Count body paragraphs, list text and prose captions. Exclude headings, numbering, code, tables, asset notes, the map and the report. Count a hyphenated word or a contraction as one. Use the same scope throughout. If your counts disagree, check which headings or captions were included.
+- **Scope.** When a cap covers all visible copy, include headings, buttons, prices, captions, labels and FAQ answers too. Count those fields as plain text in reading order, including repeated occurrences. Otherwise count body paragraphs, list text and prose captions only, excluding headings, numbering, code, tables, asset notes, the map and the report. Count a hyphenated word or a contraction as one. Use the same scope throughout. If your counts disagree, check which headings or captions were included.
 - **With scripts.** Run `node <skill folder>/scripts/measure.mjs draft.md --budget N` on each section and the assembled copy, replacing N with that target. Exit 2 means revise. For custom limits omit the flag and compare the raw count with the user's bounds instead. Use explicit Markdown headings and keep notes separate.
 - **Without scripts.** Count words manually in small groups by paragraph, add the subtotals per section and sum the sections. Cross-check the assembled copy in a second pass. Reconcile discrepancies. Label manual counts as such. If only an estimate is possible, say so and leave compliance unverified.
 - **Before delivery.** Record target, first count and final count for each section and total. Fix both overshoots and shortfalls, even when they cancel out. Cut repetition or restore useful sourced detail. Never pad. Recount changed sections and the whole after the last edit. When a report is allowed, show the method, actual versus planned counts and any correction outside the copy. Only report counts you took. If a limit still fails, disclose the gap and cause. Never mark that draft ready.
@@ -130,6 +141,7 @@ Open the one family that matches. A card says when a technique works in general;
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
 | stop them | [hook](knowledges/techniques/hook.md) | a reason to care, from a product name to why it matters, a plain title to keep, an angle, a first line |
 | order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
+| turn interest into an informed purchase on a whole page | [sales pages](knowledges/techniques/sales-pages.md) | which question comes first, desire, evidence, transitions and commitment |
 | keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
 | make them see | [imagine](knowledges/techniques/imagine.md) | sourced scenes, customer words, gestures, contrast, picture of the after |
@@ -140,7 +152,7 @@ Open the one family that matches. A card says when a technique works in general;
 | fix the sentences or their layout | [style](knowledges/techniques/style.md) | rhythm, paragraphs that breathe, one line left alone, concrete words, cutting |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
 | write in someone's voice | [brand](knowledges/references/brand.md) | how to build a profile, where it lives |
-| see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md) | a rewrite and the cards behind it |
+| see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md), [sales page](knowledges/examples/sales-page.md) | a rewrite and the cards behind it |
 
 No row fits, or you only have the person's words? If `zedkit-find` is installed, run its `scripts/find.mjs search --query "<their words>" --owner zedkit-copy` (read only, local); without it, use the table and say what you read.
 

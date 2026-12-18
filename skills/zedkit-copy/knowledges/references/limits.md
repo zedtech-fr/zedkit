@@ -3,7 +3,7 @@
 Not legal advice. Check the current rule, and say so when a case is borderline.
 
 ## Never
-<!-- aliases: fake urgency; fake scarcity; invented testimonial; pre-ticked box; dark pattern; à ne jamais faire; interdit -->
+<!-- aliases: fake urgency; fake scarcity; invented testimonial; invent a review; fake customer review; make up a testimonial; faux avis client; inventer un témoignage; pre-ticked box; dark pattern; à ne jamais faire; interdit -->
 
 | Refused | Do instead |
 |---|---|

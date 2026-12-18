@@ -41,3 +41,7 @@ The scenarios that guard the entry point are in [evals/oodal-qa](../evals/oodal-
 ## Structural QA is not client behavior
 
 The UX contract shows a review was done in an orderly way. The text counts show what a text contains. Neither tells you why a visitor left or whether a change helped: that needs observing, asking and measuring.
+
+## Sales pages
+
+The [design notes and sources](sales-pages.md) explain the proposed sequence. The [manual cases](../evals/copy-sales-pages.md) vary the entry point, available evidence and action separately. Keep the assessment of the words apart from the rendering and from measured behaviour.
