@@ -50,7 +50,7 @@ Five cases, only the first two help:
 Show a condition that changes the decision before the person commits to it, even if it makes the step less attractive.
 
 - ❌ The trial page says "Free for 14 days"; the automatic renewal at 29 € a month appears only after the card is entered.
-- ✅ "Free for 14 days, then 29 € a month unless you cancel. We remind you 3 days before." beside the trial button.
+- ✅ "Free for 14 days, then 29 € a month unless you cancel." beside the trial button.
 - ❌ Delivery cost revealed on the last checkout screen.
 - ✅ Delivery cost, or "calculated from your address at the next step", visible with the price.
 
@@ -61,7 +61,7 @@ Show a condition that changes the decision before the person commits to it, even
 A fact can help at one step and distract at another: judge it at each step, not once for the whole journey.
 
 - ❌ "Dispatched within 48 hours" in the product headline, where the person is still deciding whether they like the jeans.
-- ✅ The same line beside the delivery choice, where it answers "when will it arrive?".
+- ✅ The same line beside delivery answers "when will it ship?". If the reader needs an arrival date, give a verified estimate or say it is unknown. Dispatch alone cannot answer that question.
 - ❌ The permissions list repeated on the dashboard after the inbox is connected.
 - ✅ The list at connection, then one link "What we read" in the settings.
 

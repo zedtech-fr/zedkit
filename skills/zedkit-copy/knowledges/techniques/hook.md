@@ -18,19 +18,19 @@ Fictional calendar: a shared rota shows who is on duty and lets colleagues swap 
 
 ## From the name to why it matters
 <!-- aliases: titre produit; nom du produit; désignation produit; liste de caractéristiques; product title; product name; feature list; benefit ladder -->
-A product name says what it is; climb five rungs to find a reason someone would want it, and stop at the highest one the facts support.
+A product name says what it is; explore up to five rungs and choose the clearest reason the facts support, even if it is on a lower rung.
 
-The rungs: **is** (jacket, invoicing app), **does** (keeps rain out, sends reminders), **enables** (cycle to work in the rain, get paid without chasing), **changes** (arrive dry, stop rereading the unpaid list each evening), **matters** (feel put together at the first meeting, stop feeling awkward with a good client). Along the way, look for the frustration or compromise they would no longer accept, the moment of use, and the person they become by choosing it. These are hypotheses about the reader. A rung above **does** can become a headline only if a supplied fact carries it.
+The rungs: **is** (jacket, invoicing app), **does** (keeps rain out, sends reminders), **enables** (cycle to work in the rain, approve a reminder without drafting it), **changes** (arrive dry, stop rereading the unpaid list each evening), **matters** (feel put together at the first meeting, stop feeling awkward with a good client). Along the way, look for the frustration or compromise they would no longer accept, the moment of use, and the person they become by choosing it. These are hypotheses about the reader. A rung above **does** can become a headline only if a supplied fact carries it.
 
-Fictional rain jacket, taped seams, tested under a shower for an hour, nothing said about style.
+Fictional rain jacket, taped seams, dry inside after an hour under a test shower, nothing said about style.
 
 - ❌ Rain jacket. Waterproof. Breathable. / Feel unstoppable in any weather.
-- ✅ The rain jacket that keeps you dry for the whole ride in. / Rain jacket, taped seams: an hour under the shower, dry underneath.
+- ✅ Rain jacket with taped seams. Dry inside after an hour under the test shower.
 
 Fictional invoicing app, sends a polite reminder on the due date, the user approves each one.
 
 - ❌ Automated invoice reminders. / Never worry about money again.
-- ✅ Get paid on time without writing the reminder yourself. / The reminder goes out on the due date. You approve it first.
+- ✅ Invoice reminders you approve instead of writing. / You approve the reminder. The app sends it on the due date.
 
 **Use it when** you start from a product name, a category or a list of features and the reader must still be given a reason. **Not when** the rung you need is a guess: durability, performance, comfort or a feeling that no fact, test or customer phrase supports. Then stay on **is** or **does**, and say which fact would let you climb.
 

@@ -57,7 +57,7 @@ Break the text where the idea changes, so it looks as easy to read as it is.
 Same words, two layouts. Fictional leather belt, every fact supplied.
 
 - ❌ On a phone, one block: "Some things you buy once. This full-grain belt is stitched by hand, with a solid brass buckle you can replace. It ages with you. Black or tan, 35 mm. 89 €, free delivery, free size exchange for 30 days."
-- ✅ "Some things you buy once." / "This full-grain belt is stitched by hand, with a solid brass buckle you can replace." / "It ages with you." / "Black or tan, 35 mm." / "89 €, free delivery, free size exchange for 30 days." Five sentences, five jobs (the promise, the proof, the payoff, the choice, the terms), so here each earns a paragraph. A second sentence of proof would join the second paragraph, not get its own.
+- ✅ "Some things you buy once. This full-grain belt is stitched by hand, with a solid brass buckle you can replace." / "It ages with you." / "Black or tan, 35 mm. 89 €, free delivery, free size exchange for 30 days." The slashes mark paragraph breaks. Keep the promise with the proof and the options with the terms. Only the payoff stands alone.
 - ❌ A cold email where every sentence is its own line, so twelve lines say three things.
 - ✅ Three short paragraphs: why you are writing, what you offer, one question.
 

@@ -44,10 +44,10 @@ Fictional jeans at 149 €, facts available: free returns for 30 days, three int
 - ❌ All five facts under the "Add to cart" button, and again under "Pay".
 - ✅ Beside the size picker: the size guide and "free returns for 30 days". Beside the price: "or pay in 3 instalments, no fees". At the start of checkout: "No account needed". Beside delivery: "Dispatched within 48 working hours". Made in France with the construction details.
 
-Fictional client-reminder tool, the user is about to turn on automatic emails to their own clients.
+Fictional client-reminder tool with previews and per-client pause. The user is about to turn on automatic emails to their clients.
 
 - ❌ "Secure. GDPR compliant. 99.9% uptime." under "Activate reminders".
-- ✅ "You'll see each email before it goes. Pause any client in one click." with a link to preview the first one.
+- ✅ "Preview the first email and its recipients. You can pause reminders for individual clients." with a link to preview the first one.
 
 Before adding a line, ask whether removing a step would settle the doubt better: a guest checkout beats a sentence explaining why the account is quick. Never invent a guarantee, a delivery date or a return term, and never hide a condition that changes the decision to make the button look safer.
 
