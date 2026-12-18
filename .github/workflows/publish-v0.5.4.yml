@@ -1,0 +1,33 @@
+name: Publish ZedKit v0.5.4
+on:
+  push:
+    branches: ["release/zedkit-v0.5.4"]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'zedtech-fr/zedkit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e0e81842271d0f8fe63b545b83589ddc743a6292
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the reviewed commit and package version
+        run: |
+          test "$(git rev-parse HEAD)" = "e0e81842271d0f8fe63b545b83589ddc743a6292"
+          test "$(cat VERSION)" = "0.5.4"
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: cd dist && sha256sum --check SHA256SUMS
+      - name: Publish the verified build from the merged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/zedtech-fr/zedkit/commits/main --jq .sha)" = "e0e81842271d0f8fe63b545b83589ddc743a6292"
+          gh release create v0.5.4 dist/*.zip dist/*.sha256 dist/SHA256SUMS --target e0e81842271d0f8fe63b545b83589ddc743a6292 --title "ZedKit v0.5.4" --generate-notes
