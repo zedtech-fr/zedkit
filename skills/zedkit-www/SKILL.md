@@ -20,9 +20,9 @@ For a human, settle four more things before any technique:
 1. **Need and motive**: what they lack, what pulls them, what they fear.
 2. **State on arrival**: where they are, what they feel, what they expect to read.
 3. **Emotion wanted**: one per passage or interaction, or none: a neutral step that works is fine.
-4. **Action**: what they do right after.
+4. **Action**: the smallest useful next decision. What would a yes actually commit them to?
 
-The technique comes last: the one that carries that emotion for that reader.
+Try removing the line, field or step. Would this person lose a reason to care, evidence, a material term, control or the ability to act? If nothing is lost, cut it. Keep required disclosures and locked content. Choose a technique only for what remains.
 
 ## What, When, Why
 
@@ -50,7 +50,7 @@ Show the record when the choice may be questioned or the person asks for it. If 
 1. Read the facts: reader, goal, channel, limits.
 2. Open only the file that matches the problem.
 3. Drop every technique whose **Not when** matches.
-4. Keep zero to three per decision. Use none when what exists already serves the goal. Beyond three, the reader sees the machinery.
+4. Keep at most three per decision. Use none if the existing version works.
 
 ## When it fails, name what failed
 

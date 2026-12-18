@@ -16,8 +16,8 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 <!-- aliases: cold email; prospecting; email froid; prospection; landing page -->
 
 - **Ad**: hook, then what, where, one fact, one action. Do not repeat what the image shows.
-- **Cold email**: subject, one thing checked about them (left out if unchecked), the cost, the proposal and its duration, one easy question, a postscript. Plain text, under about 100 words, one link at most.
-- **Follow-ups**: answer the price worry, then the time worry, show a real case, offer a smaller step, then close.
+- **Cold email**: specific subject, relevant observation or problem, something useful to offer, [one easy reply](../techniques/act.md#easy-to-answer). Keep sender and opt-out clear. Aim for plain text under 100 words.
+- **Follow-ups**: answer the question they raised or bring one useful fact. Stop on refusal.
 - **Landing page**: default to the entry promise, proof, three steps and one repeated action. Use fewer steps if the process is simpler.
 - **Sales or offer page**: [order the questions](../techniques/sales-pages.md#start-with-the-decision) around what the reader still needs to decide.
 - **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.

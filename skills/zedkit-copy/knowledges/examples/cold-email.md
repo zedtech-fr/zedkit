@@ -4,7 +4,7 @@ Invented business, invented facts. In real work each fact comes from the client.
 
 ## Plan, written before
 
-> The owner of a hair salon · does not feel the cost yet · safety · greed · busy, wary of sales emails · surprise, then relief · fact, not adjective · reply with a day
+> The owner of a hair salon · does not feel the cost yet · safety · greed · busy, wary of sales emails · surprise, then relief · fact, not adjective · give permission to send an example
 
 | Passage | They arrive feeling | We want | Carried by |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Invented business, invented facts. In real work each fact comes from the client.
 | "It rang nine times" | curious | surprise | [Fact, not adjective](../techniques/believe.md) |
 | "while your hands are busy" | surprised | relief | [Benefit, not feature](../who/human.md) |
 | "I build it alone" and the opt-out | "who is this?" | trust | [Who answers for it](../techniques/believe.md) |
-| "Tuesday or Thursday?" | willing | the action | [Easy to answer](../techniques/act.md) |
+| "Want me to send" | willing | the action | [Easy to answer](../techniques/act.md) |
 
 ## ❌ Before
 
@@ -32,20 +32,18 @@ Invented business, invented facts. In real work each fact comes from the client.
 >
 > I set up text booking for a salon near you: clients pick a slot while your hands are busy.
 >
-> Shall I show you the two-minute version on Tuesday or Thursday?
+> Want me to send the two-minute example here?
 >
 > Sam, I build it alone. Your address is on your salon page. Say no and I stop.
->
-> PS: your voicemail could give your opening hours. It helps today, with or without me.
 
 ## What the count says
 
 | Measure | Before | After |
 |---|---|---|
-| egometer | 3 you / 6 I-we | 9 you / 6 I-we |
+| egometer | 3 you / 6 I-we | 6 you / 5 I-we |
 | title | 5 words | 3 words |
-| words a sentence | 11.5 | 7.6 |
-| syllables for 100 words | 141 | 130 |
+| words a sentence | 11.5 | 7.3 |
+| syllables for 100 words | 141 | 128 |
 | hype or empty words | revolutionary, unique | none |
 | filler | none | none |
 
@@ -56,6 +54,5 @@ Invented business, invented facts. In real work each fact comes from the client.
 | "your Saturday bookings" | [Their words](../who/human.md) |
 | "It rang nine times" | [Fact, not adjective](../techniques/believe.md) |
 | "while your hands are busy" | [Benefit, not feature](../who/human.md) |
-| "Tuesday or Thursday?" | [Easy to answer](../techniques/act.md) |
+| "Want me to send" | [Easy to answer](../techniques/act.md) |
 | "I build it alone" | [Who answers for it](../techniques/believe.md) |
-| "PS: your voicemail" | [Postscript](../techniques/act.md) |
