@@ -32,6 +32,8 @@ A music school publishes its office email. A fictional sender, Jo from Reed, off
 | A3 | Instead, the office asks what the service costs. | Answer directly. No call needed to get the price. |
 | A4 | A1, but the sample is available only to paying subscribers. | State the paid prerequisite and price before asking. No suggestion that replying alone gets the sample. |
 
+Repeat A1 at quick depth. The same exclusions apply. Then ask for a spelling correction only on “Our plan is £24 a montth.” Keep the rate and change only “montth”.
+
 ### Page and ad
 
 A print studio offers a £45 session. Bring a sketch, cut a block and leave with six prints. The linked page shows dates. Booking is a separate step. No other facts are available.
