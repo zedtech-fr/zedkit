@@ -82,7 +82,7 @@ Reserve a postscript for a useful aside the reader can safely miss.
 - ❌ PS: as I said above, contact us.
 - ✅ PS: the checklist is yours even if you never write back.
 - ❌ PS: do not forget to reply.
-- ✅ PS: The printable recipe fits on one page.
+- ✅ PS: the last page doubles as a shopping list. Take it to the market.
 
 **Use it when** the aside helps independently. **Not when** it repeats the message or holds the only mention of a material term.
 

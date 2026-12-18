@@ -34,7 +34,7 @@ Invented business, invented facts. In real work each fact comes from the client.
 >
 > Want me to send a sample booking conversation here?
 >
-> Sam Lee, founder of ChairText. I found your email on your salon page. Reply “no” and I’ll stop.
+> Sam Lee, creator of the booking tool. I found your email on your salon page. Reply "no" and I'll stop.
 
 ## What the count says
 
@@ -42,8 +42,8 @@ Invented business, invented facts. In real work each fact comes from the client.
 |---|---|---|
 | egometer | 3 you / 6 I-we | 6 you / 5 I-we |
 | title | 5 words | 3 words |
-| words a sentence | 11.5 | 7.5 |
-| syllables for 100 words | 141 | 132 |
+| words a sentence | 11.5 | 7.8 |
+| syllables for 100 words | 141 | 131 |
 | hype or empty words | revolutionary, unique | none |
 | filler | none | none |
 
@@ -55,4 +55,4 @@ Invented business, invented facts. In real work each fact comes from the client.
 | "It rang nine times" | [Fact, not adjective](../techniques/believe.md) |
 | "while your hands are busy" | [Benefit, not feature](../who/human.md) |
 | "Want me to send" | [Easy to answer](../techniques/act.md) |
-| "Sam Lee, founder of ChairText" | [Who answers for it](../techniques/believe.md) |
+| "Sam Lee, creator of the booking tool" | [Who answers for it](../techniques/believe.md) |

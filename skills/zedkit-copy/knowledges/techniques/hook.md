@@ -141,9 +141,9 @@ Give the verdict, then the reasons.
 <!-- aliases: aperçu; zone d'aperçu; boîte de réception; fil d'actualité; extrait visible; avant voir plus; publicité mobile; ad preview; before see more -->
 What survives the cut should give a reason to care and set up what the click really opens.
 
-- ❌ A feed ad shows six fabric swatches and “Buy now”. The link opens a fabric viewer.
-- ✅ “See each fabric in daylight and lamplight.” Show one swatch under both lights. “Compare fabrics”.
-- ❌ “A note from the studio” with “Hello everyone” in the inbox preview.
-- ✅ “Your glaze samples are ready” with “Pick them up at the studio before 6 today.”
+- ❌ A feed ad shows six fabric swatches and "Buy now". The link opens a fabric viewer.
+- ✅ "See each fabric in daylight and lamplight." Show one swatch under both lights. "Compare fabrics".
+- ❌ "A note from the studio" with "Hello everyone" in the inbox preview.
+- ✅ "Your glaze samples are ready" with "Pick them up at the studio before 6 today."
 
 **Use it when** a feed or inbox hides part of the message. **Not when** the whole text is visible at once.

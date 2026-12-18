@@ -17,7 +17,7 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 
 - **Ad**: one [visible reason to care](../techniques/hook.md#preview-zone), a detail that supports it and one action. Let the destination carry optional specs. Keep terms that affect the click visible.
 - **Cold email**: specific subject, relevant observation or problem, something useful to offer, [one easy reply](../techniques/act.md#easy-to-answer). Keep sender and opt-out clear. Aim for plain text under 100 words, one link at most.
-- **Follow-ups**: answer the question they raised or bring one useful fact. Stop on refusal.
+- **Follow-ups**: answer their question first. If they agreed to meet, propose available times. Without a question, add a useful fact or leave it there. Stop on refusal.
 - **Landing page**: entry promise, proof, how it works and one action repeated where useful.
 - **Sales or offer page**: [order the questions](../techniques/sales-pages.md#start-with-the-decision) around what the reader still needs to decide.
 - **Checkout**: what you receive, total and terms, needed fields and the exact payment action.

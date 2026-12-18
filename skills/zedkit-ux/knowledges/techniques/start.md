@@ -55,6 +55,6 @@ Ask only for what the next result needs and make the skippable work look skippab
 - ❌ A demo requires a profile before showing a public sample.
 - ✅ Open the sample. Ask for an account to save edits. Say up front if guest work expires.
 - ❌ Role and team size look required and silently save the first option when skipped.
-- ✅ Put both under “Personalise my workspace (optional)”. Leave them unset. Verify that skipping still opens the workspace and saves no guesses.
+- ✅ Put both under "Personalise my workspace (optional)". Leave them unset. Verify that skipping still opens the workspace and saves no guesses.
 
 **Use it when** information can wait or a form looks harder than it is. **Not when** access or safety depends on the answer. Authenticate before private data and explain a necessary field where it is asked.

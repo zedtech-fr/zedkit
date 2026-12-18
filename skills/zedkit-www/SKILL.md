@@ -50,7 +50,7 @@ Show the record when the choice may be questioned or the person asks for it. If 
 1. Read the facts: reader, goal, channel, limits.
 2. Open only the file that matches the problem.
 3. Drop every technique whose **Not when** matches.
-4. Keep at most three per decision. Use none if the existing version works.
+4. Keep at most three per decision. Beyond three, the reader sees the machinery. Use none if the existing version works.
 
 ## When it fails, name what failed
 
