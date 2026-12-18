@@ -1,5 +1,5 @@
 {
- "note": "Development families, written before any change to the engine's French handling and kept apart from the tune and held families of needs.json. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
+ "note": "Development families, separate from the tune and held families of needs.json. D01–D32 predate changes to French handling. D33–D37 exercise sales page guidance. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
  "families": [
   {
    "family": "D01",
@@ -370,6 +370,61 @@
    "fr": "Le titre de l'écran d'accueil de l'appli",
    "en": "the title of the app's welcome screen",
    "also": "headline of the app's first screen"
+  },
+  {
+   "family": "D33",
+   "split": "dev",
+   "kind": "need",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/sales-pages.md#start-with-the-decision"
+   ],
+   "fr": "Dans quel ordre construire une page de vente longue ?",
+   "en": "How should I structure a sales page?",
+   "also": "sales argument sequence for a long offer"
+  },
+  {
+   "family": "D34",
+   "split": "dev",
+   "kind": "need",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/sales-pages.md#carry-one-detail-across-the-turn"
+   ],
+   "fr": "Comment gérer la transition entre sections ?",
+   "en": "How do I bridge between sections?",
+   "also": "connect the middle of a sales page to the next section"
+  },
+  {
+   "family": "D35",
+   "split": "dev",
+   "kind": "need",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/sales-pages.md#demonstrate-the-promise"
+   ],
+   "fr": "Comment prouver ma promesse sans avis client ?",
+   "en": "How do I show proof without testimonials?",
+   "also": "demonstrate the promise using a sample"
+  },
+  {
+   "family": "D36",
+   "split": "dev",
+   "kind": "need",
+   "targets": [
+    "zedkit-copy:knowledges/references/limits.md#never"
+   ],
+   "fr": "Faux avis client",
+   "en": "Can I invent a review to sell my course?",
+   "also": "make up a testimonial"
+  },
+  {
+   "family": "D37",
+   "split": "dev",
+   "kind": "need",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/sales-pages.md#close-on-the-next-real-move"
+   ],
+   "fr": "Comment conclure une page de vente ?",
+   "en": "I need help closing a sales page",
+   "also": "make the purchase commitment clear"
   }
  ]
 }

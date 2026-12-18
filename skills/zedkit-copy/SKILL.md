@@ -17,7 +17,7 @@ Pick by what is at stake. Creating an ad or product page that asks for a decisio
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
 | standard | write, rewrite or analyse a text | reader step (§2) for human decisions, targeting line, choose with `zedkit-www`, then count | count and checklist. For audits or reviews asking a new reader to act, run the [simulated panel](review.md#persona-review) on the original first |
-| deep | a campaign, a sales page, a comparison | reader step (§2) across the full journey, compare variants when requested, keep a single original for an audit | simulated panel for human copy against the journey, then real results when available |
+| deep | a campaign, a complex [sales page](#sales-pages), a comparison | reader step (§2) across the full journey, compare variants when requested, keep a single original for an audit | simulated panel for human copy against the journey, then real results when available |
 
 A typo or a plain correction needs no card: fix it. Say what changed only if asked, or if you changed more than was asked.
 
@@ -45,6 +45,15 @@ At quick depth make one direct judgement without a variant exercise. For an audi
 
 Keep exploration internal. Deliver the requested number of versions. When explaining the choice, point to the reader’s goal, the exact words and the trade-off. Never predict a lift from a preference.
 
+## Sales pages
+
+For a whole sales page, including a subscription landing page, default to standard. Use deep when uncertainty about the reader’s starting point changes the order, several decisions depend on each other or the commitment is hard to reverse. Respect explicit depth, locked fields and edit scope. Skip quick passes and isolated edits.
+
+1. **Work backwards.** Distinguish the moment the reader wants, the seller’s goal and the actual click. Test the opening against the plain result and narrow any promise the evidence cannot support.
+2. **Choose the order.** Start at the first unanswered question in the §2 map. At deep depth, use [sales page routes](knowledges/techniques/sales-pages.md) and compare orders only where they change the decision.
+3. **Build each passage.** Match a technique to the doubt. Place any relevant [authorised quote](knowledges/techniques/believe.md#real-voice) beside the doubt it answers. Read into the next heading, cut repetition and move decisive exclusions forward.
+4. **Read twice.** Read in full, then skim as on a phone using just headings, proof, prices and buttons. Can both readings recover the offer, limits, total or cadence and next commitment? Use any required panel to locate the first gap in desire, belief or terms, allowing for an informed refusal.
+
 ## Long writing and audits
 
 Before drafting, rewriting or auditing a whole article, sales page, guide or long email, or any piece expected to exceed roughly 600 words, open [Plan a long piece](knowledges/techniques/structure.md#plan-a-long-piece) and [Media that earns its place](knowledges/techniques/structure.md#media-that-earns-its-place). No outline request is needed. A brief audit of a long article still checks its structure. Keep explicitly short pieces, short summaries, isolated headings and mechanical corrections light even with a long source. Respect an explicit quick pass.
@@ -71,7 +80,7 @@ Plan a change of pace roughly every 250–400 words. Use evidence, a scene, a tu
 Apply to new or rewritten long copy and any requested word count. A short piece needs just one count. Leave mechanical edits alone.
 
 - **Bounds.** Aim for the target. For each section and the whole allow ±5%, rounded down to whole words, with a minimum allowance of two words. This is an editorial default. Exact counts, ranges, hard limits and the user's counting convention take precedence. Never move a target to fit a draft.
-- **Scope.** Count body paragraphs, list text and prose captions. Exclude headings, numbering, code, tables, asset notes, the map and the report. Count a hyphenated word or a contraction as one. Use the same scope throughout. If your counts disagree, check which headings or captions were included.
+- **Scope.** When a cap covers all visible copy, include headings, buttons, prices, captions, labels and FAQ answers too. Count those fields as plain text in reading order, including repeated occurrences. Otherwise count body paragraphs, list text and prose captions only, excluding headings, numbering, code, tables, asset notes, the map and the report. Count a hyphenated word or a contraction as one. Use the same scope throughout. If your counts disagree, check which headings or captions were included.
 - **With scripts.** Run `node <skill folder>/scripts/measure.mjs draft.md --budget N` on each section and the assembled copy, replacing N with that target. Exit 2 means revise. For custom limits omit the flag and compare the raw count with the user's bounds instead. Use explicit Markdown headings and keep notes separate.
 - **Without scripts.** Count words manually in small groups by paragraph, add the subtotals per section and sum the sections. Cross-check the assembled copy in a second pass. Reconcile discrepancies. Label manual counts as such. If only an estimate is possible, say so and leave compliance unverified.
 - **Before delivery.** Record target, first count and final count for each section and total. Fix both overshoots and shortfalls, even when they cancel out. Cut repetition or restore useful sourced detail. Never pad. Recount changed sections and the whole after the last edit. When a report is allowed, show the method, actual versus planned counts and any correction outside the copy. Only report counts you took. If a limit still fails, disclose the gap and cause. Never mark that draft ready.
@@ -130,6 +139,7 @@ Open the one family that matches. A card says when a technique works in general;
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
 | stop them | [hook](knowledges/techniques/hook.md) | a reason to care, from a product name to why it matters, a plain title to keep, an angle, a first line |
 | order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
+| turn interest into an informed purchase on a whole page | [sales pages](knowledges/techniques/sales-pages.md) | which question comes first, desire, evidence, transitions and commitment |
 | keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
 | make them see | [imagine](knowledges/techniques/imagine.md) | sourced scenes, customer words, gestures, contrast, picture of the after |
@@ -140,7 +150,7 @@ Open the one family that matches. A card says when a technique works in general;
 | fix the sentences or their layout | [style](knowledges/techniques/style.md) | rhythm, paragraphs that breathe, one line left alone, concrete words, cutting |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
 | write in someone's voice | [brand](knowledges/references/brand.md) | how to build a profile, where it lives |
-| see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md) | a rewrite and the cards behind it |
+| see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md), [sales page](knowledges/examples/sales-page.md) | a rewrite and the cards behind it |
 
 No row fits, or you only have the person's words? If `zedkit-find` is installed, run its `scripts/find.mjs search --query "<their words>" --owner zedkit-copy` (read only, local); without it, use the table and say what you read.
 

@@ -25,7 +25,7 @@ One frame per text, chosen from what the reader must do afterwards.
 
 ## The reader's questions
 <!-- aliases: questions du lecteur; anticiper les questions; ordre des questions; FAQ -->
-Answer in order: what I get, how, who says so, for whom, how much, how to start.
+Check what I get, how, who says so, for whom, how much and how to start. On a [sales page](sales-pages.md#start-with-the-decision), start with the question still open. Offer a short path to terms.
 
 - ❌ A page that opens on your history.
 - ✅ A page whose headings answer those six questions.
