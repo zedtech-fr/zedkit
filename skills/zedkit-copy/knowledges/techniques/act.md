@@ -54,7 +54,7 @@ Before adding a line, ask whether removing a step would settle the doubt better:
 **Use it when** a button commits money, data, time or someone's reputation, or several reassurances compete for the same spot. **Not when** the click is free and reversible, or the reassurance would raise a worry the person did not have (a "no hidden fees" badge on a free download).
 
 ## Easy to answer
-<!-- aliases: question facile; réponse facile; obtenir une réponse; premier contact; cold email; prospection; demander un rendez-vous; first outreach -->
+<!-- aliases: question facile; obtenir une réponse; premier contact; cold email -->
 Ask for the smallest reply that advances the conversation without assuming agreement to a meeting, a purchase or sharing data.
 
 - ❌ First contact: "Tuesday or Thursday for a demo?"
@@ -62,7 +62,7 @@ Ask for the smallest reply that advances the conversation without assuming agree
 - ❌ After a buyer asks what delivery costs: "Can we hop on a call?"
 - ✅ "Delivery is €12. Would you like the collection address instead?"
 
-**Use it when** a short answer is enough. **Not when** a decision needs more information or the person already agreed to schedule, in which case offer real times.
+**Use it when** a short answer is enough. **Not when** a decision needs more information. If they already agreed to meet, offer real times.
 
 ## Callback and takeaway
 <!-- aliases: conclusion; fin de l'article; terminer un texte; chute finale; idée à retenir -->

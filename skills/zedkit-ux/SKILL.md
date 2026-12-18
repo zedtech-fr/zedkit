@@ -33,7 +33,7 @@ A one-word confirmation button can trigger something irreversible: that is deep.
 4. When it is done, can they close the product calmly? If the task repeats, what event in their life justifies coming back?
 5. What must we observe to accept the journey, and what observation would prove us wrong?
 
-For standard and deep work, start with the decision most likely to change the outcome. Use the routes below if motivation, trust or uncertainty could change the flow. Compare **what looks required** with **what actually blocks progress**. Try skipping optional inputs through to the first result. Report untested paths as such. Show decisive conditions before commitment. Resolve the likely doubt with a verified fact or remove the cause. Reuse this context for wording. Skip mechanical fixes.
+For standard and deep work, start with the decision most likely to change the outcome. Use the routes below if motivation, trust or uncertainty could change the flow. Compare **what looks required** with **what actually blocks progress**. When testing is authorised, skip optional inputs through to the first result. Flag untested paths. Show decisive conditions before commitment. At each decision, remove the source of doubt or answer it with a verified fact. Keep what works. Reuse this context for wording. Skip mechanical fixes.
 
 ## Method
 

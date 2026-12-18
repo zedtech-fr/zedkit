@@ -29,7 +29,7 @@ At every depth, never: an invented number, client, story or testimonial; a fake 
 
 For persuasive work (including ads, sales pages and outreach emails), start here even for a single line or a bare list of facts. Honour the scope first. Fix typos directly. For a minimal edit or a locked opening, change only what is free. Skip creative exploration for transactional notices, factual answers and labels.
 
-Separate **what the reader wants** from **what they can decide here**. Ground both in §2. Treat motives as hypotheses. Keep the facts, constraints and voice. A brief is evidence, not a checklist of things to say. Cut anything whose absence changes nothing for the reader, within scope. A rewrite can change the premise and order.
+Separate **what the reader wants** from **what they can decide here**. Ground both in §2. Treat motives as hypotheses. Respect the voice and constraints. Separate mandatory content from background facts. Keep what earns attention, answers a doubt or changes the decision. Cut the rest within scope. A rewrite can change the premise and order.
 
 ### Choose the angle
 
@@ -41,7 +41,7 @@ At quick depth make one direct judgement without a variant exercise. For an audi
 
 1. **Start on a blank page.** From the goals and facts alone, sketch a natural opening and what it might evoke. Try another reason to care, such as a pleasure in using the product, a familiar snag removed or pride in the result. From a product name or a feature list, climb [from the name to why it matters](knowledges/techniques/hook.md#from-the-name-to-why-it-matters) only as far as a fact carries. Add a plain, direct option; on a listing, a comparison or a label it often wins ([keep the plain title](knowledges/techniques/hook.md#keep-the-plain-title)). Changing synonyms, order or punctuation earns no extra option. Never invent a benefit to fill a slot.
 2. **Compare on equal terms.** Include the original if supplied. For each, ask what the reader might picture, feel or be eager to try, why that matters, and whether the next step follows. Reject unsupported claims and misleading omissions. Choose the most credible, distinctive route to the goal. Keep a strong original on a tie, strengthen a weak spot, rewrite a good idea in human language, change the angle or start over if the premise gets in the way.
-3. **Carry the idea through.** For [first contact](knowledges/techniques/act.md#easy-to-answer), offer a reason to reply. Skip the pitch and price unless requested, required or decisive. In an ad, match the [visible promise](knowledges/techniques/hook.md#preview-zone) and button to the destination. Keep required facts and decision-changing conditions in view.
+3. **Carry the idea through.** For [a first email seeking only a reply](knowledges/techniques/act.md#easy-to-answer), make the value of a reply concrete. Leave out the pitch, price and meeting request unless requested, required or material to the decision. In an ad, match the [visible promise](knowledges/techniques/hook.md#preview-zone) and button to the destination. On a sales page, show the result in use and what makes it possible. Keep required facts and decisive terms visible before commitment.
 
 Keep exploration internal. Deliver the requested number of versions. When explaining the choice, point to the reader’s goal, the exact words and the trade-off. Never predict a lift from a preference.
 
@@ -160,7 +160,7 @@ To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledge
 
 ## 4. Ship
 
-**Read cold.** Hide the brief and everything beyond the first view. Why stay? Point to the words that make the result matter to this reader. Now follow the invitation. Try the actual reply or check what the click opens. If it asks more than it promised, fix the mismatch. Read aloud. If any competitor could sign it, look for a more specific cue.
+**Read cold.** Hide the brief and everything beyond the first view. Why stay? Point to the words that make the result matter to this reader. Now follow the invitation. Draft the shortest plausible reply internally or compare the button with its known destination. If the next step demands more than promised, revise within scope or flag the gap. Read aloud. If any competitor could sign it, look for a more specific cue. Never imply contact or a visit you cannot substantiate.
 
 **Check the layout.** For persuasive copy, short ads included, check [the reading surface](knowledges/references/formats.md#breathing-by-channel). If you only have text, estimate the cut. [Group related sentences](knowledges/techniques/style.md#paragraphs-that-breathe), keep proof beside claims and reserve isolated lines for emphasis. Check breaks survive the format. Skip single lines, fixed fields and minimal edits. Respect the author’s paragraphing and wording constraints.
 

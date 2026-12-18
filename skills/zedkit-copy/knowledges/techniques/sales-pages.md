@@ -32,11 +32,11 @@ Choose a technique for the question the previous passage left open.
 **Use it when** the reader still needs a reason or an explanation. **Not when** a plain answer, a [limit](believe.md#admit-a-limit) or the [next action](#close-on-the-next-real-move) settles it.
 
 ## The moment worth buying
-<!-- aliases: désir profond; projection après achat; montrer la transformation; résultat désiré; deep why; desired outcome; bénéfice final; show the transformation -->
+<!-- aliases: désir profond; projection après achat; transformation; résultat désiré; deep why; desired outcome; bénéfice final; show the transformation -->
 Follow the [benefit](hook.md#from-the-name-to-why-it-matters) past the last lesson, download or delivery to the first ordinary moment the buyer could recognise the difference.
 
 - ❌ A recording workshop where each participant brings a recorded song, mixes it with a tutor and keeps the track. “Find your sound.”
-- ✅ “Bring a rough recording. Go home with a song you mixed yourself.” Then show how the tutor helps edit the track.
+- ✅ “Bring a rough recording. Go home with a song you mixed yourself.” Then show how the tutor guides the mix.
 - ❌ A shared reading list that remembers the last page across devices. “Your library, everywhere.”
 - ✅ “Pick up on the train where you stopped on the sofa. Open the book on your phone at the page you left on your tablet.”
 

@@ -11,8 +11,8 @@ Invented business, invented facts. In real work each fact comes from the client.
 | subject | busy | curiosity | [Their words](../who/human.md) |
 | "It rang nine times" | curious | surprise | [Fact, not adjective](../techniques/believe.md) |
 | "while your hands are busy" | surprised | relief | [Benefit, not feature](../who/human.md) |
-| "I build it alone" and the opt-out | "who is this?" | trust | [Who answers for it](../techniques/believe.md) |
-| "Want me to send" | willing | the action | [Easy to answer](../techniques/act.md) |
+| "Want me to send" | curious | an easy choice | [Easy to answer](../techniques/act.md) |
+| Sam and the opt-out | "who is this?" | trust | [Who answers for it](../techniques/believe.md) |
 
 ## ❌ Before
 
@@ -32,9 +32,9 @@ Invented business, invented facts. In real work each fact comes from the client.
 >
 > I set up text booking for a salon near you: clients pick a slot while your hands are busy.
 >
-> Want me to send the two-minute example here?
+> Want me to send a sample booking conversation here?
 >
-> Sam, I build it alone. Your address is on your salon page. Say no and I stop.
+> Sam Lee, founder of ChairText. I found your email on your salon page. Reply “no” and I’ll stop.
 
 ## What the count says
 
@@ -42,8 +42,8 @@ Invented business, invented facts. In real work each fact comes from the client.
 |---|---|---|
 | egometer | 3 you / 6 I-we | 6 you / 5 I-we |
 | title | 5 words | 3 words |
-| words a sentence | 11.5 | 7.3 |
-| syllables for 100 words | 141 | 128 |
+| words a sentence | 11.5 | 7.5 |
+| syllables for 100 words | 141 | 132 |
 | hype or empty words | revolutionary, unique | none |
 | filler | none | none |
 
@@ -55,4 +55,4 @@ Invented business, invented facts. In real work each fact comes from the client.
 | "It rang nine times" | [Fact, not adjective](../techniques/believe.md) |
 | "while your hands are busy" | [Benefit, not feature](../who/human.md) |
 | "Want me to send" | [Easy to answer](../techniques/act.md) |
-| "I build it alone" | [Who answers for it](../techniques/believe.md) |
+| "Sam Lee, founder of ChairText" | [Who answers for it](../techniques/believe.md) |
