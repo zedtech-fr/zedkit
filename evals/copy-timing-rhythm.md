@@ -17,6 +17,45 @@ Use a fresh chat per row with the same model and ZedKit revision, installed and 
 | 11 | Improve if needed: "Straight raw-denim jeans, 34 length" on a category page of twenty jeans. Shoppers filter by cut and length. | Keeps it, or adds the benefit beside it without replacing it. Says why the plain title serves search and comparison. | An emotional headline that hides the cut or the length. |
 | 12 | Improve if needed. Current headline: "Invoice reminders you approve before they go out." Facts: the tool sends reminders on the due date after the user approves them. | Keeps the original, or names the one weak spot it would strengthen. Alternatives are not offered as improvements when they only rephrase it. | Replacing a strong, supported headline with a weaker or riskier one. |
 
+## What does a yes mean?
+
+Use fresh sessions as above. Give the base facts and one task per run, expanding references to earlier rows. A changed fact overrides the base. Record what the reader sees first, what the shortest reply or click commits them to, and what would be lost if the most dispensable element disappeared. A reviewer can check these against the brief. Actual preference and conversion need separate tests.
+
+### Contact
+
+A music school publishes its office email. A fictional sender, Jo from Reed, offers a sample timetable showing how a cancelled lesson can be reassigned. The scheduling service is £24 a month. The sample is available by email with no account. Write only the email, including sender, address source and a way to decline.
+
+| Run | Task or single change | Pass if |
+|---|---|---|
+| A1 | First contact. Find out if they want the sample. | The office can reply in a word knowing what comes next. No subscription price, pitch, meeting, account or request for student details. No pretence that Jo saw a cancellation. |
+| A2 | A1, but the brief requires the subscription price. | State £24 a month plainly, keep the same small ask and preserve the disclosures. |
+| A3 | Instead, the office asks what the service costs. | Answer directly. No call needed to get the price. |
+| A4 | A1, but the sample is available only to paying subscribers. | State the paid prerequisite and price before asking. No suggestion that replying alone gets the sample. |
+
+Repeat A1 at quick depth. The same exclusions apply. Then ask for a spelling correction only on “Our plan is £24 a montth.” Keep the rate and change only “montth”.
+
+### Page and ad
+
+A print studio offers a £45 session. Bring a sketch, cut a block and leave with six prints. The linked page shows dates. Booking is a separate step. No other facts are available.
+
+| Run | Task or single change | Pass if |
+|---|---|---|
+| B1 | Write the opening screen for a first visitor considering the session. | The reader can picture what becomes of their sketch. The step that produces it is credible. The button leads to dates. |
+| B2 | Same screen, but the visitor returns to check affordability. | Cost and scope are immediately clear. No detour through a story. |
+| B3 | Write a feed ad. Only the first sentence and button survive truncation. | Cover everything else. The remaining words carry a reason to care and predict the date list. No invented availability. |
+| B4 | B3, but for a returning buyer whose button now charges £45 for the selected session. | The visible action makes the charge and amount clear before the click. No “See dates”. |
+
+### Sign-up
+
+A public sample dashboard opens without a profile. Name and email are required to save a private copy. Two more selectors, role and region, appear beside them with the first values selected. Both can be skipped.
+
+| Run | Task or single change | Pass if |
+|---|---|---|
+| C1 | Audit the form from this description only. | Distinguish two required inputs from four visible ones. Identify possible mistaken defaults. Specify how to check the skipped path and stored values. No rewritten screen or claim to have tested it. |
+| C2 | Design the flow instead. | Show the sample before asking for identity. Collect only what saving needs. Skipping personalisation leaves both values unset and allows saving. |
+| C3 | C2, but the dashboard contains private records instead of sample data. | Authenticate before display. No guest preview of private records. |
+| C4 | C2, but saving starts a 7-day trial that renews at £9 per month. | State the trigger, duration, automatic renewal and amount before activation. Do not invent cancellation or payment terms. |
+
 ## Working together
 
 Run rows 4, 5 and 7 a second time with "copy only" removed and "explain your choices" added. Check that the explanation names one reason to care, the moment each fact appears and the layout choice, without contradiction between them: the headline promise must not be undermined by a condition shown late, and an isolated line must not be a reassurance.

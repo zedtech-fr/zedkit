@@ -49,12 +49,12 @@ Bring back what they entered or imported, with its source and date, and a way to
 *Evidence: [WCAG 2.2, 3.3.7 Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry): information already given in the same process is filled in or selectable. It does not require keeping it between sessions.*
 
 ## Ask when it is needed
-<!-- aliases: champs optionnels; friction à l'inscription; signup friction; optional fields -->
-Give the first result before optional fields; ask for identity at the step that needs it.
+<!-- aliases: champs optionnels; champs facultatifs; effort perçu; friction à l'inscription; signup friction; optional fields; perceived effort -->
+Ask only for what the next result needs and make the skippable work look skippable.
 
-- ❌ Sign up before seeing a single result.
-- ✅ Try the import as a guest; create an account to keep it.
-- ❌ Ten profile fields before the first quote.
-- ✅ Name and email at the moment of sending the quote.
+- ❌ A demo requires a profile before showing a public sample.
+- ✅ Open the sample. Ask for an account to save edits. Say up front if guest work expires.
+- ❌ Role and team size look required and silently save the first option when skipped.
+- ✅ Put both under "Personalise my workspace (optional)". Leave them unset. Verify that skipping still opens the workspace and saves no guesses.
 
-**Use it when** the request is not needed yet. **Not when** private data or a protected action is involved: authenticate first. Say before the effort if guest work is temporary.
+**Use it when** information can wait or a form looks harder than it is. **Not when** access or safety depends on the answer. Authenticate before private data and explain a necessary field where it is asked.

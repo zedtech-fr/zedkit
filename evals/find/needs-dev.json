@@ -1,5 +1,5 @@
 {
- "note": "Development families, separate from the tune and held families of needs.json. D01–D32 predate changes to French handling. D33–D37 exercise sales page guidance. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
+ "note": "Development families, separate from the tune and held families of needs.json. D01–D32 predate changes to French handling. D33–D37 exercise sales page guidance. D38–D41 cover the next decision. They may guide the choice of general rules. Held families are never used for that. Same limits: one author wrote the corpus and these needs, and no real user log was used.",
  "families": [
   {
    "family": "D01",
@@ -425,6 +425,50 @@
    "fr": "Comment conclure une page de vente ?",
    "en": "I need help closing a sales page",
    "also": "make the purchase commitment clear"
+  },
+  {
+   "family": "D38",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment obtenir une réponse à mon premier mail sans vendre ?",
+   "en": "How can I get a reply to a cold email without asking for a meeting?",
+   "also": "first outreach with one easy question",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/act.md#easy-to-answer"
+   ]
+  },
+  {
+   "family": "D39",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Comment montrer la transformation sur ma page de vente ?",
+   "en": "How can a sales page show the transformation the buyer wants?",
+   "also": "make the desired outcome tangible after delivery",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/sales-pages.md#the-moment-worth-buying"
+   ]
+  },
+  {
+   "family": "D40",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Ma publicité est coupée avant voir plus",
+   "en": "What belongs in the ad preview before See more?",
+   "also": "first visible lines of a feed ad",
+   "targets": [
+    "zedkit-copy:knowledges/techniques/hook.md#preview-zone"
+   ]
+  },
+  {
+   "family": "D41",
+   "split": "dev",
+   "kind": "need",
+   "fr": "Les champs facultatifs donnent l’impression que le formulaire est long",
+   "en": "Optional fields make signup look like too much effort",
+   "also": "reduce perceived effort in a signup form",
+   "targets": [
+    "zedkit-ux:knowledges/techniques/start.md#ask-when-it-is-needed"
+   ]
   }
  ]
 }

@@ -54,15 +54,15 @@ Before adding a line, ask whether removing a step would settle the doubt better:
 **Use it when** a button commits money, data, time or someone's reputation, or several reassurances compete for the same spot. **Not when** the click is free and reversible, or the reassurance would raise a worry the person did not have (a "no hidden fees" badge on a free download).
 
 ## Easy to answer
-<!-- aliases: question facile; réponse facile; obtenir une réponse -->
-End on a question a word or a day can answer.
+<!-- aliases: question facile; obtenir une réponse; premier contact; cold email -->
+Ask for the smallest reply that advances the conversation without assuming agreement to a meeting, a purchase or sharing data.
 
-- ❌ Let me know your thoughts.
-- ✅ Tuesday or Thursday?
-- ❌ I remain open to any discussion.
-- ✅ Should I hold the 10:00 slot?
+- ❌ First contact: "Tuesday or Thursday for a demo?"
+- ✅ "Want me to send the two-minute booking example here?"
+- ❌ After a buyer asks what delivery costs: "Can we hop on a call?"
+- ✅ "Delivery is €12. Would you like the collection address instead?"
 
-**Use it when** you write cold or follow up. **Not when** you need a detailed brief.
+**Use it when** a short answer is enough. **Not when** a decision needs more information. If they already agreed to meet, offer real times.
 
 ## Callback and takeaway
 <!-- aliases: conclusion; fin de l'article; terminer un texte; chute finale; idée à retenir -->
@@ -77,14 +77,14 @@ End on the point in one or two lines, recalling a detail from the opening.
 
 ## Postscript
 <!-- aliases: post-scriptum; PS; après la signature -->
-After the signature, one reason: a gift, a true date, the guarantee.
+Reserve a postscript for a useful aside the reader can safely miss.
 
 - ❌ PS: as I said above, contact us.
 - ✅ PS: the checklist is yours even if you never write back.
 - ❌ PS: do not forget to reply.
-- ✅ PS: the offer holds until the 30th, when the oven is serviced.
+- ✅ PS: the last page doubles as a shopping list. Take it to the market.
 
-**Use it when** you write an email or a letter. **Not when** it repeats the message.
+**Use it when** the aside helps independently. **Not when** it repeats the message or holds the only mention of a material term.
 
 ## Invite their story
 <!-- aliases: inviter à répondre; commentaires des lecteurs; demander leur histoire; faire réagir -->

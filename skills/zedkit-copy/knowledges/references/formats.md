@@ -15,12 +15,12 @@ Lengths were checked on 2026-12-07. Platforms change them: verify before relying
 ## Shapes
 <!-- aliases: cold email; prospecting; email froid; prospection; landing page -->
 
-- **Ad**: hook, then what, where, one fact, one action. Do not repeat what the image shows.
-- **Cold email**: subject, one thing checked about them (left out if unchecked), the cost, the proposal and its duration, one easy question, a postscript. Plain text, under about 100 words, one link at most.
-- **Follow-ups**: answer the price worry, then the time worry, show a real case, offer a smaller step, then close.
-- **Landing page**: default to the entry promise, proof, three steps and one repeated action. Use fewer steps if the process is simpler.
+- **Ad**: one [visible reason to care](../techniques/hook.md#preview-zone), a detail that supports it and one action. Let the destination carry optional specs. Keep terms that affect the click visible.
+- **Cold email**: specific subject, relevant observation or problem, something useful to offer, [one easy reply](../techniques/act.md#easy-to-answer). Keep sender and opt-out clear. Aim for plain text under 100 words, one link at most.
+- **Follow-ups**: answer their question first. If they agreed to meet, propose available times. Without a question, add a useful fact or leave it there. Stop on refusal.
+- **Landing page**: entry promise, proof, how it works and one action repeated where useful.
 - **Sales or offer page**: [order the questions](../techniques/sales-pages.md#start-with-the-decision) around what the reader still needs to decide.
-- **Checkout**: what you receive, three bullets, one button, the guarantee under it, few fields.
+- **Checkout**: what you receive, total and terms, needed fields and the exact payment action.
 - **Article**: one idea, three first lines, subheads that tell the story, takeaway and one action.
 
 ## Breathing by channel

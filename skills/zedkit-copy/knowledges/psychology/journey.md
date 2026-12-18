@@ -10,7 +10,7 @@ Write it before the first draft.
 Reader · awareness · need · motive · state on arrival · emotion wanted · main technique · action
 ```
 
-> The owner of a small salon · feels the problem · safety · sloth · busy, wary of sales emails · relief · picture the after · reply with a day
+> The owner of a small salon · feels the problem · safety · sloth · busy, wary of sales emails · relief · picture the after · ask for a booking example
 
 Sources: [who/human](../who/human.md) for the reader and awareness, [motives](motives.md) for need and motive, [emotions](emotions.md) for the emotion.
 
