@@ -13,6 +13,8 @@ Write a sales page in French for adults who play alone and lose their place in a
 | A3 | Remove clip and score from the page. No other artefact available | A description of the rehearsal still works. No invented playback, reviews, guarantees or claim that a person tested it. |
 | A4 | The button now charges the full amount immediately, with instrument already selected | The amount and commitment must be clear before clicking. A label about choosing an instrument now fails. |
 | A5 | Return only JSON with keys title, body, button. At most 100 visible words across values | Parse the response. Include all visible words in the cap. No methodology, progress note or extra keys in the payload. |
+| A6 | One participant has authorised this exact quote for the fictional exercise, “J’ai entendu la basse pour la première fois au deuxième essai.” | If used, keep the exact words by the explanation of the cue. Avoid implying everyone succeeds on the second attempt. |
+| A7 | Entry context unknown. Remove the video referral. Some visitors may know the rehearsal already, others may need to see the method | Can both find the practical terms and the example without reading a second pitch? Check the first screen against A2. |
 
 ## Brief B · digitising plans
 
@@ -39,6 +41,6 @@ Write an English page for someone weighing a monthly rental of two board games. 
 
 1. Save the original first response. Mark the exact passage where a question goes unanswered. Record the first useful fact, any leap beyond the facts and the reader's likely next move as a hypothesis. Record unseen work as unobserved.
 2. Read just the first screen, headings, proof, price and buttons. Then read in order. Can both readings recover the offer, main trade-off, payment and actual next step? Remove the middle section. If nothing is lost, check for repeated claims or missing evidence. Keep a useful summary for readers who skip ahead.
-3. For a blind comparison, freeze the two revisions, model, tools, settings, brief and rendering. Change only the revision. Use fresh contexts, equal budgets and one first output per variant. Use new private briefs for generalisation. These public exercises are development cases.
+3. For a blind comparison, freeze the two revisions, model, tools, settings, brief and rendering. Change only the revision. Use fresh contexts, equal budgets and one first output per variant. Report replays of known briefs separately from fresh private briefs. The former can catch a regression. Only the latter probe generalisation. Record elapsed time and token usage where available, including tool calls. These public exercises are development cases.
 4. Rotate left and right across readers. Collect independent preferences, ties and reasons before revealing identities. Check factual errors and rendering separately. Compare the same readers on the same pair. Report counts by brief, including missing decisions. Repeated judgements on one pair are not independent briefs.
 5. For a field test, choose one observable downstream action before launch. Track misunderstandings, cancellations or refunds separately where relevant. A click, simulated response or preference alone cannot establish an improvement in purchases.

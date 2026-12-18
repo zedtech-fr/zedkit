@@ -13,9 +13,7 @@ description: The entry point of ZedKit. Start here when someone calls ZedKit by 
 
 For a new ad, product page, dashboard or journey review, pass the decision to the owner below even if the answer fits on one line. Have `zedkit-copy` apply its reader step before writing or evaluating the words. For an interface, `zedkit-ux` checks the task first. Carry the reader's question, the available evidence and the step where each fact is needed across screens. Check whether they actually affected the result. Keep this internal unless asked. Skip for mechanical fixes and lookups.
 
-For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows. Preserve explicit edit limits and audit-only scope.
-
-For a whole sales page, route to the sales page loop in `zedkit-copy` before outlining. At consolidation, check the assembled page against the intended decision, including what happens after the click. Return a gap to the angle, order, passage or destination that caused it. Reuse the copy checks and respect the requested depth and scope.
+For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows. For a whole offer, use its sales page loop before outlining. Preserve explicit edit limits and audit-only scope.
 
 ## Intake: is the intent clear?
 

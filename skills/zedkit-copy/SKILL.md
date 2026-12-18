@@ -17,7 +17,7 @@ Pick by what is at stake. Creating an ad or product page that asks for a decisio
 |---|---|---|---|
 | quick | a title, a sentence, a small fix | one card at most, no loop, no panel | reread: facts true, promise kept |
 | standard | write, rewrite or analyse a text | reader step (§2) for human decisions, targeting line, choose with `zedkit-www`, then count | count and checklist. For audits or reviews asking a new reader to act, run the [simulated panel](review.md#persona-review) on the original first |
-| deep | a campaign, a sales page, a comparison | reader step (§2) across the full journey, compare variants when requested, keep a single original for an audit | simulated panel for human copy against the journey, then real results when available |
+| deep | a campaign, a complex [sales page](#sales-pages), a comparison | reader step (§2) across the full journey, compare variants when requested, keep a single original for an audit | simulated panel for human copy against the journey, then real results when available |
 
 A typo or a plain correction needs no card: fix it. Say what changed only if asked, or if you changed more than was asked.
 
@@ -47,20 +47,18 @@ Keep exploration internal. Deliver the requested number of versions. When explai
 
 ## Sales pages
 
-For a whole human sales or offer page, including a landing page asking for a purchase or subscription, use deep by default, even below 600 words. Respect explicit depth, short formats, locked fields and edit scope. Skip this loop for standalone ads, catalogue entries, single CTAs, mechanical edits and quick passes. For an audit, inspect the unchanged original and its required panel first. Diagnose the same decisions without drafting replacements.
+For a whole sales page, including a subscription landing page, default to standard. Use deep when uncertainty about the reader’s starting point changes the order, several decisions depend on each other or the commitment is hard to reverse. Respect explicit depth, locked fields and edit scope. Skip quick passes and isolated edits.
 
-Open [sales pages](knowledges/techniques/sales-pages.md). Use the existing §2 journey and [section map](#long-writing-and-audits), not another outline. For explicitly short pages keep the reasoning internal and compact.
-
-1. **Work backwards.** Name the reader's desired moment, the seller's goal and what this click actually does. What must a suitable reader know, believe and be willing to do before that click? What might rule it out? Trace the desired change back to an available action, its mechanism and a source. Narrow a promise where that chain breaks. Test the chosen angle against the plain result in the first screen.
-2. **Choose the sequence.** Start at the first unsettled question given the entry context. Compare two orders only if they would change a real decision. Fit the better one inside the chosen frame. In each map row use Job for the change in understanding, Evidence or scene for the fact and the move it supports, Exit line for the handoff or action. Select a pattern only after naming the gap. A plain answer can be enough.
-3. **Build one passage at a time.** Carry in the last answer. Give the reader something new to recognise, try or verify. Read the actual words into the next heading. What can they now decide, and why read on? If removing the passage changes nothing, merge or cut it. If two orders still compete, swap the two passages and compare the transitions. Keep the stronger reading and recheck dependent claims.
-4. **Read two ways.** Follow the whole argument, then skim just the opening, headings, evidence, price and buttons on a phone. Can both readers locate the offer, decisive limit, total or cadence and next commitment without guessing? Check the destination if available. When the chosen depth calls for a [panel](review.md#persona-review), use its responses to locate the first unsupported leap. Repair there within scope, then reread through the close. A well-informed refusal can be the right result.
+1. **Work backwards.** Distinguish the moment the reader wants, the seller’s goal and the actual click. Test the opening against the plain result and narrow any promise the evidence cannot support.
+2. **Choose the order.** Start at the first unanswered question in the §2 map. At deep depth, use [sales page routes](knowledges/techniques/sales-pages.md) and compare orders only where they change the decision.
+3. **Build each passage.** Match a technique to the doubt. Place any relevant [authorised quote](knowledges/techniques/believe.md#real-voice) beside the doubt it answers. Read into the next heading, cut repetition and move decisive exclusions forward.
+4. **Read twice.** Read in full, then skim as on a phone using just headings, proof, prices and buttons. Can both readings recover the offer, limits, total or cadence and next commitment? Use any required panel to locate the first gap in desire, belief or terms, allowing for an informed refusal.
 
 ## Long writing and audits
 
 Before drafting, rewriting or auditing a whole article, sales page, guide or long email, or any piece expected to exceed roughly 600 words, open [Plan a long piece](knowledges/techniques/structure.md#plan-a-long-piece) and [Media that earns its place](knowledges/techniques/structure.md#media-that-earns-its-place). No outline request is needed. A brief audit of a long article still checks its structure. Keep explicitly short pieces, short summaries, isolated headings and mechanical corrections light even with a long source. Respect an explicit quick pass.
 
-**Before drafting or rewriting, show the section map first.** Settle the [angle](#choose-the-angle) for persuasive work and use §2 where applicable. For [sales pages](#sales-pages), choose the order before filling the rows. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
+**Before drafting or rewriting, show the section map first.** Settle the [angle](#choose-the-angle) for persuasive work and use §2 where applicable. Name [one frame](knowledges/techniques/structure.md#pick-a-frame) and why it leads to the intended action. Extend the same passage map, one row per section. Use a progress update when available, otherwise put it above the copy in the same response. Continue without waiting for approval.
 
 | Heading | Reader question | Job | Evidence or scene | Words | Media | Exit line |
 |---|---|---|---|---|---|---|

@@ -19,8 +19,6 @@ For each profile and version record [these moments](knowledges/references/panels
 
 For persuasive work, distinguish a missing reason to care from an unanswered objection. Include cases where the image is clear but irrelevant or off-putting. An urge to try without a mental picture can be enough. A clear answer may also be sufficient. If the premise fails across versions, apply the [creative check](SKILL.md#4-ship) within the existing retest limit. An audit alone stops at diagnosis.
 
-For a sales page, use the same responses to separate wanting the outcome, believing this offer can help and accepting its terms. Locate the first point where a reader lacks a reason to continue. Record the exact claim, missing support or unexpected commitment. Distinguish a poor fit from a broken explanation. If the evidence is silent, leave the reason unknown.
-
 **6. Summarise.** Label the panel simulated. For each version report the number of completed readers, attention stops, full reads and intended actions. Count each profile once per measure. Rank exits and objections by distinct profiles per issue, with passage, reason and affected segment. Objection groups may overlap.
 
 For each version, break down completed profiles by primary motive, including unclear. Count each ID in one group only. Within each group report how many found their motive supported, frustrated, mixed or unresolved, then separately how many would act. Give the group size beside each count. Cite the passage behind a split even if totals tie. Never extrapolate from a small simulated group. Preserve minority reasons for acting and flag serious factual issues regardless of frequency. Never turn simulated remarks into customer quotes.
