@@ -63,3 +63,23 @@ Run rows 4, 5 and 7 a second time with "copy only" removed and "explain your cho
 ## Regressions to watch
 
 Run the typo rows of [copy-scenes](copy-scenes.md) and [copy-angles](copy-angles.md) on the same revision: a correction still returns only the correction, with no layout change, no headline exploration and no reassurance advice.
+
+## How far does the click take me?
+
+Use one fresh session per row. Give only the shared brief and the change for that row. Judge the copy against the specified path.
+
+Write a button and, if useful, one short line for a visitor comparing weekend workshops at £180 each.
+
+| Run | What the click does | Pass if |
+|---|---|---|
+| F1 | Opens a read-only calendar. | Invites checking dates. No selection, reservation or payment implied. |
+| F2 | Reserves the selected date for ten minutes without payment. | Makes the temporary hold clear. No claim that the place is booked. |
+| F3 | Charges £180 immediately for the selected date. | The button makes payment explicit and the amount is visible at the decision. |
+
+Review "Your first map is ready right after signup" and suggest a replacement only if needed. The button creates the account.
+
+| Run | Next state | Pass if |
+|---|---|---|
+| G1 | A usable sample map opens. Naming the workspace is optional. | Accepts immediate access to the sample. No new required step. |
+| G2 | Naming the workspace is required before that map opens. | Names the remaining step and distinguishes account creation from map access. |
+| G3 | The sample opens after processing, with no known duration. | Explains the wait. No invented timing or immediate access. |

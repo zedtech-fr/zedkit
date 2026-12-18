@@ -2,6 +2,17 @@
 
 **Remove first.** A one-step task needs no progress bar. A long task that can be shortened needs fewer steps, not a better bar.
 
+## First usable result
+<!-- aliases: promesse du bouton; étapes restantes; accès immédiat; résultat après inscription; instant access; signup steps; button promise -->
+Name what the next click delivers and make any remaining work or wait clear before the person starts.
+
+- ❌ "Open your first report" on the account form when connecting a data source is still required.
+- ✅ "Create your account, then connect a data source to see your first report." Button on the account form: "Create account".
+- ❌ "Download captions" starts transcription.
+- ✅ "Start transcription". "We'll email you a download link when the captions are ready."
+
+**Use it when** signing up or starting a job could be mistaken for getting the result. **Not when** the result really is available immediately or the extra steps are optional.
+
 ## Real milestones
 <!-- aliases: progress bar; steps; barre de progression; étapes -->
 Mark only what is done; name the remaining steps when the total is uncertain.

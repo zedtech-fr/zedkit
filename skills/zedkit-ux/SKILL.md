@@ -33,7 +33,7 @@ A one-word confirmation button can trigger something irreversible: that is deep.
 4. When it is done, can they close the product calmly? If the task repeats, what event in their life justifies coming back?
 5. What must we observe to accept the journey, and what observation would prove us wrong?
 
-For standard and deep work, start with the decision most likely to change the outcome. Use the routes below if motivation, trust or uncertainty could change the flow. Compare **what looks required** with **what actually blocks progress**. When testing is authorised, skip optional inputs through to the first result. Flag untested paths. Show decisive conditions before commitment. At each decision, remove the source of doubt or answer it with a verified fact. Keep the current design unless there is evidence a change helps. Reuse this context for wording. Skip mechanical fixes.
+For standard and deep work, start with the decision most likely to change the outcome. Use the routes below if motivation, trust or uncertainty could change the flow. Compare **what looks required** with **what actually blocks progress**. Trace any promise of immediate access through required steps and waits to the [first usable result](knowledges/techniques/progress.md#first-usable-result). When testing is authorised, try skipping optional inputs all the way there. Flag untested paths. Show decisive conditions before commitment. At each decision, remove the source of doubt or answer it with a verified fact. Keep the current design unless there is evidence a change helps. Reuse this context for wording. Skip mechanical fixes.
 
 ## Method
 
@@ -65,7 +65,7 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 | When | Open | Look for |
 |---|---|---|
 | first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, what can wait |
-| where they are in a process | [progress](knowledges/techniques/progress.md) | milestones, what just happened, scores |
+| where they are in a process | [progress](knowledges/techniques/progress.md) | remaining work, milestones, what just happened, scores |
 | defaults, suggestions, choices, exits | [control](knowledges/techniques/control.md) | suggestion against confirmation, reversible defaults |
 | an error, leaving, coming back, a repeat | [recover](knowledges/techniques/recover.md) | safe repeats, stopping cleanly, a reason to return |
 | a test with people, a measure after release | [measure](knowledges/references/measure.md) | task test, first value, five measures |
