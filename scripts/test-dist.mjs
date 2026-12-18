@@ -97,7 +97,7 @@ test("each package holds what it should and nothing else", () => {
   const chatgpt = files(pkg("ChatGPT"));
   const skills = files(pkg("Skills"));
   const strip = (list, prefix) => list.filter((n) => !n.startsWith(prefix));
-  assert.deepEqual(strip(claude, "skills/"), [".claude-plugin/plugin.json", "LICENSE"]);
+  assert.deepEqual(strip(claude, "skills/"), [".claude-plugin/icon.png", ".claude-plugin/plugin.json", "LICENSE", "README.md"]);
   assert.deepEqual(strip(chatgpt, "skills/"), ["LICENSE", "assets/zedtech.svg", "plugin.json"]);
   assert.deepEqual([...new Set(skills.map((n) => n.split("/")[0]))].sort(), ["ZEDKIT-LICENSE", ...SKILL_NAMES]);
   for (const list of [claude, chatgpt]) for (const name of SKILL_NAMES) assert.ok(list.includes(`skills/${name}/SKILL.md`), name);
@@ -185,6 +185,7 @@ test("the marketplace is valid for Claude Code and installs from a clean config"
     const installed = sh("plugin", "install", "zedkit@zedkit");
     assert.equal(installed.status, 0, installed.stdout + installed.stderr);
     const cache = join(s.dir, ".claude/plugins/cache/zedkit/zedkit", V);
+    assert.ok(existsSync(join(cache, ".claude-plugin/icon.png")));
     for (const name of SKILL_NAMES) assert.ok(existsSync(join(cache, "skills", name, "SKILL.md")), name);
     const found = run(join(cache, "skills/zedkit-find/scripts/find.mjs"), ["search", "--query", "commit message", "--json"], { cwd: s.dir });
     assert.equal(JSON.parse(found.out).results[0].id, "zedkit-copy:knowledges/who/machine.md#messages-that-say-why");

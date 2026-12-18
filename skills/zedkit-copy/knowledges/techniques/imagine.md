@@ -73,10 +73,10 @@ Find the first ordinary moment the reader can take the lead, even when someone e
 
 - ❌ A caterer delivers dinner ready to serve. "You dream of being the perfect host."
 - ✅ "Two words for the group chat. 'My place.' We deliver dinner ready to serve."
-- ❌ A class lets each student count in the band and rehearse a verse twice. "Become a fearless performer in one night."
-- ✅ "Count the band in. Play the first verse together. Want another go? Take it from the top."
+- ❌ A bakery owner uses a preorder list to set loaves aside. "Check each order, label the bags and sort them by name."
+- ✅ "Even with the shelves empty, you can reach behind the counter and say, 'I saved yours.'"
 
-**Use it when** a choice, gesture or possible line of dialogue makes the change tangible. **Not when** it assigns the provider's work to the reader, passes invention off as testimony or promises an outcome beyond the facts.
+**Use it when** a choice, gesture or possible line of dialogue makes the change tangible. **Not when** the picture shows the effort, assigns someone else's work to the reader, invents testimony or promises an unsupported result.
 
 *Evidence: [Elder and Krishna (2012)](https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/661531), mental simulation raises intent; it backfires on unpleasant use.*
 

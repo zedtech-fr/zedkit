@@ -40,7 +40,13 @@ export function packages(root) {
     },
     {
       fileName: `ZedKit-Claude-${v}.zip`,
-      entries: [...skillFiles(root), file(root, ".claude-plugin/plugin.json"), file(root, "LICENSE")],
+      entries: [
+        ...skillFiles(root),
+        file(root, ".claude-plugin/plugin.json"),
+        file(root, ".claude-plugin/icon.png"),
+        file(root, "distribution/claude/README.md", "README.md"),
+        file(root, "LICENSE"),
+      ],
     },
     {
       // The skills folders alone: unzip into ~/.agents/skills (Codex) or into any agent's skills folder.
