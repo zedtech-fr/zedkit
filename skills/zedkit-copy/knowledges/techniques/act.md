@@ -24,7 +24,7 @@ Put the action in the link text, inside a sentence that leaves a choice.
 
 ## Reassure first
 <!-- aliases: rassurer; lever les craintes; garantie; rassurance -->
-Before asking, answer: what if I am wrong, will it take long, what happens next?
+Before asking, answer: what if I am wrong, will it take long, what happens next? Which one, and where: [reassurance for this click](#reassurance-for-this-click).
 
 - ❌ Sign up now.
 - ✅ Two fields, no card. You see your first report right away.
@@ -32,6 +32,26 @@ Before asking, answer: what if I am wrong, will it take long, what happens next?
 - ✅ Nothing is charged today. Cancel from your account.
 
 **Use it when** the step feels risky. **Not when** it costs nothing and they know it.
+
+## Reassurance for this click
+<!-- aliases: réassurance; réassurance près du bouton; éléments de réassurance; trop de réassurance; quoi mettre sous le bouton; CTA reassurance; trust badges; reassurance overload -->
+Beside each button, put the one verified fact that answers the doubt this click raises, not every reassurance you have.
+
+Size the click first: the money it commits, the effort, whether it can be undone, and what it risks socially or at work. Then name the most likely doubt left at that moment and pick the strongest true fact against it. Adding to the cart commits nothing; paying does. Sending in someone's name risks a relationship; saving a draft does not.
+
+Fictional jeans at 149 €, facts available: free returns for 30 days, three interest-free instalments, guest checkout, made in France, dispatch within 48 business hours.
+
+- ❌ All five facts under the "Add to cart" button, and again under "Pay".
+- ✅ Beside the size picker: the size guide and "free returns for 30 days". Beside the price: "or pay in 3 instalments, no fees". At the start of checkout: "No account needed". Beside delivery: "Dispatched within 48 working hours". Made in France with the construction details.
+
+Fictional client-reminder tool, the user is about to turn on automatic emails to their own clients.
+
+- ❌ "Secure. GDPR compliant. 99.9% uptime." under "Activate reminders".
+- ✅ "You'll see each email before it goes. Pause any client in one click." with a link to preview the first one.
+
+Before adding a line, ask whether removing a step would settle the doubt better: a guest checkout beats a sentence explaining why the account is quick. Never invent a guarantee, a delivery date or a return term, and never hide a condition that changes the decision to make the button look safer.
+
+**Use it when** a button commits money, data, time or someone's reputation, or several reassurances compete for the same spot. **Not when** the click is free and reversible, or the reassurance would raise a worry the person did not have (a "no hidden fees" badge on a free download).
 
 ## Easy to answer
 <!-- aliases: question facile; réponse facile; obtenir une réponse -->

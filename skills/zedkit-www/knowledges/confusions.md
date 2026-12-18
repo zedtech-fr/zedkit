@@ -18,7 +18,7 @@ When a result fails, the first job is to say which line of the record was wrong.
 ## Choice or moment
 <!-- aliases: choix ou moment; mauvais emplacement -->
 
-The right technique can fail only because of where it sits. If it works elsewhere in the same text, the fault is When, not What.
+The right technique can fail only because of where it sits. If it works elsewhere in the same text, the fault is When, not What. To place it again, see [moments](moments.md).
 
 ## Context or execution
 <!-- aliases: contexte ou exécution; technique mal appliquée; mauvais lecteur visé -->

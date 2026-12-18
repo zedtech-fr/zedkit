@@ -39,7 +39,7 @@ At quick depth make one direct judgement without a variant exercise. For an audi
 
 **Explore instead** if several genuine reasons compete, the original is generic or interchangeable, the stakes warrant comparison or the user requests alternatives. These triggers override brevity at standard depth. For full exploration at standard depth and for deep drafting or rewriting, open [different reasons to care](knowledges/techniques/hook.md#different-reasons-to-care) and choose what might move this reader. For a scene, open [picture the after](knowledges/techniques/imagine.md#picture-the-after). For a feeling or the excitement of getting started, open [emotions](knowledges/psychology/emotions.md) and find the real detail that could spark it. Any one can carry the piece. Exclamation marks and claims of excitement prove nothing. Follow all three steps.
 
-1. **Start on a blank page.** From the goals and facts alone, sketch a natural opening and what it might evoke. Try another reason to care, such as a pleasure in using the product, a familiar snag removed or pride in the result. Add a plain, direct option. Changing synonyms, order or punctuation earns no extra option. Never invent a benefit to fill a slot.
+1. **Start on a blank page.** From the goals and facts alone, sketch a natural opening and what it might evoke. Try another reason to care, such as a pleasure in using the product, a familiar snag removed or pride in the result. From a product name or a feature list, climb [from the name to why it matters](knowledges/techniques/hook.md#from-the-name-to-why-it-matters) only as far as a fact carries. Add a plain, direct option; on a listing, a comparison or a label it often wins ([keep the plain title](knowledges/techniques/hook.md#keep-the-plain-title)). Changing synonyms, order or punctuation earns no extra option. Never invent a benefit to fill a slot.
 2. **Compare on equal terms.** Include the original if supplied. For each, ask what the reader might picture, feel or be eager to try, why that matters, and whether the next step follows. Reject unsupported claims and misleading omissions. Choose the most credible, distinctive route to the goal. Keep a strong original on a tie, strengthen a weak spot, rewrite a good idea in human language, change the angle or start over if the premise gets in the way.
 3. **Carry the idea through.** In an ad, connect the opening to what the click opens. On a sales page, show the experience in use, what makes it possible and the limits before commitment. In an email, give the recipient a reason to answer without pretending to know their day. Keep required facts and decision-changing conditions visible. Leave optional detail for a verified destination only where postponing it cannot mislead.
 
@@ -98,7 +98,7 @@ For these decisions, map each key passage before drafting or reviewing. Use one 
 | Passage | Reader question or hesitation (hypothesis) | Relevant fact or missing information | Wording, placement or next action |
 |---|---|---|---|
 
-Check the result against each row. Keep the map out of copy-only deliveries. Include it when the user asks for the journey or supporting evidence.
+Check the result against each row. Place each fact at the step where its doubt appears; leave out a reassurance nobody needs there; never postpone a condition that changes the decision. When a fact could sit at several steps, read `zedkit-www:knowledges/moments.md`. Keep the map out of copy-only deliveries. Include it when the user asks for the journey or supporting evidence.
 
 In a review, compare what is promised with what the reader can actually do next. In a rewrite, preserve material limits where they affect the choice. Never invent reassurance. Reuse an assessment already made for this decision. If a reference is unavailable, state the gap in the report and work from known facts.
 
@@ -128,7 +128,7 @@ Open the one family that matches. A card says when a technique works in general;
 | You want to | Open | Look for |
 |---|---|---|
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
-| stop them | [hook](knowledges/techniques/hook.md) | a reason to care, an angle, a title or a first line |
+| stop them | [hook](knowledges/techniques/hook.md) | a reason to care, from a product name to why it matters, a plain title to keep, an angle, a first line |
 | order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
 | keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
@@ -136,9 +136,9 @@ Open the one family that matches. A card says when a technique works in general;
 | bring them to agree | [persuade](knowledges/techniques/persuade.md) | framing, anchors, risks of pressure |
 | be believed | [believe](knowledges/techniques/believe.md) | facts, mechanism, owned mistake, limits |
 | make the offer | [offer](knowledges/techniques/offer.md) | value before price, risk, deadline, first step |
-| get the action | [act](knowledges/techniques/act.md) | one action, reassurance, the reply |
-| fix the sentences | [style](knowledges/techniques/style.md) | rhythm, concrete words, cutting |
-| fit a channel | [formats](knowledges/references/formats.md) | lengths and shapes of an ad, an email, a page |
+| get the action | [act](knowledges/techniques/act.md) | one action, the reassurance this click needs, the reply |
+| fix the sentences or their layout | [style](knowledges/techniques/style.md) | rhythm, paragraphs that breathe, one line left alone, concrete words, cutting |
+| fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
 | write in someone's voice | [brand](knowledges/references/brand.md) | how to build a profile, where it lives |
 | see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md) | a rewrite and the cards behind it |
 
@@ -151,6 +151,8 @@ To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledge
 ## 4. Ship
 
 **Read persuasive copy cold before delivery.** Cover the brief. What comes to mind, if anything? What do you feel or suddenly want to try? Which exact words did that? What would they want to do next, and why? A vivid picture of the product alone can still leave the reader outside it. A problem needs a credible way forward. A direct answer can win when certainty is the goal. Read aloud for language a person would actually use. If a competitor could swap in its name unchanged, look for a more specific cue.
+
+**See it as it will appear.** For persuasive copy, short ads included, picture it on the screen where it will be read (a phone feed, an inbox, a product page, an app). Is it one block a thumb would scroll past, or a stack of single lines? Group sentences that do one job, break where the idea changes, keep a claim with its proof, leave at most one line alone where it earns the pause, and check that the breaks survive the output format ([paragraphs that breathe](knowledges/techniques/style.md#paragraphs-that-breathe), [breathing by channel](knowledges/references/formats.md#breathing-by-channel)). A one-line text, a fixed field or a minimal edit needs none of this. Never change the words or the author's paragraphing to fit a layout habit.
 
 **Human pass.** Before delivering persuasive copy or long-form, hunt the [AI tells](knowledges/references/ai-tells.md): inflated significance, buzzwords, padded triplets, reflex "not just X", "serves as", decorative punctuation, summary endings, uniform rhythm, French filler. A word is a tell when it carries no fact: cut it or prove it, then fill the hole with a true detail from the facts you have. Never invent one; with none, cut and say which detail is missing. Facts, numbers, conditions, the angle and a supplied voice never move. Skip the pass for a correction-only, minimal-edit or copy-only request; there, fix what was asked and nothing else.
 
