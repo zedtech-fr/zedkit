@@ -151,6 +151,7 @@ Open the one family that matches. A card says when a technique works in general;
 | bring them to agree | [persuade](knowledges/techniques/persuade.md) | framing, anchors, risks of pressure |
 | be believed | [believe](knowledges/techniques/believe.md) | facts, mechanism, owned mistake, limits |
 | make the offer | [offer](knowledges/techniques/offer.md) | value before price, risk, deadline, first step |
+| fix the offer itself, before its words | [offer building](knowledges/references/offer-building.md) | how value is weighed, anatomy, one bonus per objection, guarantees and rights, pricing models, reductions in France |
 | get the action | [act](knowledges/techniques/act.md) | one action, the reassurance this click needs, the reply |
 | fix the sentences or their layout | [style](knowledges/techniques/style.md) | rhythm, paragraphs that breathe, one line left alone, concrete words, cutting |
 | keep track across texts: a series, a publishing rhythm, a reader you write for every week | [registers](knowledges/references/registers.md) | the promise register, the text journal with ten checks, empathy as a practice |

@@ -57,6 +57,7 @@ A scene imagined inside a story or an article is free. Next to an offer, a chang
 
 - **Meta ads**: never assert or imply a personal attribute (health, weight, age, money, religion, orientation). Talk about the benefit: "Are you in debt?" → "Check your budget in 20 minutes."
 - **France, consumers**: the final order button must state the obligation to pay (Code de la consommation, L221-14). No unprovable factual claim (see [claim or imagery](#claim-or-imagery)).
+- **France, price reductions**: the previous price shown is the lowest of the 30 days before the reduction (L112-1-1); no reduction without that record ([price reductions](offer-building.md#price-reductions-the-french-rule)).
 - **France, sectors**: strict rules for alcohol (loi Évin), health, slimming, cosmetics, food, finance.
 - **Email, B2B in France and EU**: relevant to their job, say who you are and where the address comes from, opt-out from the first message. Consumers generally need prior consent.
 - **Tracking pixels in email** (France): generally need prior consent, with narrow exemptions (CNIL recommendation, published April 2026). Simplest: none.
