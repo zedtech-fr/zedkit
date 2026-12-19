@@ -7,7 +7,7 @@ Levers that work in the product rather than in the words. Each one works best wh
 Let the person enter their own figures and see the consequence they compute, labelled as a simulation.
 
 - ❌ "Our clients gain 30% more orders."
-- ✅ "Visitors a month: [ ] Orders a month: [ ] Average basket (€): [ ]. Hypothesis: one more order per 100 visitors. Result: visitors ÷ 100 × average basket = [their amount] € more a month. Simulation from your figures, not a promise."
+- ✅ "Visitors a month: [ ] Orders a month: [ ] Average basket (€): [ ]. Today: orders ÷ visitors = [their rate] %. Hypothesis: one more order per 100 visitors. Extra orders = visitors ÷ 100, never more than visitors − orders. Result: extra orders × average basket = [their amount] € more a month. Simulation from your figures, not a promise."
 - ❌ The simulator fills in a flattering default traffic.
 - ✅ The fields start empty, with an example clearly marked as an example.
 

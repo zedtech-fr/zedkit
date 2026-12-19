@@ -86,7 +86,7 @@ Complete a proven start, then keep only the drafts the text can honour.
 - ❌ Notes on our hiring.
 - ✅ Before you hire your first apprentice, ask these three questions.
 
-Write at least fifteen, keep three, and file the others: a rejected title often makes a subhead or an opening line. "How to" serves often because it promises a method the reader can picture; that is a reason to try it, not a reason to prefer it.
+A starting heuristic: write about fifteen, keep three, and file the others; fewer for a short format, more when the stakes are high. a rejected title often makes a subhead or an opening line. "How to" serves often because it promises a method the reader can picture; that is a reason to try it, not a reason to prefer it.
 
 **Use it when** you need many drafts fast, or every draft sounds alike. **Not when** the formula promises more than the text holds, or the page is a listing where [the plain title](#keep-the-plain-title) wins.
 

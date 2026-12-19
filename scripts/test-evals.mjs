@@ -80,9 +80,18 @@ test("the routing briefs are well formed, frozen, and every frozen id still reso
   }
 });
 
-test("the routing report runs and says what moved", () => {
-  const out = runNode(join(ROOT, "scripts/eval-routing.mjs"), ["--json"]);
+test("the routing report runs, says what moved in the shape the PRs quote, and guards its reference", () => {
+  const script = join(ROOT, "scripts/eval-routing.mjs");
+  const out = runNode(script, ["--json"]);
   assert.equal(out.code, 0, out.out);
-  const { summary } = JSON.parse(out.out);
-  assert.ok(summary.briefs > 0 && Array.isArray(summary.pushed_out));
+  const { summary, rows } = JSON.parse(out.out);
+  assert.ok(Number.isInteger(summary.briefs) && summary.briefs > 0, "briefs counted");
+  assert.ok(Number.isInteger(summary.kept_first) && summary.kept_first <= summary.briefs, "kept first counted");
+  for (const key of ["pushed_out", "status_changed", "controls_with_new_entries"]) assert.ok(Array.isArray(summary[key]), `${key} listed`);
+  assert.ok(rows.every((r) => "kept" in r && Array.isArray(r.entered) && Array.isArray(r.now)), "each row says what moved");
+  const before = readFileSync(join(ROOT, "evals/routing/briefs.json"), "utf8");
+  assert.equal(runNode(script, ["--freeze"]).code, 3, "an existing reference is not overwritten without --force");
+  assert.equal(runNode(script, ["--frezee"]).code, 2, "an unknown argument is refused");
+  assert.equal(runNode(script, ["--force"]).code, 2, "--force alone is refused");
+  assert.equal(readFileSync(join(ROOT, "evals/routing/briefs.json"), "utf8"), before, "the reference is untouched");
 });

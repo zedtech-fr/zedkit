@@ -1,6 +1,8 @@
 # Write for someone, in someone's voice
 
-The brand context is private: keep it in the person's own project, never in a public repository, and never in this kit. Every copy task reads it when it exists; none invents it when it does not.
+Every example here is fictional: quotes, dates and figures are invented to show the shape.
+
+The brand context is private: keep it in the person's own project, never in a public repository, and never in this kit. A copy task reads the parts it needs when the context exists (Copy, §2); none invents it when it does not.
 
 ```
 brand/
@@ -15,6 +17,11 @@ brand/
 ```
 
 A line with no source is a hypothesis and is marked as one. A fact about the project comes from the project, never from this file.
+
+## Where it lives
+<!-- aliases: dossier brand; où ranger le contexte de marque; garder privé; gitignore; brand folder -->
+
+In the person's project, in a folder their tools can read and nobody else can. If the project is a repository that is or may become public, add `brand/` to its `.gitignore` before the first file is written, and check the list of staged files before each commit (`git status`): a brand file in that list is removed before committing. Personal data in it follows the person's own retention rule.
 
 ## The voice
 <!-- aliases: profil de voix; ton de voix; charte éditoriale; voice profile; tone of voice -->
@@ -72,6 +79,8 @@ The customers' exact words, kept apart from paraphrase, each with what may be do
 ```
 
 Permission levels: may be quoted with name; may be quoted anonymously; internal only (to learn their vocabulary, never shown). A phrase moves up a level only with a dated agreement.
+
+Words from support emails, calls or private messages are anonymised before they are kept: no name, address, order number or detail that identifies the person. Keep each line only as long as it serves; review the bank at least once a year and delete what no longer does. When someone withdraws an agreement, the phrase goes back to internal only the same day, and it is removed from every published page that quotes it.
 
 ## Dated proof
 <!-- aliases: preuves datées; date des preuves; preuve périmée; vieux chiffres; proof freshness; dated evidence -->

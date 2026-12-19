@@ -53,6 +53,7 @@ node scripts/catalog.mjs         # every card and section with its id, derived f
 node scripts/eval-find.mjs [--split tune|held]                  # evaluation: relevance of find, run by hand
 node scripts/grade-reply.mjs --scenario <id> --file reply.txt   # evaluation: grade a real reply against a QA scenario
 node scripts/eval-routing.mjs [--json]                          # evaluation: how routing drifted since the briefs were frozen
+node scripts/eval-routing.mjs --freeze [--force]                # set that reference; --force replaces one, between stacks only
 ```
 
 Three kinds of check, never mixed. **Tests** (`npm test`, blocking) say the software works: the installer, the packages, the scripts, a reference that resolves. **Evaluations** (`evals/`, by hand) say whether an assistant behaves well with the skills; no test freezes the wording of an instruction, because matching a sentence proves nothing about a model. **Real effect** on visitors needs observation and is not measured here.

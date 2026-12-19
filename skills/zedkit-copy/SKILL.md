@@ -104,7 +104,7 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 
 The order: **reader → need and motive → state on arrival → emotion wanted → technique.** Pick the technique last.
 
-For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
+If the project holds a brand context (a `brand/` folder or what the person points to), read the parts this task needs first: the reader, objections, verbatim and dated proof; its [shape](knowledges/references/brand.md). Without one, invent none. For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
 
 For these decisions, map each key passage before drafting or reviewing. Use one row for a single choice. For a sequence, include each handoff.
 
@@ -158,7 +158,7 @@ Open the one family that matches. A card says when a technique works in general;
 | start from a fill-in shape | [templates](knowledges/references/templates.md) | five-line brief, cold email, one-objection follow-ups, offer page, checkout, founder's note, thank-you, testimonial request, guarantee-gift-price |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
 | find out what readers say, or what a competitor shows | [research](knowledges/references/research.md) | decision interview, mining reviews, confidence labels, dated competitor profile |
-| write for a known reader or in someone's voice | [brand](knowledges/references/brand.md) | voice, the reader it is for and not for, objections, verbatim bank, dated proof, where it lives |
+| write for a known reader or in someone's voice | [brand](knowledges/references/brand.md) | where it lives, voice, the reader it is for and not for, objections, verbatim bank, dated proof |
 | learn from a text that works, or sort a manual | [borrowing](knowledges/references/borrowing.md) | the twenty-minute study, named mechanisms, the ten-step letter, sorting a manual into decisions |
 | see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md), [sales page](knowledges/examples/sales-page.md) | a rewrite and the cards behind it |
 
