@@ -14,10 +14,10 @@ Ask about a past purchase, in order, and let them tell it: what happened, not wh
 5. What did you expect the first week to be like? How was it?
 6. If you told a colleague about it, what did you say?
 
-Rules: one person, one recent purchase; no leading question ("Was it the price?"); write down the exact words, not a summary; ask for permission before any quote leaves the notes. Five to eight interviews in one segment usually show the repeated phrases; fewer is a first look and is labelled as such.
+Rules: one person, one recent purchase; no leading question ("Was it the price?"); write down the exact words, not a summary; ask for permission before any quote leaves the notes. A starting heuristic, to adjust to the segment: five to eight interviews often show the repeated phrases; fewer is a first look and is labelled as such.
 
 ## Mine what they already wrote
-<!-- aliases: analyser les avis clients; mots des clients; extraire des verbatims; avis clients; emails du support; review mining -->
+<!-- aliases: fouiller les avis; relire les avis existants; extraire des verbatims; relire les emails du support; review mining -->
 
 Reviews (yours and competitors'), support emails, call notes, forum questions and search queries hold the words before you ask.
 
@@ -25,7 +25,7 @@ Reviews (yours and competitors'), support emails, call notes, forum questions an
 "Exact words" | Where | Date | Moment (before / first use / when it broke / after) | Theme | Permission
 ```
 
-Copy the words, never a paraphrase, and tag the moment. Count how many sources say the same thing before calling it a pattern. A competitor's public review teaches vocabulary and doubts; it is never quoted as if it were about your product.
+Before keeping a line from support, a call or a private message, anonymise it: no name, address, order number or detail that identifies the person. A call is recorded only with the person's agreement, given at the start. Nothing from a private exchange is quoted publicly without a dated permission. Keep lines only as long as they serve, and delete them on request. Copy the words, never a paraphrase, and tag the moment. Count how many sources say the same thing before calling it a pattern. A competitor's public review teaches vocabulary and doubts; it is never quoted as if it were about your product.
 
 ## Confidence labels
 <!-- aliases: niveau de confiance; fiabilité d'une info; hypothèse ou fait; source d'une affirmation; confidence level; evidence level -->
@@ -57,13 +57,13 @@ Next step:       [what the main button does]
 Gaps:            [questions a buyer would still have, from your interviews]
 ```
 
-Never record their results, margins or intentions as facts; at most "reported in [source], [date]". A profile older than a few months is checked again before it informs a decision. In public copy, a comparison that names or identifies a competitor must compare like with like, on features that can be verified, and stay exact on the day it is read: when in doubt, compare with the reader's current way of doing things instead. Not legal advice.
+Never record their results, margins or intentions as facts; at most "reported in [source], [date]". A starting heuristic: a profile older than about three months is checked again before it informs a decision; sooner in a market where prices move often. In public copy, a comparison that names or identifies a competitor must compare like with like, on features that can be verified, and stay exact on the day it is read: when in doubt, compare with the reader's current way of doing things instead. Not legal advice.
 
 ## From research to copy
 <!-- aliases: utiliser la recherche client; de la recherche au texte; transformer les verbatims; research to copy -->
 
 - A repeated phrase becomes a candidate headline or subhead, tested, not a claim.
-- An objection heard twice gets a passage where it arises ([objections](brand.md#objections)).
+- An objection heard more than once (a starting heuristic: twice in a small sample) gets a passage where it arises ([objections](brand.md#objections)).
 - A gap competitors leave open becomes a section, only if the product really fills it.
 - A reported result becomes proof only with the client's agreement, a date and its scope ([dated proof](brand.md#dated-proof)).
 
