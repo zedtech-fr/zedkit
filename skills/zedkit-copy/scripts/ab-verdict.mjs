@@ -1,20 +1,42 @@
 #!/usr/bin/env node
 // Is the gap between two variants real, or chance? Real results only, never simulated readers.
-//   node ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
-// Example: node ab-verdict.mjs 1200 18 1180 31
+//   node ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B [--planned N]
+//   node ab-verdict.mjs --plan RATE_A_PERCENT RATE_B_PERCENT
+// Example: node ab-verdict.mjs 1200 18 1180 31 --planned 2500
+// --plan sizes the test before it starts: exposures per variant to detect RATE_A against RATE_B (alpha 5 %, power 80 %).
+// --planned N is the size per variant written down before launch; a look before it is reached is not a verdict.
+
+const usage = () => {
+  console.error("Usage: ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B [--planned N]   (whole numbers, 0 allowed for actions)");
+  console.error("       ab-verdict.mjs --plan RATE_A_PERCENT RATE_B_PERCENT                (two different rates, between 0 and 100)");
+  process.exit(1);
+};
 
 // Check the raw text first: Number("") and Number(" ") are 0, which would invent results.
-const raw = process.argv.slice(2);
-if (raw.length !== 4 || raw.some((x) => !/^\d+$/.test(x))) {
-  console.error("Usage: ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B (four whole numbers, 0 allowed for actions)");
-  process.exit(1);
+const argv = process.argv.slice(2);
+const isWhole = (x) => /^\d+$/.test(x);
+let planned = null;
+let raw = argv;
+if (argv[0] === "--plan") {
+  const rates = argv.slice(1);
+  if (rates.length !== 2 || rates.some((x) => !/^\d+(\.\d+)?$/.test(x))) usage();
+  const [r1, r2] = rates.map((x) => Number(x) / 100);
+  if (r1 <= 0 || r2 <= 0 || r1 >= 1 || r2 >= 1 || r1 === r2) usage();
+  const n = needed(r1, r2);
+  console.log(`To detect ${rates[0]}% against ${rates[1]}% (alpha 5%, power 80%): about ${n} exposures per variant.`);
+  console.log("Write this number down with the hypothesis, the guardrails and the decision for each outcome, before the test starts.");
+  process.exit(0);
 }
+const at = argv.indexOf("--planned");
+if (at !== -1) {
+  if (!isWhole(argv[at + 1] ?? "") || Number(argv[at + 1]) <= 0) usage();
+  planned = Number(argv[at + 1]);
+  raw = argv.filter((_, i) => i !== at && i !== at + 1);
+}
+if (raw.length !== 4 || raw.some((x) => !isWhole(x))) usage();
 const [shownA, a, shownB, b] = raw.map(Number);
 const valid = (n, k) => Number.isInteger(n) && Number.isInteger(k) && n > 0 && k >= 0 && k <= n;
-if (!valid(shownA, a) || !valid(shownB, b)) {
-  console.error("Usage: ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B (actions between 0 and shown)");
-  process.exit(1);
-}
+if (!valid(shownA, a) || !valid(shownB, b)) usage();
 
 // 95 % Wilson interval.
 function wilson(k, n, z = 1.96) {
@@ -75,10 +97,17 @@ for (const [name, k, n] of [["A", a, shownA], ["B", b, shownB]]) {
   console.log(`${name}: ${k}/${n} = ${pct(k / n)}  (95%: ${pct(lo)} – ${pct(hi)})`);
 }
 if (pa > 0) console.log(`Relative gap, B vs A: ${pb >= pa ? "+" : ""}${(((pb - pa) / pa) * 100).toFixed(0)}%`);
+const se = Math.sqrt((pa * (1 - pa)) / shownA + (pb * (1 - pb)) / shownB);
+console.log(`Gap B − A: ${((pb - pa) * 100).toFixed(2)} points (95%: ${((pb - pa - 1.96 * se) * 100).toFixed(2)} to ${((pb - pa + 1.96 * se) * 100).toFixed(2)})`);
 console.log(`p = ${p.toFixed(3)} (${small ? "Fisher exact" : "z-test"})`);
-if (p < 0.05) console.log(`Verdict: the gap is probably real, ${pb > pa ? "B" : "A"} wins.`);
-else {
+const early = planned !== null && Math.min(shownA, shownB) < planned;
+if (early) {
+  console.log(`Planned size not reached (${Math.min(shownA, shownB)} of ${planned} per variant): this look is not a verdict. Check the guardrails for harm only, then let it run.`);
+} else if (p < 0.05) {
+  console.log(`Verdict: ${pb > pa ? "B" : "A"} wins this test (p < 0.05). One test is not a rule: check the guardrails, and replicate before generalising.`);
+} else {
   console.log("Verdict: no proof of a gap. Do not conclude; continue or stop according to budget.");
   const n = needed(pa, pb);
   if (n) console.log(`To confirm a gap this size: about ${n} exposures per variant.`);
 }
+if (planned === null) console.log("No planned size given: if this is not the size written down before launch, read it as a look, not a verdict.");

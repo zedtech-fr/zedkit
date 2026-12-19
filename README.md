@@ -13,7 +13,7 @@ ZedKit helps your AI assistant write an email, simplify a booking flow or review
 [Try it on your project](#get-started) · [Compare the two booking flows](#examples)
 
 <!-- zedkit:inventory:start -->
-5 skills · 58 knowledge files · 190 practical cards · 764 examples and counterexamples · 5 small scripts
+5 skills · 59 knowledge files · 190 practical cards · 764 examples and counterexamples · 5 small scripts
 <!-- zedkit:inventory:end -->
 
 For shop owners, freelancers and developers who work with AI.\

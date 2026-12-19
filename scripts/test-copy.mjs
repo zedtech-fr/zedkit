@@ -42,6 +42,16 @@ test("ab-verdict keeps its answers", () => {
   assert.match(run("1000", "30", "1000", "52"), /p = 0\.017 \(Fisher exact\)[\s\S]*B wins/);
 });
 
+test("ab-verdict sizes a test before it starts, and an early look is not a verdict", () => {
+  const run = (...n) => execFileSync(process.execPath, [join(SCRIPTS, "ab-verdict.mjs"), ...n], { encoding: "utf8" });
+  assert.match(run("--plan", "1.5", "2"), /about \d+ exposures per variant/);
+  const early = run("1000", "30", "1000", "52", "--planned", "2500");
+  assert.match(early, /not a verdict/);
+  assert.doesNotMatch(early, /wins/);
+  assert.match(run("1000", "30", "1000", "52", "--planned", "1000"), /B wins this test[\s\S]*replicate/);
+  assert.match(run("1000", "30", "1000", "52"), /read it as a look/);
+});
+
 test("a question as title is measured the same as heading, bold or plain", () => {
   const body = "\n\nRéservez en ligne. Nous confirmons votre créneau en deux minutes.\n";
   const pick = (r) => [r.lang, r.words, r.sentences, r.wordsPerSentence, r.syllablesPer100Words, r.title?.text];
