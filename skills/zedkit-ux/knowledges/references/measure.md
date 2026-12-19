@@ -33,6 +33,19 @@ Measure only what is justified: no document contents, tokens, raw personal field
 
 *Evidence: [Rodden, Hutchinson and Fu (2010), HEART](https://research.google/pubs/pub36299/): go from goals to signals to metrics, normalise raw counts, and combine metrics with research. A short-term gain can cost users over time.*
 
+## Activation by cohort
+<!-- aliases: cohortes; activation par cohorte; rétention; les gens s'inscrivent et ne reviennent pas; cohort analysis; signup cohort -->
+
+Read activation and return by the week people arrived, never as one average across everyone. A cohort is the people who entered in the same week, followed for the same number of days.
+
+```txt
+Arrived      | entered | reached first value by day 7 | second real result by day 30
+week of 3 Mar | 120     | 54 (45%)                     | 22 of 54
+week of 10 Mar| 96      | 31 (32%)                     | 9 of 31  ← the week the form gained a field
+```
+
+Compare cohorts of the same age only. A change shipped in a given week shows in that week's cohort; an average mixes it with people who never saw it. Small cohorts move a lot by chance: say how many people each holds before reading a gap. The table above is fictional.
+
 ## A hypothesis you can lose
 <!-- aliases: hypothèse réfutable; critère d'échec -->
 

@@ -69,6 +69,7 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 | defaults, suggestions, choices, exits | [control](knowledges/techniques/control.md) | suggestion against confirmation, reversible defaults |
 | an error, leaving, coming back, a repeat | [recover](knowledges/techniques/recover.md) | safe repeats, stopping cleanly, a reason to return |
 | a trial, a simulator, a result before sign-up, when to ask for contact or consent | [own](knowledges/techniques/own.md) | their own figures, the result before the account, consent at the moment it serves, the product as the first screen |
+| a form after a click, a paywall or trial end, the messages of the first weeks | [after](knowledges/techniques/after.md) | each field earns its place, payment at the moment of value, messages triggered by what they did |
 | a test with people, a measure after release | [measure](knowledges/references/measure.md) | task test, first value, five measures |
 | a contract check is unclear, or what a proof shows | [criteria](knowledges/references/criteria.md) | what each check protects, evidence levels |
 | a whole journey as an example | [quote import](knowledges/examples/quote-import.md), [booking change](knowledges/examples/booking-change.md) | a decision, a journey table |
