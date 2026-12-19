@@ -153,6 +153,7 @@ Open the one family that matches. A card says when a technique works in general;
 | make the offer | [offer](knowledges/techniques/offer.md) | value before price, risk, deadline, first step |
 | get the action | [act](knowledges/techniques/act.md) | one action, the reassurance this click needs, the reply |
 | fix the sentences or their layout | [style](knowledges/techniques/style.md) | rhythm, paragraphs that breathe, one line left alone, concrete words, cutting |
+| keep track across texts: a series, a publishing rhythm, a reader you write for every week | [registers](knowledges/references/registers.md) | the promise register, the text journal with ten checks, empathy as a practice |
 | start from a fill-in shape | [templates](knowledges/references/templates.md) | five-line brief, cold email, one-objection follow-ups, offer page, checkout, founder's note, thank-you, testimonial request, guarantee-gift-price |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
 | write in someone's voice | [brand](knowledges/references/brand.md) | how to build a profile, where it lives |
