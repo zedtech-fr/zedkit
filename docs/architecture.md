@@ -42,6 +42,12 @@ Copy asks who reads first: a [human](../skills/zedkit-copy/knowledges/who/human.
 
 It works at three depths: quick for a title, standard for a text, deep for a campaign. The [skill](../skills/zedkit-copy/SKILL.md) routes to the right family of techniques, and the [basics](../skills/zedkit-copy/knowledges/techniques/basics.md) show what to count.
 
+## What changed after the first pass?
+
+Before adding work, ask what would fail without it. After acting, check the assembled result again. Moving a deadline into the subject can leave a repeated opening. Removing a legacy decoder may leave an empty registry. Deriving a price from a time slot can make the rate selector and its instructions redundant. Keep the choice when two tickets for that slot have different refund terms.
+
+A turn ends with evidence, a verdict and any gap. A material gap sends the assistant back to its cause within the [existing limits](../skills/zedkit-oodal/SKILL.md#limits). A complete result can take one turn. These are instructions for an assistant, not a runtime that enforces retries or collects telemetry. Ask for the observed checks to inspect a run.
+
 ## User journeys
 
 `zedkit-ux` works before building and again before calling a feature done. It asks what the person wants to finish, what the product can spare them, how they keep control, and how they leave and come back.

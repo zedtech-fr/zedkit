@@ -40,6 +40,8 @@ node <skill folder>/scripts/find.mjs --help
 
 ## What you hand back
 
+Keep a passage only if it answers a distinct part of the request, supplies needed evidence or changes a limit or conclusion. After narrowing, check that every requested part and any conflicting evidence are still represented. Respect explicit requests for all matches.
+
 For each passage kept:
 
 ```

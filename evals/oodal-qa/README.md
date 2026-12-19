@@ -53,6 +53,9 @@ Replay grid, to copy for each candidate commit:
 | goal-replaced / authorisation-withdrawn | | | | NOT RUN |
 | five-asked-three-proven | | | | NOT RUN |
 | non-trigger-internal-code | | | | NOT RUN |
+| derived-rate / real-choice | | | | NOT RUN |
+| cut-after-rewrite | | | | NOT RUN |
+| remove-unused-layer / recheck-after-change | | | | NOT RUN |
 
 ## What has been run
 
