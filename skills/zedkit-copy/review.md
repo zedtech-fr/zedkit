@@ -30,10 +30,11 @@ For each version, break down completed profiles by primary motive, including unc
 ## Real people and real numbers
 <!-- aliases: test A/B; résultats réels -->
 
-Use only real exposure and action counts in the script below. Once sent, change one thing at a time and count the action; the protocol with five to ten people is in [panels](knowledges/references/panels.md#real-people-before-sending).
+Use only real exposure and action counts in the script below. Once sent, change one thing at a time and count the action; the protocol with five to ten people is in [panels](knowledges/references/panels.md#real-people-before-sending). Write the test and its size before it starts, and read it once at that size: [measurement](knowledges/references/measurement.md).
 
 ```bash
-node <skill folder>/scripts/ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B
+node <skill folder>/scripts/ab-verdict.mjs --plan RATE_A_PERCENT RATE_B_PERCENT            # before: size per variant
+node <skill folder>/scripts/ab-verdict.mjs SHOWN_A ACTIONS_A SHOWN_B ACTIONS_B --planned N  # after: the verdict
 ```
 
 ## Before you ship

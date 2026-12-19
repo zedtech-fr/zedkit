@@ -184,6 +184,7 @@ When free to rewrite, if all options feel interchangeable or none serves the goa
 |---|---|
 | text that reads as machine-written | [AI tells](knowledges/references/ai-tells.md): the tells, before and after, what never moves |
 | standard audit panel, deep persona review, real people and results | [review.md](review.md); the sizes and moments are in [panels](knowledges/references/panels.md) |
+| plan or read a real test of copy | [measurement](knowledges/references/measurement.md): the plan written before, the size, guardrails, no peeking, what one test shows |
 
 At standard and deep depth, measure reader-facing text with `node <skill folder>/scripts/measure.mjs draft.md` when available. Apply [word budgets](#word-budgets) even without scripts. For human copy, follow [review.md](review.md#persona-review) at deep depth and for standard audits or reviews that ask an unfamiliar reader to act (click an ad, reply to a cold email, book or buy). Run it before proposing changes, including when a rewrite follows. Standard drafting alone needs no panel. Respect explicit opt-outs. Report only completed simulations and keep the requested output format.
 
