@@ -59,15 +59,70 @@ Give the gain, or the pain avoided, in about eight words.
 **Use it when** the reader already wants the result. **Not when** they do not know the problem yet: open with a scene.
 
 ## Title formulas
-<!-- aliases: headline; heading; accroche; titre; formules de titre -->
-Complete a proven start: How, Why, What to do when, Before you, 7 ways to, To those who.
+<!-- aliases: headline; catchy headline; titre accrocheur; heading; accroche; titre; formules de titre; catalogue de titres; débuts de titre; ils ont ri; qui d'autre veut; titres qui marchent -->
+Complete a proven start, then keep only the drafts the text can honour.
+
+| Start | What it does | Honest only if |
+|---|---|---|
+| How to… | promises a method | the text gives the steps |
+| How I… | a first-person result, human interest | it happened to the writer, as told |
+| Why… | opens a puzzle | the answer is in the text |
+| What to do when… | answers a bad moment | the moment is common to the reader |
+| Before you… / Don't… until… | goes against the reflex | the risk is real and named |
+| N ways to… / N steps to… | promises order and a size | the count matches the list |
+| To those who… | selects the reader | it really excludes someone |
+| Who else wants… | implies others already have it | others already do |
+| Free for… / a price for the rest | contrast with a selection | both terms are real |
+| Wanted: N… | an invitation with a limit | the limit is real |
+| Which of these… ? | a choice where each answer engages | every option is plausible |
+| Have you ever… ? | a question with a promise inside | the reader cannot just say no |
+| A warning to… / Attention | uses the habit of reading warnings | there is something to be warned of |
+| Give me N days, I'll give you… | an exchange where the writer carries the risk | the terms are stated |
+| They laughed when I…, then… | mockery, then surprise | the story is true and the text delivers the turn |
+| New: / Now… | news | it is new |
 
 - ❌ Thoughts on late payments.
-- ✅ What to do when a client goes silent.
+- ✅ What to do when a client goes silent after the quote.
 - ❌ Notes on our hiring.
-- ✅ Before you hire your first apprentice
+- ✅ Before you hire your first apprentice, ask these three questions.
 
-**Use it when** you need fifteen drafts fast. **Not when** the formula promises more than the text holds.
+Write at least fifteen, keep three, and file the others: a rejected title often makes a subhead or an opening line. "How to" is the most frequent start because it promises a method, not because it is always best.
+
+**Use it when** you need many drafts fast, or every draft sounds alike. **Not when** the formula promises more than the text holds, or the page is a listing where [the plain title](#keep-the-plain-title) wins.
+
+## Five bricks of a title
+<!-- aliases: anatomie d'un titre; briques d'un titre; construire un titre; headline anatomy; promesse renforcée -->
+A strong title combines a few of five bricks, never all: who it is for, the promise, a reinforcement, a reason to be curious, a reason to believe.
+
+| Brick | Carries | Example words |
+|---|---|---|
+| Reader | "this is for you" | a trade, a problem, a situation |
+| Promise | a concrete result | a quote sent, a door that closes |
+| Reinforcement | fast, simple, final, without effort | in 10 minutes, for good |
+| Curiosity | something missing | how, the one line, why |
+| Belief | a number, a guarantee, a reason, restraint | 3 settings, or I redo it |
+
+- ❌ The best quoting tool for everyone.
+- ✅ Joiners: a quote in ten minutes, or I redo it free.
+- ❌ Easy healthy cooking.
+- ✅ Parents home at 7: five dinners in twenty minutes.
+
+A superlative counts as belief only with its comparison shown: "the only planner that warns when a quote has waited seven days" can be checked, "the best planner" cannot.
+
+**Use it when** a draft title is flat and you need to see which brick is missing. **Not when** stacking bricks makes the title longer than the reader's glance: cut to promise plus one.
+
+## Where title ideas come from
+<!-- aliases: idées de titres; trouver des titres; swipe file; fichier de titres; banque de titres -->
+Borrow the structure of titles that have survived, never their words.
+
+- ❌ Copying a competitor's headline and changing the product name.
+- ✅ Noticing that an ad has run for months, naming its formula and its motive, then writing your own.
+- ❌ Waiting for the perfect title before writing.
+- ✅ Writing the text, then promoting its strongest sentence to the title, and comparing with the one written first.
+
+Sources: ads that keep coming back (a hint they pay, not a proof), reissued book titles, magazine covers, subject lines you opened. Keep a file sorted by the lasting themes: health and energy, self-improvement, children and passing on, relationships, work, money. Decode each one: formula, motive, reader.
+
+**Use it when** you are stuck before the first draft. **Not when** the borrowed structure drags in a promise you cannot keep.
 
 ## Qualify the reader
 <!-- aliases: à qui s'adresse; cibler le lecteur; public visé; se reconnaître; cible -->

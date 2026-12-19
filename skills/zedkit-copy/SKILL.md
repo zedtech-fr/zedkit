@@ -141,10 +141,11 @@ Open the one family that matches. A card says when a technique works in general;
 | You want to | Open | Look for |
 |---|---|---|
 | count the basics | [basics](knowledges/techniques/basics.md) | egometer, sentence length, title length, doubt and empty words |
-| stop them | [hook](knowledges/techniques/hook.md) | a reason to care, from a product name to why it matters, a plain title to keep, an angle, a first line |
-| order it | [structure](knowledges/techniques/structure.md) | a frame, the reader's questions, objections |
+| stop them | [hook](knowledges/techniques/hook.md) | a reason to care, from a product name to why it matters, a plain title to keep, an angle, title formulas and their bricks |
+| open the first lines | [openings](knowledges/techniques/openings.md) | nine openings with their starter words, the sentence with a gap, failed openings |
+| order it | [structure](knowledges/techniques/structure.md) | a frame and its steps, the reader's questions, objections |
 | turn interest into an informed purchase on a whole page | [sales pages](knowledges/techniques/sales-pages.md) | which question comes first, desire, evidence, transitions and commitment |
-| keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges |
+| keep them reading | [hold](knowledges/techniques/hold.md) | open loops, double-trigger bullets, subheads, bridges, relaunch types, a ten-minute audit |
 | make them feel one thing | [emotions](knowledges/psychology/emotions.md) | curiosity, relief, trust, desire and the other emotions |
 | make them see | [imagine](knowledges/techniques/imagine.md) | sourced scenes, customer words, gestures, contrast, picture of the after |
 | bring them to agree | [persuade](knowledges/techniques/persuade.md) | framing, anchors, risks of pressure |
