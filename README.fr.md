@@ -2,40 +2,35 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-*Votre IA connaît votre activité, votre marque, votre code.*  
-*Et même votre dernier déjeuner.*
+**Vous voulez réserver le cours de 9 h. Le site vous demande si c’est une heure creuse.**
 
-*Mais sait-elle ce qui se passe de l'autre côté de l'écran ?*
+Comment le sauriez-vous ?
 
-Sur votre fiche produit, vous avez écrit « Expédition sous 48 h ».
+On pourrait expliquer les tarifs. Ou afficher **9 h · 30 €** et **14 h · 40 €**. Le site connaît déjà la réponse.
 
-De l'autre côté de l'écran, quelqu'un se demande s'il recevra sa commande avant samedi.
+ZedKit aide votre IA à écrire un mail, à simplifier une réservation ou à revoir une décision technique. Avant de reformuler une question, il vérifie si quelqu’un a encore besoin de la poser.
 
-Vous dites quand le colis part. Lui veut savoir quand il arrive.
-
-ZedKit, ce sont des années de notes, des Post-it, et de checklists qui traînaient un peu partout. Désormais rangés dans un format que votre IA sait lire.
-
-Elle y trouvera quelques bases en psychologie utilisateur, en UX et en copywriting. De quoi réduire ce genre d'erreur, difficile à voir dans le feu de l'action.
-
-
+[Essayer sur votre projet](#démarrer) · [Comparer les deux parcours](#exemples)
 
 <!-- zedkit:inventory:start -->
 5 skills · 51 fichiers de connaissances · 155 fiches pratiques · 622 exemples et contre-exemples · 5 petits scripts
 <!-- zedkit:inventory:end -->
 
-
-
 Pour les boutiques, les indépendants et les développeurs qui travaillent avec une IA.  
 Claude, Claude Code, ChatGPT, Codex, Cursor · Open source, licence MIT · Fichiers rédigés en anglais
 
-[Démarrer](#démarrer) · [Exemples](#exemples) · [Quoi demander](#quoi-demander) · [Ce qu'il y a dedans](#ce-quil-y-a-dedans) · [Ce que ZedKit ne sait pas](#ce-que-zedkit-ne-sait-pas) · [Contribuer](#contribuer)
+[Quoi demander](#quoi-demander) · [Ce qu'il y a dedans](#ce-quil-y-a-dedans) · [Ce que ZedKit ne sait pas](#ce-que-zedkit-ne-sait-pas) · [Contribuer](#contribuer)
 
 ## Démarrer
 
-**Essayer sans rien installer.** Si votre assistant sait ouvrir une page web, copiez cette phrase et ajoutez votre demande :
+**Sans installation.** Copiez ce message dans un assistant qui sait lire des pages web. Remplacez l’exemple par votre propre demande.
 
-```
-Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/main/TRY.md, puis utilise ZedKit pour :
+```text
+Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/main/TRY.md et utilise ZedKit.
+
+Mon client doit choisir un tarif avant de voir les horaires. Chaque horaire a un seul tarif.
+Il peut réserver une ou deux places. Il doit approuver le total.
+Simplifie ce parcours et vérifie ce qui se passe s’il change d’heure.
 ```
 
 **Installer.** Dans Claude Code, Codex ou Cursor, copiez cette phrase :
@@ -44,9 +39,10 @@ Lis https://raw.githubusercontent.com/zedtech-fr/zedkit/main/TRY.md, puis utilis
 Installe les skills de https://github.com/zedtech-fr/zedkit : clone le dépôt, lance node scripts/install.mjs --help et choisis la cible de ton outil.
 ```
 
-Les autres façons d'installer
+<details>
+<summary>Les autres façons d’installer</summary>
 
-Il faut Node.js 18 ou plus. L'installateur n'écrase rien : si un skill du même nom existe déjà, il s'arrête.
+Il faut Node.js 18.17 ou plus. L'installateur n'écrase rien : si un skill du même nom existe déjà, il s'arrête.
 
 | Assistant | Depuis les sources | Depuis une release |
 |---|---|---|
@@ -71,15 +67,37 @@ node zedkit/scripts/install.mjs --only zedkit-copy,zedkit-find --dry-run
 
 Mettre à jour, retirer, retrouver un skill absent : [docs/installation.md](docs/installation.md) (en anglais).
 
-
+</details>
 
 <a id="exemple"></a>
 
 ## Exemples
 
-Deux conversations ChatGPT distinctes par exercice. Même brief, une seule avec ZedKit. Choisissez avant d’ouvrir la réponse.
+### Une place samedi à 9 h. Sur quoi cliquez-vous ?
+
+| A · Choisissez votre tarif | B · Choisissez votre horaire |
+| --- | --- |
+| Heures creuses · 30 € | **9 h · 30 €** |
+| Plein tarif · 40 € | **14 h · 40 €** |
+
+Dans A, il faut essayer un tarif pour découvrir à quelle heure il s’applique. Dans B, vous choisissez l’heure. Le tarif suit.
+
+Téléchargez [la démo](examples/booking.html) et ouvrez-la dans votre navigateur. Essayez les deux parcours. Passez ensuite à deux places et changez d’heure avant de confirmer. Le total doit passer de 60 € à 80 €.
+
+<details>
+<summary>Qu’est-ce qu’une deuxième relecture change ?</summary>
+
+En retirant le choix du tarif, on peut aussi retirer sa légende. En proposant une place par défaut, on garde le choix de la quantité à côté des horaires. La confirmation reste indispensable, car changer d’heure peut changer le montant à payer.
+
+Si deux tarifs donnent des droits différents à la même heure, par exemple un billet remboursable et un billet ferme, la décision revient au client.
+
+</details>
+
+Cet atelier fictif illustre la méthode. Les deux parcours ont été écrits pour la démo. Aucun paiement, aucune donnée envoyée.
 
 ### Quelle annonce vous donnerait envie de cliquer ?
+
+Deux conversations ChatGPT distinctes ont reçu le même brief, une seule avec ZedKit.
 
 Un atelier de poterie fictif propose aux débutants de façonner un bol samedi. Le lien ouvre le calendrier.
 
@@ -106,31 +124,13 @@ Un atelier de poterie fictif propose aux débutants de façonner un bol samedi. 
 
 </details>
 
-### La boulangerie ouvre dans dix minutes. Par quoi commencez-vous ?
+[Comparer deux fiches produit](examples/product.md) · [Retrouver les essais originaux et leurs limites](examples/README.md)
 
-| A | B |
-| :---: | :---: |
-| ![Ouverture du jour, 6 h 50. Sur les cinq retraits de 7 h, deux commandes restent à préparer.](examples/bakery-fr-a.svg) | ![Bonjour, il est 6 h 50. Ouverture dans dix minutes. Deux commandes restent à préparer.](examples/bakery-fr-b.svg) |
+### Après la première version
 
-<details>
-<summary>Quel écran utilise ZedKit ?</summary>
+ZedKit demande à l’assistant de reprendre le résultat depuis le début. Une modification peut rendre inutile une explication, un écran ou même une couche de code. Si un problème important subsiste, l’assistant revient à sa cause et vérifie à nouveau l’ensemble.
 
-**A.** Les deux indiquent ce qu’il reste à préparer. B donne aussi le temps disponible. Les textes viennent des deux conversations. La mise en page est commune.
-
-[Lire les deux réponses](examples/dashboard.md) · [Essayer les deux écrans en local](examples/bakery.html) · [Explorer le parcours](skills/zedkit-copy/knowledges/psychology/journey.md)
-
-</details>
-
-[Comparer deux fiches produit](examples/product.md) · [Reproduire les essais](examples/README.md)
-
-Aucun effet sur les clics, les ventes ou le temps de préparation n’a été mesuré.
-
-À chaque demande, ZedKit essaie de :
-
-1. Comprendre à quoi sert le travail.
-2. Poser une question seulement si la réponse change le résultat.
-3. Faire le travail, puis le vérifier par rapport à votre demande.
-4. Vous dire ce qu'il a supposé et ce qu'il n'a pas pu vérifier.
+Pour voir ce qu’il a réellement vérifié, demandez-lui de montrer un changement, sa justification et la preuve obtenue. [Fonctionnement et limites de la boucle](docs/architecture.md#what-changed-after-the-first-pass).
 
 ## Quoi demander
 
@@ -146,7 +146,8 @@ Commencez court : ZedKit vous posera une question si elle compte. Pour régler l
 
 Vous pouvez lui donner un problème, un texte, une spec ou un parcours. Une capture d'écran ou une adresse web, seulement si votre assistant sait lire les images ou naviguer.
 
-Comment l'appeler selon votre assistant
+<details>
+<summary>Comment l’appeler selon votre assistant</summary>
 
 `@ZedKit` est une façon d'écrire. Le point d'entrée s'appelle `zedkit-oodal`, et chaque client a sa syntaxe :
 
@@ -160,7 +161,7 @@ Comment l'appeler selon votre assistant
 
 Si l'assistant ne réagit pas à votre demande, appelez ZedKit par son nom.
 
-
+</details>
 
 ## Ce qu'il y a dedans
 
@@ -178,7 +179,7 @@ Une fiche n'est pas un résultat scientifique. La plupart viennent de la pratiqu
 
 | Skill | Ce qu'il fait |
 |---|---|
-| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | le point d'entrée : demande à quoi sert le travail, le déroule par étapes, vérifie le résultat |
+| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | le point d'entrée : fixe le but, vérifie le résultat et reprend l’étape qui bloque |
 | [zedkit-www](skills/zedkit-www/SKILL.md) | demande qui lit ou agit, puis quoi, quand et pourquoi |
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | écrit, réécrit et relit ce qui sera lu |
 | [zedkit-ux](skills/zedkit-ux/SKILL.md) | conçoit et relit ce qu'un utilisateur peut faire, de son arrivée à son retour |

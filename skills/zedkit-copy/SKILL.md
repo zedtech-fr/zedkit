@@ -164,6 +164,8 @@ To read another skill's file, use its owner and path, e.g. `zedkit-www:knowledge
 
 ## 4. Ship
 
+**Try the cut.** When free to edit, ask what the reader would lose without the passage before polishing it. After a change, reread the whole piece for a promise left hanging, a repeated point or an explanation the new wording made unnecessary. Restore what carries meaning, voice, evidence, rhythm or a required condition. Respect the requested edit and depth.
+
 **Read cold.** Hide the brief and everything beyond the first view. What does the reader feel or want to try, if anything? Point to the exact words that did it. A problem needs a credible way forward. A direct answer can win when certainty is the goal. Now follow the invitation. Draft the shortest plausible reply internally or check the button against its destination. Can they just look, must they choose, or will they pay? Trace the promise to the first usable result. Is it a sample or their own work? Fix gaps within scope or flag them. Read aloud. If any competitor could sign it, look for a more specific cue. Never imply contact or a visit you cannot substantiate.
 
 **Check the layout.** For persuasive copy, short ads included, check [the reading surface](knowledges/references/formats.md#breathing-by-channel). If you cannot see the feed or inbox, assume where it might truncate the text and check what survives. [Group related sentences](knowledges/techniques/style.md#paragraphs-that-breathe), keep proof beside claims and reserve isolated lines for emphasis. Check breaks survive the format. Skip single lines, fixed fields and minimal edits. Never change the words or the author's paragraphing to fit a layout habit.

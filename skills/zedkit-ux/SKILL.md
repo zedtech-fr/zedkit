@@ -41,9 +41,9 @@ For standard and deep work, start with the decision most likely to change the ou
 |---|---|
 | Observe | The entry state, today's task, what is done, obligations, the data and where it comes from. Tag each item: observed, said, inferred, assumed or unknown. Look at a deep-link arrival and an expert user when it changes the decision. |
 | Orient | Name the exact obstacle: effort, missing information, trust, ability, desire or the wrong moment. Remove, move or make optional before adding anything. Do not create a need. A plain journey that works can be excellent. |
-| Decide | Write the success criterion and its proof before building. One record per important decision, below. |
+| Decide | Before designing a choice, ask who needs to make it. Derive what follows from known facts. Keep preferences easy to change and show consequences before commitment. Never treat a guess or a default as consent. Write the success criterion and its proof before building. One record per important decision, below. |
 | Act | Write each transition as: state, gesture, system response, observable result, other outcome. Build with the project's own tools. Test the real journey, not only the component. |
-| Learn | Compare the intent with what was observed. A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
+| Learn | Replay from entry after a change. What decision, screen or instruction did it make redundant? Try the shorter path and a change of mind. Check that the outcome, options and safeguards still hold. A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
 
 ## Decision record
 

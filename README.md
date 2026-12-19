@@ -2,20 +2,15 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-*Your AI knows your business, your brand, your code.*\
-*And even what you had for lunch.*
+**You want the 9 am class. The booking page asks if that’s off-peak.**
 
-*But does it know what's happening on the other side of the screen?*
+How would you know?
 
-On your product page, you wrote "Ships within 48 hours."
+You could write a better explanation. Or show **9 am · €30** and **2 pm · €40**. The site already knows the answer.
 
-On the other side of the screen, someone is wondering: "Will I have it by Saturday?"
+ZedKit helps your AI assistant write an email, simplify a booking flow or review a technical decision. Before rewriting a question, it checks whether anyone still needs to ask it.
 
-You said when the parcel leaves. They want to know when it arrives.
-
-ZedKit is years of notes, Post-its and checklists that were lying around everywhere. Now filed in a format your AI can read.
-
-It will find a few fundamentals of user psychology, UX and copywriting there. Enough to cut down this kind of mistake, hard to see in the heat of the work.
+[Try it on your project](#get-started) · [Compare the two booking flows](#examples)
 
 <!-- zedkit:inventory:start -->
 5 skills · 51 knowledge files · 155 practical cards · 622 examples and counterexamples · 5 small scripts
@@ -24,14 +19,18 @@ It will find a few fundamentals of user psychology, UX and copywriting there. En
 For shop owners, freelancers and developers who work with AI.\
 Claude, Claude Code, ChatGPT, Codex, Cursor · Open source, MIT license
 
-[Get started](#get-started) · [Examples](#examples) · [What to ask](#what-to-ask) · [What's inside](#whats-inside) · [What ZedKit cannot know](#what-zedkit-cannot-know) · [Contributing](#contributing)
+[What to ask](#what-to-ask) · [What's inside](#whats-inside) · [What ZedKit cannot know](#what-zedkit-cannot-know) · [Contributing](#contributing)
 
 ## Get started
 
-**Try it without installing anything.** If your assistant can open web pages, copy this line and add your request:
+**No install needed.** Paste this into an assistant that can read web pages. Replace the example with your own request.
 
-```
-Read https://raw.githubusercontent.com/zedtech-fr/zedkit/main/TRY.md, then use ZedKit to:
+```text
+Read https://raw.githubusercontent.com/zedtech-fr/zedkit/main/TRY.md and use ZedKit.
+
+My customer must pick a rate to see available times. Each time has just one rate.
+They can book one or two seats. They must approve the total.
+Simplify the flow and check what happens if they change the time.
 ```
 
 **Install it.** In Claude Code, Codex or Cursor, copy this line:
@@ -43,7 +42,7 @@ Install the skills from https://github.com/zedtech-fr/zedkit: clone the reposito
 <details>
 <summary>Other ways to install</summary>
 
-You need Node.js 18 or later. The installer never overwrites anything: if a skill with the same name is already there, it stops.
+You need Node.js 18.17 or later. The installer never overwrites anything: if a skill with the same name is already there, it stops.
 
 | Assistant | From source | From a release |
 |---|---|---|
@@ -74,9 +73,31 @@ Updating, removing, fixing a missing skill: [docs/installation.md](docs/installa
 
 ## Examples
 
-Two fresh ChatGPT conversations per task. Same brief, only one with ZedKit. Pick a version before opening the answer. The originals are in French.
+### One seat on Saturday at 9 am. What would you click?
+
+| A · Choose a rate | B · Choose a time |
+| --- | --- |
+| Off-peak · €30 | **9 am · €30** |
+| Standard · €40 | **2 pm · €40** |
+
+In A, you have to try a rate to find out which time it covers. In B, you pick a time and the price follows.
+
+**[View the demo file](examples/booking.html)**, then download it and open it in a browser. Try both paths. Then switch to two seats and change the time before confirming. The total should change from €60 to €80.
+
+<details>
+<summary>What does a second pass catch?</summary>
+
+Once the rate choice goes, its explanation can go too. With one seat as the default, the seat selector can sit beside the times. Keep the final confirmation because changing the time can change the total.
+
+If two rates at the same time carry different rights, such as a refundable and a non-refundable ticket, the customer still needs to choose.
+
+</details>
+
+Both flows were written for this fictional workshop to illustrate the method. No payment is taken and no data is sent.
 
 ### Which ad would you click?
+
+Two fresh ChatGPT conversations got the same brief, only one with ZedKit. The replies below are translated from French.
 
 A fictional pottery studio offers a Saturday class for beginners. The link opens a calendar.
 
@@ -103,31 +124,13 @@ A fictional pottery studio offers a Saturday class for beginners. The link opens
 
 </details>
 
-### The bakery opens in ten minutes. What do you do first?
+[Compare two product pages](examples/product.md) · [See the original experiments and their limits](examples/README.md)
 
-| A | B |
-| :---: | :---: |
-| ![Opening today, 6:50 am. Two of five orders for 7 am still need preparing.](examples/bakery-en-a.svg) | ![Morning, it’s 6:50 am. Opening in ten minutes. Two orders still need preparing.](examples/bakery-en-b.svg) |
+### After the first draft
 
-<details>
-<summary>Which screen used ZedKit?</summary>
+ZedKit asks the assistant to walk through the result from the beginning. One change can make an explanation, a screen or a layer of code redundant. If a material problem remains, the assistant returns to its cause and checks the whole result again.
 
-**A.** Both show the two orders still to prepare. B also tells you how much time you have. The chats supplied the words. Both screens use the same layout.
-
-[Read both replies](examples/dashboard.md) · [Try both screens locally](examples/bakery.html) · [Explore the reader journey](skills/zedkit-copy/knowledges/psychology/journey.md)
-
-</details>
-
-[Compare two product pages](examples/product.md) · [Repeat the experiment](examples/README.md)
-
-No clicks, sales or preparation times were measured.
-
-On every request, ZedKit tries to:
-
-1. Understand what the work is for.
-2. Ask a question only when the answer would change the result.
-3. Do the work, then check it against your request.
-4. Tell you what it assumed and what it could not verify.
+To see what actually got checked, ask for a change, the reason and the evidence. [How the loop works and when it stops](docs/architecture.md#what-changed-after-the-first-pass).
 
 ## What to ask
 
@@ -176,7 +179,7 @@ A card is not a scientific finding. Most come from practice, a few cite research
 
 | Skill | What it does |
 |---|---|
-| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | the entry point: asks what the work is for, runs it in steps, checks the result |
+| [zedkit-oodal](skills/zedkit-oodal/SKILL.md) | the entry point: sets the goal, checks the result and reopens the step responsible for a gap |
 | [zedkit-www](skills/zedkit-www/SKILL.md) | asks who reads or acts, then what, when and why |
 | [zedkit-copy](skills/zedkit-copy/SKILL.md) | writes, rewrites and reviews what gets read |
 | [zedkit-ux](skills/zedkit-ux/SKILL.md) | designs and reviews what a user can do, from arrival to coming back |

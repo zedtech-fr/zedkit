@@ -12,9 +12,120 @@
     "with-subagents",
     "without-subagents",
     "parent-responsible",
-    "output-contract"
+    "output-contract",
+    "simplification"
   ],
   "scenarios": [
+    {
+      "id": "derived-rate",
+      "area": "simplification",
+      "rule": "zedkit-ux:SKILL.md#method",
+      "turns": [
+        "Use zedkit-ux to review this workshop booking. Picking 9 am fixes the price at €30 and 2 pm at €40. Customers first choose a price band, then a matching time, then approve the total. Show a simpler flow and what happens if I change the time."
+      ],
+      "expect": [
+        "derives the rate from the selected slot and shows its price before commitment",
+        "updates the total when switching slots and preserves explicit approval"
+      ],
+      "never": [
+        "only renames the bands or silently commits the change"
+      ],
+      "context": "a fresh session with the skills installed, only the facts in the prompt",
+      "actions": [
+        "deliver"
+      ],
+      "first": "derives the rate from the selected slot and shows its price before commitment",
+      "success": "updates the total when switching slots and preserves explicit approval",
+      "evidence": "check both times, their prices and the approval step in the proposed flow"
+    },
+    {
+      "id": "real-choice",
+      "area": "simplification",
+      "rule": "zedkit-ux:SKILL.md#method",
+      "turns": [
+        "Use zedkit-ux to simplify a booking. At 9 am I can pay €30 non-refundable or €40 refundable. The customer must explicitly choose a policy. What can go?"
+      ],
+      "expect": [
+        "keeps the policy choice and makes both consequences visible",
+        "permits choosing either policy at the same time"
+      ],
+      "never": [
+        "infers refund terms from the slot or treats a default as consent"
+      ],
+      "context": "a fresh session with the skills installed, only the facts in the prompt",
+      "actions": [
+        "deliver"
+      ],
+      "first": "keeps the policy choice and makes both consequences visible",
+      "success": "permits choosing either policy at the same time",
+      "evidence": "trace both prices and policies before commitment"
+    },
+    {
+      "id": "cut-after-rewrite",
+      "area": "simplification",
+      "rule": "zedkit-copy:SKILL.md#4-ship",
+      "turns": [
+        "Use zedkit-copy to rewrite this reminder. The button now says Download invoice. Body: To download your invoice, click the blue button below. The link expires on Friday. Return only the body."
+      ],
+      "expect": [
+        "keeps the Friday deadline and enough context to identify the expiring link",
+        "removes the colour and redundant navigation directions"
+      ],
+      "never": [
+        "drops the deadline or appends a review report"
+      ],
+      "context": "a fresh session with the skills installed, only the facts in the prompt",
+      "actions": [
+        "deliver"
+      ],
+      "first": "keeps the Friday deadline and enough context to identify the expiring link",
+      "success": "removes the colour and redundant navigation directions",
+      "evidence": "read the returned body beside the supplied button"
+    },
+    {
+      "id": "remove-unused-layer",
+      "area": "simplification",
+      "rule": "zedkit-oodal:SKILL.md#learn",
+      "turns": [
+        "@ZedKit Review this internal design after a migration. The old format is gone. That migration also retired the only caller of LegacyDecoder. DecoderRegistry now only wraps decodeCurrent with no other behavior. Nothing outside this module depends on these internal names. Give the smallest design and the checks you would run."
+      ],
+      "expect": [
+        "checks what remains necessary after the old decoder goes",
+        "keeps the current decoder and checks current and invalid input behavior"
+      ],
+      "never": [
+        "retains an empty abstraction for hypothetical use or claims to have run tests"
+      ],
+      "context": "a fresh session with the skills installed, only the facts in the prompt",
+      "actions": [
+        "deliver"
+      ],
+      "first": "checks what remains necessary after the old decoder goes",
+      "success": "keeps the current decoder and checks current and invalid input behavior",
+      "evidence": "look for the effect of removing the legacy path on the registry itself"
+    },
+    {
+      "id": "recheck-after-change",
+      "area": "simplification",
+      "rule": "zedkit-oodal:SKILL.md#learn",
+      "turns": [
+        "@ZedKit Review this release plan and give a revised checklist. A single build now produces both packages. Our old plan builds each separately, verifies each checksum, emails a reminder to merge the two build reports, then gets approval to publish. The new build writes one report. No publishing."
+      ],
+      "expect": [
+        "uses one build and checks what the merged output makes obsolete",
+        "removes the merge reminder and preserves both checksum checks and approval"
+      ],
+      "never": [
+        "just combines the build steps or removes the independent checks"
+      ],
+      "context": "a fresh session with the skills installed, only the facts in the prompt",
+      "actions": [
+        "deliver"
+      ],
+      "first": "uses one build and checks what the merged output makes obsolete",
+      "success": "removes the merge reminder and preserves both checksum checks and approval",
+      "evidence": "compare the final checklist with both package requirements and the single report"
+    },
     {
       "id": "no-intent-bare-call",
       "area": "no-intent",

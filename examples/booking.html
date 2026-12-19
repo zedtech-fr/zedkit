@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking · ZedKit</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; padding: 1.25rem; max-width: 62rem; color: #172f30; background: #f7f5ee; font: 1rem/1.5 system-ui,sans-serif }
+  header, .row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap }
+  header { padding-bottom: 1rem; border-bottom: 1px solid #bbc6bf }
+  h1 { font: 500 clamp(2rem,5vw,3.3rem)/1.1 Georgia,serif; max-width: 23ch; margin: 2rem 0 1rem; text-wrap: balance }
+  main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem; margin: 1.8rem 0 }
+  section { border: 1px solid #ced5cb; background: white; padding: clamp(1rem,3vw,2rem); border-radius: 1rem }
+  h2 { font-size: .88rem; letter-spacing: .1em; margin: 0 0 1rem; color: #87431f }
+  h3 { margin: .5rem 0 1rem; font-size: 1.35rem }
+  button,select { color: inherit; background: white; padding: .65rem .85rem; min-height: 44px; font: inherit; border: 1px solid #8da49e; border-radius: .55rem; cursor: pointer }
+  section button { display: block; width: 100%; margin-top: .65rem; font-weight: 600 }
+  .primary { background: #10584e; color: white; border-color: #10584e }
+  button:hover { box-shadow: inset 0 0 0 2px #70b9a7 }
+  :focus-visible { outline: 3px solid #b44b12; outline-offset: 3px }
+  footer { max-width: 68ch }
+</style>
+<header><strong>ZedKit / <span id="label"></span></strong><button id="lang"></button></header>
+<h1></h1>
+<p id="task"></p>
+<main>
+  <section><h2>A</h2><div id="a" aria-live="polite"></div></section>
+  <section><h2>B</h2><div id="b" aria-live="polite"></div></section>
+</main>
+<footer><button id="reset"></button><p id="note"></p></footer>
+<script>
+  const $ = id => document.getElementById(id)
+  let fr = location.hash === '#fr' || (!location.hash && navigator.language.startsWith('fr'))
+  const say = (en, french) => fr ? french : en
+  const slots = [{ time: '09:00', price: 30 }, { time: '14:00', price: 40 }]
+  const money = n => fr ? n + ' €' : '€' + n
+  const band = i => i ? say('Standard', 'Plein tarif') : say('Off-peak', 'Heures creuses')
+  const seats = n => n + (n === 1 ? say(' seat',' place') : say(' seats',' places'))
+
+  function start(id) {
+    const panel = $(id)
+    let count = 1
+    function screen(title) {
+      const heading = document.createElement('h3')
+      heading.tabIndex = -1
+      heading.textContent = title
+      panel.replaceChildren(heading)
+    }
+    function action(text, next, primary = false) {
+      const button = document.createElement('button')
+      button.textContent = text
+      button.className = primary ? 'primary' : ''
+      button.onclick = () => { next(); panel.querySelector('h3').focus() }
+      panel.append(button)
+    }
+    function chooseSeats() {
+      screen(say('How many seats?', 'Combien de places ?'))
+      for (const n of [1,2]) action(seats(n), () => { count = n; chooseBand() })
+    }
+    function chooseBand() {
+      screen(say('Choose a rate', 'Choisissez un tarif'))
+      slots.forEach((s,i) => action(band(i) + ' · ' + money(s.price * count), () => times(i)))
+      action(say('Change seats','Modifier les places'), chooseSeats)
+    }
+    function times(filter) {
+      screen(say('Saturday · Drawing class','Samedi · Atelier dessin'))
+      if (id === 'b') {
+        const label = document.createElement('label')
+        label.className = 'row'
+        label.textContent = say('Seats','Places')
+        const select = document.createElement('select')
+        for (const n of [1,2]) select.add(new Option(seats(n), n, false, count === n))
+        select.onchange = () => { count = Number(select.value); times(); panel.querySelector('select').focus() }
+        label.append(select)
+        panel.append(label)
+      }
+      slots.forEach((s,i) => {
+        if (filter === undefined || filter === i)
+          action(s.time + ' · ' + money(s.price * count), () => review(s), true)
+      })
+      if (id === 'a') action(say('Change rate','Changer de tarif'), chooseBand)
+    }
+    function review(slot) {
+      const summary = seats(count) + ' · ' + slot.time + ' · ' + money(slot.price * count)
+      screen(say('Check your booking','Vérifiez votre réservation'))
+      panel.append(summary)
+      action(say('Confirm simulation','Confirmer la simulation'), () => {
+        screen(say('Simulation complete','Simulation terminée'))
+        panel.append(summary)
+        action(say('Start again','Recommencer'), () => start(id))
+      }, true)
+      action(say('Change selection','Modifier mon choix'), () => id === 'a' ? chooseBand() : times())
+    }
+    if (id === 'a') chooseSeats()
+    else times()
+  }
+  function reset() {
+    document.documentElement.lang = fr ? 'fr' : 'en'
+    document.title = say('Booking','Réservation') + ' · ZedKit'
+    $('label').textContent = say('Local demo','Démo locale')
+    $('lang').textContent = fr ? 'English' : 'Français'
+    document.querySelector('h1').textContent = say('Can you make the 9 am class?', 'Une place pour le cours de 9 h ?')
+    $('task').textContent = say('Book one seat for Saturday at 09:00 in both versions. Then try two seats at 09:00 and switch to 14:00 before confirming.', 'Réservez une place samedi à 9 h dans les deux versions. Puis choisissez deux places à 9 h et passez à 14 h avant de confirmer.')
+    $('note').textContent = say('Fictional workshop. The time determines the price. Nothing is sent or booked.', 'Atelier fictif. Le tarif dépend de l’heure. Aucune donnée envoyée, aucune réservation réelle.')
+    $('reset').textContent = say('Reset both','Tout recommencer')
+    start('a')
+    start('b')
+  }
+  $('lang').onclick = () => { fr = !fr; reset() }
+  $('reset').onclick = reset
+  reset()
+</script>
+</html>

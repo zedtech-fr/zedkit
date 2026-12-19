@@ -53,13 +53,15 @@ Only the person who asked may change the card. If Success cannot be written, ask
 
 ## Loop
 
+**Before adding work**, ask what would fail without it. Start with the smallest complete solution, including doing nothing when the goal already holds. Check whether an existing fact, behaviour or component already does the job. Keep required scope, safeguards and proof. This applies to every loop, including code, architecture and plans with no specialist.
+
 | Step | Do | Leave with |
 |---|---|---|
 | Observe | collect facts: request, resources, files, rules, measures | a fact list |
 | Orient | settle audience, expectations, constraints, unknowns ([expectations](knowledges/expectations.md)); ask if one unknown changes the result | the goal card, or one question |
 | Decide | success criteria, the split, the techniques with `zedkit-www`, what will prove it | what, when, why, proof, the loops |
 | Act | run the specialised loops, then consolidate | the result and its proofs |
-| Learn | check the initial goal and every later instruction against the result, not only that each loop closed | an observation, not yet a rule |
+| Learn | [recheck the result](#learn) against the goal and later instructions, including what the last change made redundant | evidence and a verdict |
 
 **Who handles what.** Hand the work to the skill that owns it. Do not copy its method here, and do not hand it back.
 
@@ -95,7 +97,7 @@ Split only when the parts have different goals or expertise, or can proceed apar
 
 - **Closer**: continue, and name the remaining gap.
 - **Not closer**: restate the goal and the gap. Fixing what the run itself broke counts here.
-- **Reached**: check it against the card and the latest instructions ([validation](knowledges/validation.md)), then stop and show the proof. Never reached while a proof the success criterion needs is missing.
+- **Reached**: only after Learn finds no material gap in scope. Check it against the card and the latest instructions ([validation](knowledges/validation.md)), then stop and show the proof. Never reached while a proof the success criterion needs is missing.
 
 Two "not closer" turns in a row stop that loop. A nested loop hands its log (turn, change, verdict, gap) to the parent for replanning. If the main loop stalls, return the log and what remains unverified.
 
@@ -129,7 +131,11 @@ Say which level you could not check: **conformity** (build, tests), **quality** 
 
 ## Learn
 
-Ask whether the right thing was done, then whether it was done well ([learning](knowledges/learning.md)). A lesson becomes a rule only after it held.
+Review the current result from the starting point of the person or system that will use it. What still gets in the way? What is missing? What did the last change make unnecessary, even in a different part of the work? If something looks redundant, check what breaks without it before removing it. Keep it if losing it would weaken correctness, clarity, safety, control or the requested result.
+
+A material gap reopens the step that caused it unless the required evidence is unavailable. Within scope and the existing [limits](#limits), make the change, recheck affected dependencies and try the whole result again. For an audit, revise the recommendation, not the underlying product. Stop when the checks hold and further changes would be a matter of taste. At a limit, report the remaining gap under the output rules.
+
+Keep a short internal record per turn: observed problem, change or reason to keep, evidence on the resulting work, verdict and remaining gap. Reuse existing records. Count only checks actually performed. A [lesson](knowledges/learning.md) becomes a rule only after it held.
 
 ## Knowledge, on demand
 
