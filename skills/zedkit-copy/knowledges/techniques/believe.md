@@ -81,6 +81,25 @@ Name the person, what they have done, and how to reach them.
 
 **Use it when** you ask for money or data. **Not when** you would borrow a title.
 
+## Competence, goodwill, reliability
+<!-- aliases: autorité; crédibilité; confiance; faire autorité; trois piliers de l'autorité; trust; authority -->
+Authority rests on three things the reader can check: you know more than you write, you look after their interest, you keep your word.
+
+| Pillar | Shows as |
+|---|---|
+| Competence | a figure you measured, a real case, a detail only practice teaches |
+| Goodwill | giving before asking; saying who the offer is not for |
+| Reliability | the same date, price and guarantee everywhere; a broken promise explained and renewed |
+
+- ❌ "Leading experts with years of experience."
+- ✅ "I measured the load time of 40 cart pages this month. Yours is the third slowest."
+- ❌ Silence after a delivery date was missed.
+- ✅ "I said Friday. It will be Tuesday, because the supplier is late. Here is what I do meanwhile."
+
+Leave out any posture that asks the reader to submit rather than to judge.
+
+**Use it when** the reader must trust you before checking. **Not when** a borrowed title or logo would stand in for the three pillars.
+
 ## Same everywhere
 <!-- aliases: cohérence; même prix partout; incohérence; mêmes chiffres; contradiction entre pages -->
 Price, delay, figures, "I" or "we" agree across title, body, button and emails.

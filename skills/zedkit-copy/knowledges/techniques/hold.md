@@ -11,6 +11,19 @@ Raise a question, answer it later.
 
 **Use it when** the middle sags. **Not when** you will not close it, or the answer is urgent.
 
+## Each sentence earns the next
+<!-- aliases: glissade; toboggan; faire lire la phrase suivante; slippery slide; dernière phrase du paragraphe -->
+The title's only job is the first sentence, the first sentence's only job is the second; end each paragraph on a seed: a question, a promise, a "but".
+
+- ❌ A paragraph that ends: "That is how our process works."
+- ✅ A paragraph that ends: "It worked for six months. Then the supplier changed the box."
+- ❌ An opening sentence that sums up the whole article.
+- ✅ An opening sentence that makes the second one necessary.
+
+Test: read only the last sentence of each paragraph, in order. If none makes you want the next, plant one seed where the reader is most likely to leave.
+
+**Use it when** a piece is correct but nobody finishes it. **Not when** the reader scans for one fact: give the fact, no seeds.
+
 ## Chained loops
 <!-- aliases: boucles enchaînées; feuilleton; série d'articles; promesses en cascade; enchaîner les questions -->
 Open the next question before closing the current one, two open at most. Across a series, note each promise made.
@@ -124,12 +137,26 @@ Five passes find where a reader drops before you polish any sentence.
 **Use it when** reviewing an article, newsletter or sales page over a screen long. **Not when** the text is a short notice or reply.
 
 ## Remove the snags
-<!-- aliases: relecture finale; dernier passage; fautes de frappe; jargon; lien mort -->
-Cut what wakes the reader: unexplained jargon, typos, a doubtful figure, a dead link, a second action.
+<!-- aliases: relecture finale; dernier passage; fautes de frappe; jargon; lien mort; casseurs de transe; ce qui fait décrocher; accrocs de lecture -->
+Cut what wakes the reader up and reminds them they are being sold to.
+
+| Snag | Why it wakes them | Fix |
+|---|---|---|
+| a technical word with no explanation | they stop to decode | explain it in five words, the first time |
+| a typo | it says "this is an ad, written in a hurry" | read aloud, then a spellchecker |
+| a dead link | a hard stop | click every link before sending |
+| a price dropped with no preparation | shock, sums, doubt | introduce it after the value |
+| a promise too big | the sceptic leaves | put a number on it, shrink it, prove it |
+| a superlative | they recognise the sales voice | a fact instead |
+| two figures that disagree | even unnoticed, it breeds doubt | reread every figure in one pass |
+| a sentence you trip on | effort pulls them out | [Read aloud](basics.md#read-aloud) |
+| an abrupt turn | they must jump a wall | [a bridge](#bridge-lines) |
+| a lie, even a small one | they wake up for good | remove it |
+| "we" in a piece written as "I", a pop-up mid-read, a question whose honest answer is no | the voice or the page breaks the thread | one voice, no interruption, a question they can answer |
 
 - ❌ Our omnichannel solution (see PDF).
 - ✅ One inbox for email and text messages.
 - ❌ Welcom to our shop!!! Click here, here or here.
 - ✅ Welcome. One button: see today's bread.
 
-**Use it when** you do the last pass. **Not when** the term is the reader's own.
+**Use it when** you do the last pass, or a reader stops halfway without saying why. **Not when** the term is the reader's own.

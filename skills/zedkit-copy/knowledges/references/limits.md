@@ -21,6 +21,21 @@ Test: would the person accept the technique if you explained it to them?
 
 Each refusal protects the reader's ability to check what they are told. A made-up number, deadline or story cannot be checked, and a figure from simulated readers describes the simulation, not the market. A pre-ticked box or a guilt button takes the choice away while pretending to leave it. Fear aimed at someone vulnerable wins attention against their interest. When a case is borderline, the explanation test above settles it: if you would not say the technique aloud, do not use it.
 
+## Absorption, not control
+<!-- aliases: copywriting hypnotique; hypnose; hypnotique; PNL; commandes intégrées; ordres cachés; subliminal; inconscient; transe; hypnotic copy; embedded commands -->
+Copy that absorbs works through attention, curiosity, story, images and fluency. Nothing shows a page can bypass judgement, and a reader who feels steered resists. Keep the craft, drop the claims.
+
+| Kept, under an honest name | Left out |
+|---|---|
+| [pace, then lead](../techniques/persuade.md#pace-then-lead), [you know that moment](../techniques/imagine.md#you-know-that-moment), [picture the after](../techniques/imagine.md#picture-the-after) | "commands to the unconscious", subliminal programming |
+| [presupposition](../techniques/persuade.md#presupposition) of the next small step | presupposing a purchase in a first contact |
+| an action phrased as [a link](../techniques/act.md#link-is-the-action) | hidden orders in bold, upper case or split words |
+| [each sentence earns the next](../techniques/hold.md#each-sentence-earns-the-next), [snags removed](../techniques/hold.md#remove-the-snags) | "making it impossible not to buy" |
+| [reframe](../techniques/persuade.md#reframe) toward what the reader wants, if the content is there | a reframe that hides what the offer is |
+| old success figures quoted from a manual | any of them without a source you checked |
+
+In client-facing copy, never call a technique hypnotic: name what it does. Test: would the reader accept the technique if you explained it to them?
+
 ## Claim or imagery
 <!-- aliases: promise; unprovable claim; figurative language; sensation; imaginaire; promesse -->
 A claim states something the reader could later check: a number, a result, a guarantee, a deadline, a before and after. It needs a source you opened, or it goes. Imagery speaks of a feeling or a scene and asserts no result. It is allowed, and it is often the point of the text.
