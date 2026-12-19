@@ -100,12 +100,14 @@ Hide the title: does the first line still give a reason to read? Hide the text: 
 **Use it when** you reread the draft. **Not when** the word is a proven fact: show the proof beside it.
 
 ## Read aloud
-<!-- aliases: relecture orale; souffle; trébucher -->
+<!-- aliases: relecture orale; souffle; trébucher; test des 12 ans; lire à voix haute; lisible par un enfant; read-aloud test -->
 Where you stumble, run out of breath or feel silly, the reader leaves.
 
 - ❌ A clause, inside a clause, that concerns a third clause.
 - ✅ One idea, a full stop, the next.
 - ❌ "We remain at your entire disposal." Nobody says that.
 - ✅ "Any question? Reply to this email."
+
+The strict version: have someone about twelve years old read it aloud, or read it as if you were them. Where they hesitate, rewrite; a word they do not know is fine only if the reader you write for uses it.
 
 **Use it when** you finish any text read by people. **Not when** it is a table or code.

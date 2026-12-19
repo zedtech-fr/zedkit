@@ -58,6 +58,32 @@ State two or three things they already live, then your idea.
 
 **Use it when** the reader doubts. **Not when** a statement may be false for them.
 
+## Enter the conversation in their head
+<!-- aliases: rapport; entrer dans sa conversation; dialogue intérieur; ce qu’il se dit déjà; inner conversation -->
+Open on the sentence the reader is already saying to themselves, taken from their own words.
+
+- ❌ "Discover our redesign offer." To a shop owner who thinks: "Another one selling me a redesign."
+- ✅ "I am not going to suggest rebuilding your site."
+- ❌ "Boost your conversions." To someone who thinks: "I have tried everything on the product page."
+- ✅ "You changed the title, the photos, the price. One place is left that nobody looks at."
+
+Find the conversation in reviews, support emails and questions asked on calls, not in your guess. Then deliver on the turn you announced.
+
+**Use it when** the reader arrives with a prejudice or a fatigue you can name. **Not when** you would be putting words in their mouth that no source supports.
+
+## The promise, three times
+<!-- aliases: répéter la promesse; répétition de la promesse; promesse trois fois; marteler; repetition -->
+State the main promise three times, in three different wordings, at three places: the opening, the middle, the close.
+
+- ❌ The same sentence pasted at the top, the middle and the button.
+- ✅ "A quote sent before you leave the site." / "Ten minutes, from the van." / Button: "Send my first quote".
+- ❌ Five different promises, each said once.
+- ✅ One promise, said three ways, each time with a new piece of proof beside it.
+
+Familiarity helps up to a point; a fourth identical repetition starts to read as pressure.
+
+**Use it when** a page is long enough for the reader to lose the thread. **Not when** the whole piece is a few lines: once is enough.
+
 ## Because
 <!-- aliases: parce que; donner la raison; justifier une demande; motif -->
 Give the reason with the request.
