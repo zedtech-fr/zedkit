@@ -58,3 +58,16 @@ Ask only for what the next result needs and make the skippable work look skippab
 - ✅ Put both under "Personalise my workspace (optional)". Leave them unset. Verify that skipping still opens the workspace and saves no guesses.
 
 **Use it when** information can wait or a form looks harder than it is. **Not when** access or safety depends on the answer. Authenticate before private data and explain a necessary field where it is asked.
+
+## Prefill from what anyone can see
+<!-- aliases: questionnaire pré-rempli; pré-remplir de l'extérieur; prefilled questionnaire; réponses déjà remplies; mail avec questionnaire -->
+Before asking someone to answer, fill in the answers anyone could see from outside, mark them as yours, and let them correct each one.
+
+- ❌ A questionnaire of seventeen blank questions sent to a shop owner.
+- ✅ "I answered three questions by looking at your shop: reviews on the product page, delivery fee before the cart, one-tap payment. Fourteen left, and you can correct mine."
+- ❌ Prefilling "monthly revenue" from a guess.
+- ✅ Prefilling only what is visible without doubt, each with "seen on your site on 12 March. Wrong? Change it."
+
+The work is real and shows you looked. Test it against the plain version before making it the default.
+
+**Use it when** you invite someone to a questionnaire, an audit or a setup and part of the answers is public. **Not when** an answer would be a guess, touches private data, or the prefill could be mistaken for tracking they did not agree to.
