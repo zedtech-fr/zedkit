@@ -65,3 +65,24 @@ test("the grader command line passes, fails, and says when there is nothing to e
   assert.equal(ask(["--scenario", "link-alone-site"], "x").code, 2, "a scenario judged by hand has no executable check");
   assert.equal(ask(["--nope"], "x").code, 2);
 });
+
+test("the routing briefs are well formed, frozen, and every frozen id still resolves", async () => {
+  const { buildIndex } = await import("../skills/zedkit-find/scripts/find.mjs");
+  const routing = JSON.parse(readFileSync(join(ROOT, "evals/routing/briefs.json"), "utf8"));
+  const ids = new Set(buildIndex(join(ROOT, "skills")).docs.map((d) => d.id));
+  const seen = new Set();
+  assert.ok(routing.frozen_at, "the briefs were frozen");
+  for (const b of routing.briefs) {
+    assert.ok(!seen.has(b.id), `duplicate ${b.id}`);
+    seen.add(b.id);
+    assert.ok(["brief", "control"].includes(b.kind) && b.query && b.frozen, `${b.id}: incomplete`);
+    for (const id of b.frozen.top3) assert.ok(ids.has(id), `${b.id}: ${id} no longer resolves; fix the rename or refreeze between stacks`);
+  }
+});
+
+test("the routing report runs and says what moved", () => {
+  const out = runNode(join(ROOT, "scripts/eval-routing.mjs"), ["--json"]);
+  assert.equal(out.code, 0, out.out);
+  const { summary } = JSON.parse(out.out);
+  assert.ok(summary.briefs > 0 && Array.isArray(summary.pushed_out));
+});

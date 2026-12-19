@@ -1,0 +1,415 @@
+{
+  "note": "Briefs written in the person's words, to watch how find routes them as knowledge is added. 'control' briefs are mechanical edits that should stay light: find is not meant to be called for them, and their entries only show what a stray call would pull in. 'frozen' holds the first three ids and the status at the moment of freezing; refresh it only between stacks, never inside one.",
+  "frozen_at": "402 sections, at the start of the context stack (on top of the borrowing PR)",
+  "briefs": [
+    {
+      "id": "R01",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Je ne sais pas à qui je vends vraiment : aide-moi à décrire mon client idéal",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/imagine.md#you-know-that-moment"
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "kind": "brief",
+      "lang": "en",
+      "query": "who should this offer not be for, so I stop attracting the wrong buyers",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/believe.md#owned-mistake",
+          "zedkit-www:knowledges/moments.md",
+          "zedkit-oodal:knowledges/lessons.md#limits-of-generalising"
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Range les phrases exactes de mes clients pour que je puisse les réutiliser",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/registers.md#empathy-as-a-practice",
+          "zedkit-copy:knowledges/who/human.md#their-words",
+          "zedkit-copy:knowledges/references/templates.md#testimonial-request"
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Mes preuves datent de deux ans, est-ce que je peux encore les afficher",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/basics.md#read-aloud",
+          "zedkit-copy:knowledges/techniques/believe.md#show-it-working",
+          "zedkit-copy:knowledges/techniques/offer.md#value-before-price"
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Comment interroger mes clients pour savoir pourquoi ils ont acheté",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/psychology/emotions.md#curiosity"
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "kind": "brief",
+      "lang": "en",
+      "query": "compare my offer with a competitor's page without making things up",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/sales-pages.md",
+          "zedkit-copy:knowledges/techniques/offer.md#clear-levels",
+          "zedkit-copy:knowledges/examples/sales-page.md#what-changes-the-decision"
+        ]
+      }
+    },
+    {
+      "id": "R07",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Mon offre ne se vend pas, aide-moi à la reconstruire avec des bonus et une garantie",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/offer.md#gift",
+          "zedkit-copy:knowledges/techniques/offer.md#clear-levels",
+          "zedkit-copy:knowledges/references/templates.md#guarantee-gift-price"
+        ]
+      }
+    },
+    {
+      "id": "R08",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Puis-je afficher un prix barré sur ma page de vente",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/offer.md#value-before-price",
+          "zedkit-copy:knowledges/techniques/sales-pages.md#start-with-the-decision",
+          "zedkit-copy:knowledges/references/templates.md#offer-page-in-six-blocks"
+        ]
+      }
+    },
+    {
+      "id": "R09",
+      "kind": "brief",
+      "lang": "en",
+      "query": "abonnement or one-off price: which pricing model for my service",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-ux:knowledges/techniques/control.md#clear-way-out",
+          "zedkit-copy:knowledges/techniques/offer.md#value-before-price",
+          "zedkit-ux:knowledges/references/measure.md#five-measures"
+        ]
+      }
+    },
+    {
+      "id": "R10",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Je veux tester deux versions de ma page, combien de visiteurs faut-il",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/panels.md#real-people-before-sending",
+          "zedkit-ux:knowledges/techniques/recover.md#safe-to-repeat",
+          "zedkit-copy:knowledges/techniques/openings.md#the-first-paragraph-continues-the-title"
+        ]
+      }
+    },
+    {
+      "id": "R11",
+      "kind": "brief",
+      "lang": "en",
+      "query": "the A/B test shows p = 0.04 after two days, can I stop it",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/panels.md#what-each-reader-reports",
+          "zedkit-ux:knowledges/techniques/recover.md#stop-cleanly",
+          "zedkit-copy:knowledges/references/ai-tells.md#the-human-pass"
+        ]
+      }
+    },
+    {
+      "id": "R12",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Mes mails de prospection arrivent en spam",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/templates.md#cold-email-with-an-easy-reply",
+          "zedkit-copy:knowledges/references/templates.md#thank-you-email-after-purchase",
+          "zedkit-copy:knowledges/references/formats.md#shapes"
+        ]
+      }
+    },
+    {
+      "id": "R13",
+      "kind": "brief",
+      "lang": "en",
+      "query": "we got 40 replies to the cold campaign, which variant won",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/templates.md#cold-email-with-an-easy-reply",
+          "zedkit-copy:knowledges/techniques/believe.md#owned-mistake",
+          "zedkit-copy:knowledges/techniques/act.md#easy-to-answer"
+        ]
+      }
+    },
+    {
+      "id": "R14",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Mon formulaire d'inscription perd la moitié des gens",
+      "frozen": {
+        "status": "ambiguous",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/persuade.md#loss-framing",
+          "zedkit-ux:knowledges/techniques/control.md#their-words-less-on-screen",
+          "zedkit-ux:knowledges/techniques/own.md#the-result-before-the-account"
+        ]
+      }
+    },
+    {
+      "id": "R15",
+      "kind": "brief",
+      "lang": "en",
+      "query": "users sign up but never come back after the first day",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-ux:knowledges/techniques/own.md#the-result-before-the-account",
+          "zedkit-ux:knowledges/techniques/recover.md#come-back-for-a-reason",
+          "zedkit-copy:knowledges/techniques/hook.md#where-title-ideas-come-from"
+        ]
+      }
+    },
+    {
+      "id": "R16",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "La case pour la newsletter, je la mets où dans le tunnel",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-oodal:knowledges/validation.md#each-loop-closed-the-goal-not"
+        ]
+      }
+    },
+    {
+      "id": "R17",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Ma pub Meta a beaucoup de vues mais personne ne clique",
+      "frozen": {
+        "status": "no_match",
+        "top3": []
+      }
+    },
+    {
+      "id": "R18",
+      "kind": "brief",
+      "lang": "en",
+      "query": "when should I kill an ad that is not paying back",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-oodal:knowledges/clarification.md",
+          "zedkit-copy:knowledges/techniques/hook.md#where-title-ideas-come-from",
+          "zedkit-copy:knowledges/techniques/style.md#return-of-a-word"
+        ]
+      }
+    },
+    {
+      "id": "R19",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Comment apparaître dans les réponses des assistants IA",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/who/agent.md#say-when-to-use-it",
+          "zedkit-copy:knowledges/techniques/act.md#easy-to-answer",
+          "zedkit-ux:knowledges/techniques/progress.md#say-what-happened"
+        ]
+      }
+    },
+    {
+      "id": "R20",
+      "kind": "brief",
+      "lang": "en",
+      "query": "product page structured data for an online shop",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-ux:knowledges/techniques/own.md#the-product-as-the-first-screen",
+          "zedkit-copy:knowledges/techniques/sales-pages.md#start-with-the-decision",
+          "zedkit-copy:knowledges/references/templates.md#offer-page-in-six-blocks"
+        ]
+      }
+    },
+    {
+      "id": "R21",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Je veux un guide gratuit à télécharger en échange de l'email",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/offer.md#gift",
+          "zedkit-copy:knowledges/techniques/offer.md#take-the-risk",
+          "zedkit-www:knowledges/moments.md#conditions-that-cannot-wait"
+        ]
+      }
+    },
+    {
+      "id": "R22",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Demander des avis clients après la livraison, c'est autorisé comment",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/references/templates.md#testimonial-request",
+          "zedkit-copy:knowledges/techniques/believe.md#real-voice",
+          "zedkit-copy:knowledges/techniques/sales-pages.md#demonstrate-the-promise"
+        ]
+      }
+    },
+    {
+      "id": "R23",
+      "kind": "brief",
+      "lang": "en",
+      "query": "write a headline for my bakery newsletter",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/hook.md#title-formulas",
+          "zedkit-copy:knowledges/techniques/hook.md#plain-promise",
+          "zedkit-copy:knowledges/references/registers.md#promise-register"
+        ]
+      }
+    },
+    {
+      "id": "R24",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Mon intro est molle et le lecteur décroche au milieu",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/hold.md#relaunch-types",
+          "zedkit-copy:knowledges/techniques/hold.md#open-loop",
+          "zedkit-copy:knowledges/techniques/openings.md#warm-up-openings-and-what-replaces-them"
+        ]
+      }
+    },
+    {
+      "id": "R25",
+      "kind": "brief",
+      "lang": "en",
+      "query": "the user double-clicks the pay button and gets charged twice",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-ux:knowledges/techniques/recover.md#safe-to-repeat",
+          "zedkit-copy:knowledges/techniques/act.md#reassurance-for-this-click",
+          "zedkit-copy:knowledges/techniques/hold.md#curiosity-bullets"
+        ]
+      }
+    },
+    {
+      "id": "R26",
+      "kind": "brief",
+      "lang": "fr",
+      "query": "Les tests passent mais l'objectif n'est pas atteint",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-oodal:knowledges/failures.md#green-but-not-the-goal",
+          "zedkit-oodal:knowledges/failures.md#the-goal-that-moved",
+          "zedkit-oodal:knowledges/intent.md#the-eight-lines"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "kind": "control",
+      "lang": "fr",
+      "query": "Corrige la faute dans cette phrase",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-www:knowledges/confusions.md#symptom-to-fault",
+          "zedkit-copy:knowledges/techniques/hold.md#remove-the-snags",
+          "zedkit-copy:knowledges/techniques/hold.md#each-sentence-earns-the-next"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "kind": "control",
+      "lang": "en",
+      "query": "fix the typo in this title",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-oodal:knowledges/intake.md#an-intent-that-is-partly-there",
+          "zedkit-oodal:knowledges/intake.md#a-request-that-can-be-done-as-asked",
+          "zedkit-copy:knowledges/techniques/hold.md#remove-the-snags"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "kind": "control",
+      "lang": "fr",
+      "query": "Remplace Bonjour à tous par Bonjour",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-copy:knowledges/techniques/believe.md#fact-not-adjective",
+          "zedkit-copy:knowledges/techniques/openings.md#warm-up-openings-and-what-replaces-them"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "kind": "control",
+      "lang": "en",
+      "query": "translate this sentence into English",
+      "frozen": {
+        "status": "ok",
+        "top3": [
+          "zedkit-find:knowledges/search.md#french-and-english",
+          "zedkit-copy:knowledges/techniques/hold.md#bridge-lines",
+          "zedkit-copy:knowledges/techniques/basics.md#words-per-sentence"
+        ]
+      }
+    }
+  ]
+}
