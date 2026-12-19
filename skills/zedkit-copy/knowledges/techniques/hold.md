@@ -64,15 +64,64 @@ The second beat can remove an obstacle (*without…*, *in [verified time]*, *eve
 **Use it when** a guide or section delivers the method and any promised extra. **Not when** the second promise lacks support or the reader needs the answer now. Keep prices, restrictions and required steps visible.
 
 ## Bridge lines
-<!-- aliases: phrase de transition; mots-ponts; transition; enchaînement entre paragraphes -->
-Bridge a change of idea with a line that invites the next one or a single cue for an example (*par exemple*), contrast (*pourtant*), consequence (*donc*) or sequence (*ensuite*).
+<!-- aliases: phrase de transition; mots-ponts; transition; enchaînement entre paragraphes; connecteurs; liaison -->
+Bridge a change of idea with a line that invites the next one, or a single cue chosen by its job.
+
+| Job | French cues | English cues |
+|---|---|---|
+| add | en effet · qui plus est · d'ailleurs · et ce n'est pas tout | what's more · and that is not all |
+| oppose | mais · pourtant · en revanche · malgré tout | but · yet · even so |
+| follow | donc · ainsi · ensuite · finalement | so · then · in the end |
+| illustrate | par exemple · prenez le cas de · regardez | for example · take · look at |
+| relaunch | attendez · et c'est là que · voici le plus important | wait · and that is where · here is the part that matters |
+| return | comme je le disais · vous vous souvenez de… ? | as I said · remember the… ? |
 
 - ❌ That is our process.
 - ✅ That worked. Until the first invoice.
-- ❌ So much for the first step.
-- ✅ Then the client asked the one question I had skipped.
+- ❌ The dough must rest. The oven must be hot. Salt goes in last.
+- ✅ The dough must rest, and that is where it all happens: dough that has not rested shrinks in the oven.
 
-**Use it when** readers stop at section ends. **Not when** every paragraph would do it.
+One bridge per change of idea, not one per sentence. Keep your own collection and add to it as you read.
+
+**Use it when** readers stop at section ends, or a list reads as facts with no link. **Not when** every paragraph would carry one.
+
+## Relaunch types
+<!-- aliases: relances; relancer l'attention; cinq relances; relance tous les 100 mots; garder l'attention au milieu; où le lecteur décroche; attention dip -->
+Before the reader drifts, give them a reason to read the next paragraph: a paradox, a question, a promise, a "now", or a bridge.
+
+| Relaunch | Fictional example |
+|---|---|
+| Paradox | The more photos I added to the page, the less it sold. |
+| Question | Why does an oven that heats well sometimes cook badly? |
+| Promise | In three lines you will know your real margin. |
+| Now | And this is where it gets interesting. |
+| Bridge | But the noise was not the worst part. |
+
+- ❌ "Here comes the most interesting part", followed by the same flat paragraph.
+- ✅ "Here comes the part I did not plan", followed by the incident it announces.
+- ❌ After the introduction, three paragraphs of context.
+- ✅ After the introduction, the first proof or the scene.
+
+Where readers drop: after the promise (context instead of proof), the first third (a flat list), the middle (theory with no example), two thirds in (repetition), the end (a close with no signal). In a long sales letter, plan one relaunch about every hundred words; in an article, one a screen is enough.
+
+**Use it when** a long text sags in the middle. **Not when** the relaunch announces something the next paragraph does not deliver.
+
+## Ten-minute hold audit
+<!-- aliases: auditer son texte en 10 minutes; audit de lecture; vérifier les relances; texte qui décroche; relecture de l'attention -->
+Five passes find where a reader drops before you polish any sentence.
+
+1. Count the words between two relaunches. Over 200 with nothing that pulls, mark the zone.
+2. Read the subheads alone, in order. If they tell a story, keep them; if not, [rewrite them](#subheads-that-tell).
+3. Underline each open loop and find where it closes. A loop with no answer: close it or cut it.
+4. Read the first sentence of every paragraph. Where you lose the thread, a bridge is missing.
+5. Check the last relaunch before the end announces the close.
+
+- ❌ Polishing word choice in a piece where the middle loses the reader.
+- ✅ Running the five passes, then fixing the one zone they flag.
+- ❌ Adding relaunches everywhere the count says 200.
+- ✅ Adding one where the content changes, and cutting the repetition that made the gap.
+
+**Use it when** reviewing an article, newsletter or sales page over a screen long. **Not when** the text is a short notice or reply.
 
 ## Remove the snags
 <!-- aliases: relecture finale; dernier passage; fautes de frappe; jargon; lien mort -->

@@ -10,7 +10,9 @@ One frame per text, chosen from what the reader must do afterwards.
 | Before, after, bridge | today, later, the way | a change of habit |
 | And, but, therefore | context, snag, result | a paragraph, a summary |
 | AIDA | attention, interest, desire, action | an announcement |
-| Promise, picture, proof, push | four moves | defending a method |
+| AIDPP | attention, interest, description, persuasion, proof, close | an ad or offer page that must describe the thing |
+| 4P | paint, promise, prove, push | defending a method |
+| AAPPA | attention, advantage, proof, persuasion, action | a short newsletter or offer with one doubt |
 | Story, name, action | a true event, the trap's name, what to do | explaining a mistake |
 | Story spine | once, every day, one day, because of that, finally | an experience |
 | Three columns | kept, dropped, surprised | a review |
@@ -22,6 +24,31 @@ One frame per text, chosen from what the reader must do afterwards.
 - ✅ A two-line reply: the news, then the next step.
 
 **Use it when** you have the content but not the order. **Not when** the frame forces a step you cannot fill truthfully.
+
+## Frames step by step
+<!-- aliases: AIDPP; AAPPA; 4P; PPPP; peindre promettre prouver pousser; CRISTAL; AIMANT; ESCALATOR; BVP; formule en 7 étapes; formules de vente; choisir une formule; sales letter formula -->
+Each frame is a checklist of floors; what they all share is promise early, prove in the middle, push at the end.
+
+| Frame | Steps, with the reader's question |
+|---|---|
+| AIDPP | Attention (does it concern me?), Interest (what do I gain?), Description (what is it?), Persuasion (why you?), Proof (who says so?), Close (what do I do?) |
+| 4P | Paint the main advantage as a picture, Promise it, Prove it, Push to act |
+| AAPPA | Attention, Advantage, Proof, Persuasion (the doubt that remains), Action |
+| Seven steps | promise the main benefit, develop it, say exactly what they receive, support it, say what not acting costs, restate the benefit, ask now |
+| Product, nine steps | a hook that creates desire, an inspiring start, a clear definition, one customer story, testimonies, features, their value to the buyer, a close, a PS restating the hook in other words |
+| BVP (review) | Benefits said directly, Verisimilitude from facts, Passion that makes it alive |
+| Crystal, Magnet, Escalator (review) | understood at a glance, attracts on its own, ordering as easy as one step up |
+
+Fictional bike workshop, AIDPP: "Your bike has squeaked for three weeks." / "Silent the day you drop it off, no appointment." / "A 45-minute service: chain, brakes, gears, tyres." / "The mechanic at the counter works on your bike." / "412 bikes serviced last year; two brake fixes redone free." / "Drop it before Thursday 6 p.m., collect it Saturday."
+
+- ❌ AIDPP for a two-line reply to a customer.
+- ✅ AIDPP for an offer page where the reader does not yet know what the service includes.
+- ❌ The seven steps with a loss nobody faces, invented to fill step five.
+- ✅ The seven steps with step five cut, because the reader loses nothing real by waiting.
+
+Choose in three questions. What must the reader do after: nothing (PAS, story, three columns) or one action (seven steps, AAPPA, 4P)? Do they know the problem: yes (before, after, bridge), no (full PAS)? How long do they have: two minutes (BVP as a review), ten (AIDPP), twenty (a nine-step frame)? On a blog or a newsletter, rotate frames and note which one each text used: the same order every time is felt.
+
+**Use it when** a frame is picked and you need its floors, or a draft lacks promise, proof or push. **Not when** a step can only be filled by an invented proof, loss, deadline or gift: drop the step, not the truth.
 
 ## The reader's questions
 <!-- aliases: questions du lecteur; anticiper les questions; ordre des questions; FAQ -->
