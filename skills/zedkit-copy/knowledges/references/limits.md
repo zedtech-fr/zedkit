@@ -32,7 +32,7 @@ Copy that absorbs works through attention, curiosity, story, images and fluency.
 | an action phrased as [a link](../techniques/act.md#link-is-the-action) | hidden orders in bold, upper case or split words |
 | [each sentence earns the next](../techniques/hold.md#each-sentence-earns-the-next), [snags removed](../techniques/hold.md#remove-the-snags) | "making it impossible not to buy" |
 | [reframe](../techniques/persuade.md#reframe) toward what the reader wants, if the content is there | a reframe that hides what the offer is |
-| old success figures quoted from a manual | any of them without a source you checked |
+| a success figure only with a source you checked | old success figures quoted from a manual without that check |
 
 In client-facing copy, never call a technique hypnotic: name what it does. Test: would the reader accept the technique if you explained it to them?
 

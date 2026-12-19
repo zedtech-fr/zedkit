@@ -9,7 +9,7 @@ Nine ways into a text, each with its starter words and the condition that keeps 
 | Opening | Starter words | Fictional example | Keep it only if |
 |---|---|---|---|
 | The yes question | If you could… would you… ? · Did you know… ? · Remember the last time… ? | If your quote could leave the van before you reach the next client, would you want to see how? | the reader cannot answer no, and the text delivers the benefit |
-| The news | New · Now · Since 1 March · Finally · Everyone is talking about… | Since January, one line must appear on your quotes. Here is which one. | it is new and dated |
+| The news | New · Now · Since 1 March · Finally · Everyone is talking about… | Since January, one line must appear on your quotes. Here is which one. | it is new, dated, true and checkable, including any "everyone is talking about" |
 | The striking idea | a number, a paradox, a big-small contrast | The fuller my product page, the less it sold. | you prove it at once ([striking fact](hook.md#striking-fact)) |
 | The bad memory | You know the moment when… · Guests arrive in twenty minutes… | You announced your price. The client looked down. You offered a discount nobody asked for. | many readers have lived it |
 | The summary | What it cost · What fixed it · What you can copy | Three checkout mistakes, what each one costs, and the setting that fixes it. | the promise is whole and short |

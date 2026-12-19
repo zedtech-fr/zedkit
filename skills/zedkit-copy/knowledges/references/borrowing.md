@@ -1,7 +1,7 @@
 # Borrow the mechanism, never the sentences
 
 <!-- cards -->
-How to learn from writing that works without copying them: study one in twenty minutes, name its mechanisms, transpose them, and sort a whole manual into decisions instead of importing it. No author, sentence, anecdote or figure crosses over. Every example is fictional.
+How to learn from writing that works without copying it: study one in twenty minutes, name its mechanisms, transpose them, and sort a whole manual into decisions instead of importing it. No author, sentence, anecdote or figure crosses over. Every example is fictional.
 
 ## Study a style in twenty minutes
 <!-- aliases: étudier un style en 20 minutes; voler la mécanique; analyser un texte qui marche; décortiquer un texte; reverse engineer copy; swipe -->
@@ -10,7 +10,7 @@ Read once, mark three places, write the mechanism in one line, rewrite it on you
 1. Read the whole piece once, without notes. At the end, write the sentence you remember.
 2. Reread and mark three things: the first line, the turn, the last line.
 3. Write the mechanism in one line: "true anecdote → named mechanism → known example → action".
-4. Rewrite that mechanism on your subject, reusing no word of the original.
+4. Rewrite that mechanism on your subject, with no distinctive wording, sentence, anecdote or figure from the original; ordinary words are fine.
 5. Note what you leave and why: a tone that is not yours, a rhythm you cannot hold, a pressure you refuse.
 
 - ❌ Borrowing a label or a tone ("Spoiler:") without the structure that carries it.
@@ -29,11 +29,11 @@ Twenty-five mechanisms worth borrowing, grouped by the family that carries them;
 | Proof by story | the anecdote that carries the thesis · the named mechanism (give the problem a name) · the known example at scale · two versions side by side (gain, then loss) · the priced paradox in the opening · the three-column review |
 | Conclusion first | the sum that makes a figure visible · one checked figure that carries the piece · the conclusion announced without its reasons · the staged dialogue · the personal confession · the surprising verified fact that leads to the lesson · the introduction PS for new readers |
 | Held universe | one metaphor held from greeting to sign-off · a three-point summary at the top · one mission per section, with how to know it is done · fill-in templates · behind-the-scenes as the only examples · light humour, one touch per section |
-| Disproportionate seriousness | the trivial question treated as an investigation · a real check under every joke · a documentary tone on a small subject · a recurring title formula for the series · light work, heavily rewritten |
+| Disproportionate seriousness | the trivial question treated as an investigation · a real check under every joke · a documentary tone on a small subject · the digression that comes back with the answer · a recurring title formula for the series · light work, heavily rewritten |
 
 Chains that recur: anecdote → named mechanism → known example → application → one closing line; hook → "in theory… except" → proof → list → one-line drop → PS; question → real investigation → digressions → answer → drop.
 
-- ❌ "Le coût du changement" lifted with the author's own anecdote.
+- ❌ A label lifted from another writer, such as "the Sunday-night syndrome" (invented here), with their own anecdote.
 - ✅ "The expired-quote effect", named from your own case: a quote with no validity date accepted a year later.
 - ❌ Three mechanisms in one paragraph: a label, an investigation tone and a mission box.
 - ✅ One mechanism per piece, two at most, in your voice.
@@ -65,7 +65,7 @@ A long letter can follow ten moves; keep the selection, the two opposed scenes, 
 **Use it when** writing a long letter or a sales email that must carry the reader to one action. **Not when** the reader needs a short answer; see [frames step by step](../techniques/structure.md#frames-step-by-step) for shorter orders.
 
 ## Sort a manual into decisions
-<!-- aliases: tri du manuel; triage du manuel; fiches de lecture; résumé de livre; ajouter au kit; 31 fiches; 63 débuts d'accroche; importer un manuel; distiller une formation; distil a course -->
+<!-- aliases: tri du manuel; triage du manuel; fiches de lecture; résumé de livre; ajouter au kit; liste de débuts d'accroche; importer un manuel; distiller une formation; distil a course -->
 Never import a manual: send each chapter to one of four decisions and keep only what changes how a task is led.
 
 | Decision | Goes to | Examples of chapters |
@@ -77,7 +77,7 @@ Never import a manual: send each chapter to one of four decisions and keep only 
 
 A long list of title or opening starts is not imported either: map each start to an [opening](../techniques/openings.md#opening-bank) or a [title formula](../techniques/hook.md#title-formulas), and add a row only when none fits. Where the manual and the house voice disagree (coupons, manufactured urgency, flattery), the voice and [the limits](limits.md#never) win.
 
-- ❌ Pasting a manual's 63 openings into a card.
+- ❌ Pasting a manual's long list of opening starts into a card.
 - ✅ Mapping them to the nine openings, and adding the one that had no home.
 - ❌ Copying a chapter's wording into a card "to keep it intact".
 - ✅ A card in your own words, with a new example and the case where the technique misleads.

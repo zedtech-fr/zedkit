@@ -7,24 +7,24 @@ Levers that work in the product rather than in the words. Each one works best wh
 Let the person enter their own figures and see the consequence they compute, labelled as a simulation.
 
 - ❌ "Our clients gain 30% more orders."
-- ✅ "Visitors a month: [ ] Orders: [ ]. One more order per 100 visitors would make [their number] a month. Simulation from your figures, not a promise."
+- ✅ "Visitors a month: [ ] Orders a month: [ ] Average basket (€): [ ]. Hypothesis: one more order per 100 visitors. Result: visitors ÷ 100 × average basket = [their amount] € more a month. Simulation from your figures, not a promise."
 - ❌ The simulator fills in a flattering default traffic.
 - ✅ The fields start empty, with an example clearly marked as an example.
 
-People trust an argument they produced themselves; that is exactly why the hypothesis behind the formula must be visible.
+People trust an argument they produced themselves; that is exactly why the hypothesis, the formula and the unit of the result must be visible. A result in money needs a money input, such as the average basket; never fill it with a guess.
 
 **Use it when** the value depends on the person's own numbers. **Not when** the formula hides an assumption you could not defend, or the result is shown later as a promise or as proof.
 
 ## The result before the account
 <!-- aliases: tableau de bord déjà rempli; essai sans compte; résultat avant inscription; mode invité; possession; guest mode; try without signing up -->
-Show the finished result in their name first; ask for an account only to save it.
+Show the finished result first, personalised only with what the person actually gave; ask for an account only to save it.
 
 - ❌ "Create an account to see your report."
 - ✅ The report opens. Below it: "Save it to come back later (optional)."
 - ❌ The result disappears if they refuse to give an email.
 - ✅ They can copy or print the result without an account; saving is the only thing the account adds.
 
-Something already theirs is valued more than the same thing offered. Refusing to save must never block reading, and work kept without an account says how long it lasts.
+Something already theirs is valued more than the same thing offered. Refusing to save must never block reading. An unsaved result says how long it stays reachable and who can open its link (anyone with it, or only this browser).
 
 **Use it when** a tool, audit or trial produces something personal. **Not when** the result holds private data that needs authentication first.
 

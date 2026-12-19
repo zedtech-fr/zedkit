@@ -12,7 +12,7 @@ Exact wording | Opened on | Opened in | Closed on | Closed in | State
 "Next week: the call with the banker I left out." | 2026-03-02 | Article 14 | | | open, 12 days
 ```
 
-State: closed, open, or overdue after about 30 days. At the end of each month, every overdue row is closed in one of the next two pieces, or withdrawn openly ("In the end, this subject does not fit in one article.").
+State: closed, open, or overdue. Starting heuristics for a weekly rhythm, to adjust to the cadence and format: overdue after about 30 days; at each monthly review, an overdue row is closed in one of the next two pieces, or withdrawn openly ("In the end, this subject does not fit in one article."). A monthly piece needs longer delays; a daily short format, shorter ones.
 
 - ❌ "I will tell you one day how I fixed it."
 - ✅ "I come back to it on Thursday, in the piece on suppliers." Logged with its date.
@@ -37,9 +37,9 @@ Checks: 15 titles written · promise in the title · one opening technique · on
 - ❌ The same frame and the same opening three pieces in a row.
 - ✅ Checking the last three rows, then picking another frame and opening.
 
-A lesson is written as what to try next time, with the figure it came from, never as a rule drawn from one piece.
+The numbers in the checks (fifteen titles, one action and a PS) are starting heuristics for an article or a long letter: adapt them to the format, and drop a check that does not apply rather than ticking it. A lesson is written as what to try next time, with the figure it came from, never as a rule drawn from one piece.
 
-**Use it when** the person publishes regularly, or asks whether a text is ready. **Not when** it is a one-off reply; then the [cold read](../../SKILL.md#4-ship) is enough. "Everything is true" is never ticked on the writer's word alone: point to the source of each fact.
+**Use it when** the person publishes regularly, or asks whether a text is ready. **Not when** it is a one-off reply; then the [cold read](../../SKILL.md#4-ship) is enough. "Everything is true" is never ticked on the writer's word alone: point to the source of each factual claim (a figure, a date, a result, a quote). Scenes are checked as having happened, and opinions as being presented as opinions; neither needs a citation.
 
 ## Empathy as a practice
 <!-- aliases: développer son empathie; empathie; comprendre le client; mots du client; customer empathy -->
@@ -50,6 +50,6 @@ Understanding the reader is trained, not assumed: collect their exact words on a
 - ❌ One persona written once and never revisited.
 - ✅ Each month, one call or one reread of ten reviews, and the guess that turned out wrong.
 
-The practice: keep a page of their words by moment (before buying, at the first use, when it breaks); before writing, reread it; after a piece, note which phrase they used back. Treat every motive as a hypothesis until a phrase supports it.
+The practice: keep a page of their words by moment (before buying, at the first use, when it breaks). Words from support or private messages are anonymised before they are kept, and none appears in public copy without the person's permission. Before writing, reread the page; after a piece, note which phrase they used back. Treat every motive as a hypothesis until a phrase supports it.
 
 **Use it when** the copy keeps sounding like the seller, or the person writes for a reader they rarely talk to. **Not when** the reader's words would be lifted from private messages into public copy without permission.

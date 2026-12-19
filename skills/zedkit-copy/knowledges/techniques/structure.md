@@ -11,7 +11,7 @@ One frame per text, chosen from what the reader must do afterwards.
 | And, but, therefore | context, snag, result | a paragraph, a summary |
 | AIDA | attention, interest, desire, action | an announcement |
 | AIDPP | attention, interest, description, persuasion, proof, close | an ad or offer page that must describe the thing |
-| 4P | paint, promise, prove, push | defending a method |
+| 4P (promise, picture, proof, push) | paint, promise, prove, push | defending a method |
 | AAPPA | attention, advantage, proof, persuasion, action | a short newsletter or offer with one doubt |
 | Story, name, action | a true event, the trap's name, what to do | explaining a mistake |
 | Story spine | once, every day, one day, because of that, finally | an experience |
@@ -26,7 +26,7 @@ One frame per text, chosen from what the reader must do afterwards.
 **Use it when** you have the content but not the order. **Not when** the frame forces a step you cannot fill truthfully.
 
 ## Frames step by step
-<!-- aliases: AIDPP; AAPPA; 4P; PPPP; peindre promettre prouver pousser; CRISTAL; AIMANT; ESCALATOR; BVP; formule en 7 étapes; formules de vente; choisir une formule; sales letter formula -->
+<!-- aliases: AIDPP; AAPPA; 4P; PPPP; promise picture proof push; peindre promettre prouver pousser; CRISTAL; AIMANT; ESCALATOR; BVP; formule en 7 étapes; formules de vente; choisir une formule; sales letter formula -->
 Each frame is a checklist of floors; what they all share is promise early, prove in the middle, push at the end.
 
 | Frame | Steps, with the reader's question |

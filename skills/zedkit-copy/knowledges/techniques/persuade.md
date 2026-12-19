@@ -80,7 +80,7 @@ State the main promise three times, in three different wordings, at three places
 - ❌ Five different promises, each said once.
 - ✅ One promise, said three ways, each time with a new piece of proof beside it.
 
-Familiarity helps up to a point; a fourth identical repetition starts to read as pressure.
+Each repetition brings a new piece of proof; repeating the promise without new proof is what reads as pressure, and a fourth identical repetition always does.
 
 **Use it when** a page is long enough for the reader to lose the thread. **Not when** the whole piece is a few lines: once is enough.
 

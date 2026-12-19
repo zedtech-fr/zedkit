@@ -9,7 +9,7 @@ Raise a question, answer it later.
 - ❌ In this article I explain my mistake, which was the date.
 - ✅ One word on the quote cost me the job. It was not the price.
 
-At most two open at once in a thousand words. A loop that crosses to the next piece goes in the [promise register](../references/registers.md#promise-register).
+A starting heuristic: at most two open at once in a thousand words; fewer in a short format. A loop that crosses to the next piece goes in the [promise register](../references/registers.md#promise-register).
 
 **Use it when** the middle sags. **Not when** you will not close it, or the answer is urgent.
 
