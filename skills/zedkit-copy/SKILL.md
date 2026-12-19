@@ -156,6 +156,7 @@ Open the one family that matches. A card says when a technique works in general;
 | keep track across texts: a series, a publishing rhythm, a reader you write for every week | [registers](knowledges/references/registers.md) | the promise register, the text journal with ten checks, empathy as a practice |
 | start from a fill-in shape | [templates](knowledges/references/templates.md) | five-line brief, cold email, one-objection follow-ups, offer page, checkout, founder's note, thank-you, testimonial request, guarantee-gift-price |
 | fit a channel | [formats](knowledges/references/formats.md) | lengths, shapes and paragraph layout by channel and screen |
+| find out what readers say, or what a competitor shows | [research](knowledges/references/research.md) | decision interview, mining reviews, confidence labels, dated competitor profile |
 | write for a known reader or in someone's voice | [brand](knowledges/references/brand.md) | voice, the reader it is for and not for, objections, verbatim bank, dated proof, where it lives |
 | learn from a text that works, or sort a manual | [borrowing](knowledges/references/borrowing.md) | the twenty-minute study, named mechanisms, the ten-step letter, sorting a manual into decisions |
 | see a whole text | [ad](knowledges/examples/ad.md), [cold email](knowledges/examples/cold-email.md), [landing opening](knowledges/examples/landing.md), [sales page](knowledges/examples/sales-page.md) | a rewrite and the cards behind it |
