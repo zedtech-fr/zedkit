@@ -61,6 +61,6 @@ Build a score from observations the person can check, show the evidence beside e
 - ❌ "Your shop scores 31: below the market."
 - ✅ "Your shop scores 31 on these twelve checks. We have no market average yet."
 
-Run two very different cases before launch: if they score alike, the score measures the form, not the case. "Not applicable" and "I don't know" are different answers.
+Scores with different denominators are not comparable: show the coverage beside the score ("31 of 36, 10 of 12 checks answered"), so a high score on few answers cannot pass for a full one. Run two very different cases before launch: if they score alike, the score measures the form, not the case. "Not applicable" and "I don't know" are different answers.
 
 **Use it when** a questionnaire, audit or tool returns a number. **Not when** you lack the observations to justify it, or a simulated or invented average would stand in for a real benchmark.

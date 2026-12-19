@@ -66,8 +66,8 @@ Before asking someone to answer, fill in the answers anyone could see from outsi
 - ❌ A questionnaire of seventeen blank questions sent to a shop owner.
 - ✅ "I answered three questions by looking at your shop: reviews on the product page, delivery fee before the cart, one-tap payment. Fourteen left, and you can correct mine."
 - ❌ Prefilling "monthly revenue" from a guess.
-- ✅ Prefilling only what is visible without doubt, each with "seen on your site on 12 March. Wrong? Change it."
+- ✅ Prefilling only what is visible without doubt, each with "seen on your site on 12 March 2026. Wrong? Change it." Correcting is one tap, like accepting.
 
-The work is real and shows you looked. Test it against the plain version before making it the default.
+An inference ("probably on Shopify", "revenue around…") is never prefilled as a fact. The work is real and shows you looked. Test it against the plain version before making it the default.
 
 **Use it when** you invite someone to a questionnaire, an audit or a setup and part of the answers is public. **Not when** an answer would be a guess, touches private data, or the prefill could be mistaken for tracking they did not agree to.

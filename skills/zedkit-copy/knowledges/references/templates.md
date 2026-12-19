@@ -38,6 +38,7 @@ Hello [name],
 
 [Your name]
 [Sender details and a way to opt out]
+[Where you found their address: their site, a directory, an event]
 ```
 
 Fictional: "Your cart page takes 4 seconds to show on a phone. Shoppers on mobile wait before they see the total. I can send the three slowest elements, measured, in a short note. Want it here?"
@@ -47,7 +48,7 @@ Fictional: "Your cart page takes 4 seconds to show on a phone. Shoppers on mobil
 - ❌ "I noticed you might have some issues with your website."
 - ✅ "Your cart page shows the delivery fee only after the address."
 
-The question stays [easy to answer](../techniques/act.md#easy-to-answer); offer times only once they agreed to meet.
+A bracket you cannot fill truthfully, the source of the address included, means the message is not sent. The question stays [easy to answer](../techniques/act.md#easy-to-answer); offer times only once they agreed to meet.
 
 **Use it when** writing an opening message to someone who did not ask. **Not when** the observation is a guess: check it, or send nothing.
 
@@ -104,8 +105,8 @@ Button:        [verb + result: "Book my audit"]
 Under button:  [the real guarantee or the real terms, one sentence]
 ```
 
-- ❌ A fee that appears after the button is pressed.
-- ✅ "Total €498, including €8 card fee" above the button.
+- ❌ A delivery fee that appears after the button is pressed.
+- ✅ "Total €498, including €8 delivery" above the button.
 - ❌ "Pay now".
 - ✅ "Book my audit". Under it: "Refunded within 30 days if the report holds fewer than three actions."
 

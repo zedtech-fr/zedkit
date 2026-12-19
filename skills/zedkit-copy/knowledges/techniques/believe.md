@@ -1,5 +1,7 @@
 # Believe: give proof
 
+Every example here is fictional: replace situations and numbers with checked ones.
+
 Keep about three proofs, each beside the claim it supports.
 
 ## Fact, not adjective
