@@ -49,3 +49,18 @@ A score shows what it is made of, and the person can contest or correct it.
 - ✅ "Add a phone number to receive text reminders."
 
 **Use it when** a number drives a decision. **Not when** you cannot say how it is computed: then do not show it.
+
+## A score that tells cases apart
+<!-- aliases: score vérifiable; score identique pour tout le monde; même note pour tous; méthode de calcul; barème; verifiable score; scorecard -->
+Build a score from observations the person can check, show the evidence beside each, and give the method in one click.
+
+- ❌ Every visitor gets 47/100 and the same three tips.
+- ✅ "You answered no to 'delivery fee shown before the cart'. That is 2 points of 12 on checkout. How it is computed."
+- ❌ A question that does not apply counts as a zero.
+- ✅ "No ads: this pillar is left out, and the score is out of 24 instead of 36."
+- ❌ "Your shop scores 31: below the market."
+- ✅ "Your shop scores 31 on these twelve checks. We have no market average yet."
+
+Run two very different cases before launch: if they score alike, the score measures the form, not the case. "Not applicable" and "I don't know" are different answers.
+
+**Use it when** a questionnaire, audit or tool returns a number. **Not when** you lack the observations to justify it, or a simulated or invented average would stand in for a real benchmark.
