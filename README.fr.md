@@ -13,7 +13,7 @@ ZedKit aide votre IA à écrire un mail, à simplifier une réservation ou à re
 [Essayer sur votre projet](#démarrer) · [Comparer les deux parcours](#exemples)
 
 <!-- zedkit:inventory:start -->
-5 skills · 55 fichiers de connaissances · 186 fiches pratiques · 748 exemples et contre-exemples · 5 petits scripts
+5 skills · 56 fichiers de connaissances · 190 fiches pratiques · 764 exemples et contre-exemples · 5 petits scripts
 <!-- zedkit:inventory:end -->
 
 Pour les boutiques, les indépendants et les développeurs qui travaillent avec une IA.  
