@@ -15,7 +15,7 @@ A starting heuristic: at most two open at once in a thousand words; fewer in a s
 
 ## Each sentence earns the next
 <!-- aliases: glissade; toboggan; faire lire la phrase suivante; slippery slide; dernière phrase du paragraphe -->
-When the reader needs the next passage, give them a reason to reach it. Once they can decide, let the sentence lead straight to the action.
+The title gives the reader a reason to read the first sentence. The first sentence does the same for the second. End each paragraph with a seed for the next, such as a question, a promise or a "but".
 
 - ❌ A paragraph that ends: "That is how our process works."
 - ✅ A paragraph that ends: "It worked for six months. Then the supplier changed the box."
@@ -24,7 +24,7 @@ When the reader needs the next passage, give them a reason to reach it. Once the
 
 Read the last sentence of each paragraph. Where someone might leave with a question unanswered, try moving the answer up before adding a bridge.
 
-**Use it when** a piece is correct but nobody finishes it. **Not when** the reader scans for one fact: give the fact, no seeds.
+**Use it when** a piece is correct but nobody finishes it. **Not when** the reader scans for one fact or is ready to act. Give them the fact or the action directly, without planting another seed.
 
 ## Chained loops
 <!-- aliases: boucles enchaînées; feuilleton; série d'articles; promesses en cascade; enchaîner les questions -->

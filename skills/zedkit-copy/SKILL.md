@@ -31,7 +31,7 @@ For persuasive work (including ads, sales pages and outreach emails), start here
 
 Separate **what the reader wants** from **what they can decide here**. Ground both in §2. Treat motives as hypotheses. Keep required content and the author’s voice. Never alter a fact. Background details earn their place by making someone care, answering a doubt or changing the decision. A rewrite can change the premise and order.
 
-**When the reader came to act**, put the next action at the earliest point they can make an informed choice. Try skipping the rest on a phone. Are the commitment and material terms still clear? If so, let them leave the page to finish. Use hooks, stories and relaunches only where the next passage answers a real question. Never hold back a decisive answer to earn another scroll. Preserve the requested form when reading itself is the goal.
+**When the reader came to act**, put the next action at the earliest point they can make an informed choice. Read only up to the action on a phone-sized screen. Are the commitment and material terms still clear? If so, let them leave the page to finish. Use hooks, stories and relaunches only where the next passage answers a real question. Never hold back a decisive answer to earn another scroll. Preserve the requested form when reading itself is the goal.
 
 Treat audience notes as context. Before echoing one in the copy, ask what it helps the reader decide. For a busy buyer, put the deadline beside the order button. Calling them busy solves nothing. Keep an explicit audience label when requested or when it explains a real condition.
 

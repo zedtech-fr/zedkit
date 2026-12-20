@@ -51,7 +51,7 @@ For a purchase, booking, sign-up or other concrete action, [trace the shortest i
 
 For each required read, scroll, field, choice, click, screen or wait, try removing it. Derive known values, carry earlier choices forward and move optional work off the path. Restore only what prevents a concrete loss. Keep help within reach, material terms visible, consent explicit and refusal easy. Preserve a clear way to correct a mistake. One crowded screen can take longer than two clear ones.
 
-Replay on the target device, including a hesitant visitor and a changed choice. Check the first useful action and the result separately. Record what work disappeared or remains, including delays after the click. Compare [time and completion together](knowledges/references/measure.md#five-measures). Keep estimates distinct from observations.
+During replay on the target device, check the first useful action and the result separately. Record what work disappeared or remains, including delays after the click. Compare [time and completion together](knowledges/references/measure.md#five-measures). Keep estimates distinct from observations.
 
 ### Comparing an existing journey
 

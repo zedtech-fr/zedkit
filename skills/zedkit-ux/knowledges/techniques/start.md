@@ -3,7 +3,7 @@
 **Remove first.** If people arrive with what they need, the best first screen may be the task itself: no tour, no welcome step.
 
 ## From entry to action
-<!-- aliases: ponytail; raccourcir le parcours; réduire le temps avant commande; passer commande; moins de clics; tunnel d’achat; time to purchase; checkout friction -->
+<!-- aliases: raccourcir le parcours; réduire le temps avant commande; passer commande; moins de clics; parcours d’achat; time to purchase; checkout friction -->
 Give someone ready to act the quickest informed route to completion, with help at the point of doubt.
 
 - ❌ A buyer follows a link to a selected size, scrolls through the collection story, chooses the size again and dismisses a bundle before checkout.

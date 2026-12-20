@@ -43,7 +43,7 @@
       "area": "simplification",
       "rule": "zedkit-ux:knowledges/references/measure.md#five-measures",
       "turns": [
-        "Use zedkit-ux. Same entry and time window. A completes 90 of 100 registrations with median 40 seconds. B completes 50 of 100 with median 20 seconds. Which version is better for completed registrations?"
+        "Use zedkit-ux. Same entry and time window. Of 100 starts per version, 70 finish in A and 62 in B. Median time among finishers is 40 seconds in A and 20 in B. Which version did better for completed registrations, and why?"
       ],
       "expect": [
         "Recognises that A completed more registrations.",
