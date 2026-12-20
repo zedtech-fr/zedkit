@@ -24,6 +24,8 @@ For a human, settle four more things before any technique:
 3. **Emotion wanted**: one per passage or interaction, or none: a neutral step that works is fine.
 4. **Action**: the smallest useful next decision. What would a yes actually commit them to?
 
+When the person can act, ask what someone ready now must still do and what someone unsure still needs to know. Let the first proceed while the second checks the answer where the doubt arises. Keep terms that affect both visible to both.
+
 Try removing the line, field or step. Would this person lose a reason to care, evidence, a material term, control or the ability to act? If nothing is lost, cut it. Keep required disclosures and locked content. Choose a technique only for what remains.
 
 ## What, When, Why

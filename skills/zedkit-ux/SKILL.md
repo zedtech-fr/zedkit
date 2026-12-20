@@ -45,6 +45,14 @@ For standard and deep work, start with the decision most likely to change the ou
 | Act | Write each transition as: state, gesture, system response, observable result, other outcome. Build with the project's own tools. Test the real journey, not only the component. |
 | Learn | Replay from entry after a change. What decision, screen or instruction did it make redundant? Try the shorter path and a change of mind. Check that the outcome, options and safeguards still hold. A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
 
+### From entry to completion
+
+For a purchase, booking, sign-up or other concrete action, [trace the shortest informed path](knowledges/techniques/start.md#from-entry-to-action) before polishing screens. Start with someone ready to finish. Work backwards from confirmation to the minimum facts, choices and safeguards they need. Compare that path with what they face from arrival.
+
+For each required read, scroll, field, choice, click, screen or wait, try removing it. Derive known values, carry earlier choices forward and move optional work off the path. Restore only what prevents a concrete loss. Keep help within reach, material terms visible, consent explicit and refusal easy. Preserve a clear way to correct a mistake. One crowded screen can take longer than two clear ones.
+
+During replay on the target device, check the first useful action and the result separately. Record what work disappeared or remains, including delays after the click. Compare [time and completion together](knowledges/references/measure.md#five-measures). Keep estimates distinct from observations.
+
 ### Comparing an existing journey
 
 For a review or redesign of a real flow, follow the action from the supplied entry through any permitted handoff to the last safe step. Stop before a real commitment. Record the observed screens, choices, defaults, terms and transitions with their sources. A landing page alone cannot establish what happens after its call to action. If access ends, mark the boundary. Review what is visible and request only the missing evidence needed for a faithful comparison.

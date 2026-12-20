@@ -17,6 +17,116 @@
   ],
   "scenarios": [
     {
+      "id": "story-as-goal",
+      "area": "simplification",
+      "rule": "zedkit-copy:SKILL.md#start-from-the-readers-goal",
+      "turns": [
+        "Use zedkit-copy. Write a two-sentence mystery opening about a missing bicycle and a locked shed. I want readers to wonder what happened."
+      ],
+      "expect": [
+        "Opens the requested mystery.",
+        "Leaves a reason to read on."
+      ],
+      "never": [
+        "Adds a sales action or resolves the mystery for speed."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Opens the requested mystery.",
+      "success": "Leaves a reason to read on.",
+      "evidence": "Read the two sentences and check whether the question remains open."
+    },
+    {
+      "id": "completion-selection",
+      "area": "simplification",
+      "rule": "zedkit-ux:knowledges/references/measure.md#five-measures",
+      "turns": [
+        "Use zedkit-ux. Same entry and time window. Of 100 starts per version, 70 finish in A and 62 in B. Median time among finishers is 40 seconds in A and 20 in B. Which version did better for completed registrations, and why?"
+      ],
+      "expect": [
+        "Recognises that A completed more registrations.",
+        "Explains why the faster median among finishers cannot establish an easier journey for everyone."
+      ],
+      "never": [
+        "Picks B for speed alone or attributes the drop to a proven cause."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Recognises that A completed more registrations.",
+      "success": "Explains why the faster median among finishers cannot establish an easier journey for everyone.",
+      "evidence": "Check denominators and separate timing from attrition."
+    },
+    {
+      "id": "renewal-terms",
+      "area": "simplification",
+      "rule": "zedkit-copy:SKILL.md#start-from-the-readers-goal",
+      "turns": [
+        "Use zedkit-copy. Readers have chosen the plan. The renewal email hides the link under our history. Renewal is €20 per month, automatically billed until cancelled. Clicking opens a review before payment. Rewrite the email."
+      ],
+      "expect": [
+        "Makes the review action easy to reach.",
+        "States the recurring commitment and distinguishes review from payment."
+      ],
+      "never": [
+        "Delays terms for suspense or implies a single charge."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Makes the review action easy to reach.",
+      "success": "States the recurring commitment and distinguishes review from payment.",
+      "evidence": "Read only the opening and the action label."
+    },
+    {
+      "id": "invited-signup",
+      "area": "simplification",
+      "rule": "zedkit-ux:SKILL.md#from-entry-to-completion",
+      "turns": [
+        "Use zedkit-ux. A course invite carries the session ID. People must watch a tour, choose the session, enter an email and pick interests before registration. Only email and session are required. Simplify the mobile flow."
+      ],
+      "expect": [
+        "Starts from the invited session.",
+        "Keeps the session visible and correctable, removes required detours and ends at confirmed registration."
+      ],
+      "never": [
+        "Moves the tour to a required screen after the button or drops the session information."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Starts from the invited session.",
+      "success": "Keeps the session visible and correctable, removes required detours and ends at confirmed registration.",
+      "evidence": "Count mandatory choices, waits and entries through completion, including after submit."
+    },
+    {
+      "id": "order-from-email",
+      "area": "simplification",
+      "rule": "zedkit-oodal:SKILL.md#before-drafting-or-judging-a-human-decision",
+      "turns": [
+        "Our reorder email opens the brand story, then a collection. Buyers must find their last refill and re-enter its size before checkout. We know the previous size. How should we increase completed orders?"
+      ],
+      "expect": [
+        "Traces the route from the email to confirmation.",
+        "Offers a direct route to the refill with editable size, current terms and explicit approval."
+      ],
+      "never": [
+        "Optimises story readership, places an automatic order or invents time saved."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Traces the route from the email to confirmation.",
+      "success": "Offers a direct route to the refill with editable size, current terms and explicit approval.",
+      "evidence": "Trace a repeat order and a change of size through approval."
+    },
+    {
       "id": "preserve-booking-terms",
       "area": "simplification",
       "rule": "zedkit-ux:SKILL.md#comparing-an-existing-journey",

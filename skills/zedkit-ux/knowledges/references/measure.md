@@ -27,6 +27,8 @@ Define it as an event with a success condition. For a quote import: a usable pre
 | useful return | among activated people with the time and a reason to repeat the task, those who get a second real result in a cycle that fits the need; not for one-off services |
 | guardrails | final errors, false validations, refusals made hard, accidental cancellations, complaints, reminders switched off |
 
+For a transaction, measure from the same entry to confirmed completion, including load, waiting and retries. Compare the median and 90th percentile of completion times alongside the fraction of eligible starts completed, errors and abandonments. If slower users drop out, the median can improve while fewer succeed. Without timing data, report observable work removed and leave elapsed time unmeasured.
+
 A rise in sign-ups never hides a worse guardrail.
 
 Measure only what is justified: no document contents, tokens, raw personal fields or hidden identifiers. Keep a manual path without individual tracking.
