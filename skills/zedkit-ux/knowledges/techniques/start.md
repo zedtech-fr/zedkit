@@ -6,7 +6,7 @@
 <!-- aliases: étape pour le vendeur; parcours creux; journey walk; walk the journey -->
 Name one person at one moment, then walk each step with their doubt in their own words; a step that serves only the seller's process is removed, moved or justified in the reader's words.
 
-For each step write four short lines: who is here, what they are trying to do, the doubt they would voice, and what this step gives them. A step with nothing under the last line goes or moves. Use a person who is supplied or observed; otherwise describe a situation, tag it as an assumption and invent no biography.
+For each step write four short lines: who is here, what they are trying to do, the doubt they would voice, and what this step gives them. A step with nothing under the last line goes or moves. At the first step, check that they can say what this is from the first screen alone: a scene or a promise that leaves the thing unnamed sends them looking. Use a person who is supplied or observed; otherwise describe a situation, tag it as an assumption and invent no biography.
 
 - ❌ "Choose a slot, create an account, then see dates and price," reviewed as a funnel with a drop-off at the account step.
 - ✅ A person on a lunch break wants to know if a Saturday morning exists and what it costs. Show Saturdays and the price first; the account appears when they hold a slot. (fictional person; the step the seller needed is moved to where it serves them)
