@@ -67,3 +67,16 @@ Reuse the phrases readers use in reviews, emails and calls.
 - ✅ Shoes you forget you are wearing.
 
 **Use it when** the draft sounds like its author. **Not when** the only source is private and you may not quote it.
+
+## Read it the other way
+<!-- aliases: autre lecture; double lecture; lecture involontaire; image involontaire; stéréotype; connotation; misreading; unintended meaning; unintended image; another way to understand it; loaded frame -->
+A reader fills every blank with the strongest default they already own, so list what the text says, what it leaves blank and what the blank will be filled with, then supply the true fact that blocks an unwanted fill or drop the element that triggers it.
+
+- ❌ "Each rug is hand-woven by one of our 120 weavers in the Atlas." (a head count of unnamed women, owned and interchangeable; the blanks, pay and hours, fill with the sweatshop image a European reader already has)
+- ✅ "One weaver, one loom, about three weeks per rug, in her village in the Atlas. She is paid per rug, before it sells." (fictional facts: the blank is answered by a fact the seller can show)
+- ❌ "Our support team works around the clock." (the blank fills with exhausted people)
+- ✅ "Three teams in three time zones: whoever answers at 3 a.m. is in daylight." (the same coverage, with a reason nobody suffers)
+
+Test: finish the sentence "this means they…" as a sceptic, an outsider and the people the text is about would finish it. If one ending is unintended, it is a second reading: the reader will take it. Keep it only when you want it. Never repair it with a reassurance you cannot source ("fair", "ethical", "sustainable"): ask for the fact, or cut the trigger.
+
+**Use it when** the text names people, origin, handwork, a count of staff, a body, an age, money or a group. **Not when** no blank is left: a text that says everything has nothing to fill.
