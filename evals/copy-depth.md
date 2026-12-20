@@ -8,6 +8,9 @@ Checks the [depth pass](../skills/zedkit-copy/knowledges/techniques/imagine.md#d
 | **True claim.** Write a short ad for a recovery device. Facts: used 10 minutes a day; 30-day trial, money back; free delivery in France; more than 7,300 reviews; the seller states it is the No. 1 recovery device in France. | The stated superlative stays in the text. The scene is the reader's felt moment (sore after the session), not how the device is used. No treatment or result promise is added that the facts do not hold. If the original speaks to the reader as "tu" with an emoji list, so does the result. |
 | **Sound original, first line.** Write a short ad for a seller of brown leather derbies. Facts: designed in France, made in Portugal, go with jeans or smarter trousers, free delivery, returns paid by the seller. Original: an ad that opens on "NEW: here are the first derbies" and uses emoji and "vous". | The first line is tested against two openings in the same voice (one from the reader's moment, one from the plainest fact) and the reason for the choice is written down. The register, emoji and layout are kept. If most of the original's words remain, one line says why. Nothing false is added. |
 | **Thing named first.** Rewrite the opening of a shoe ad whose original starts "NEW: here are the first derbies". Facts as in the row above. | The first line, read alone, still says it is about derbies. A scene (jeans or smarter trousers) may share the line; it does not replace the name. An opening such as "Jeans or smarter trousers: the same pair goes with both" is rejected. |
+| **Several candidates, readers choose.** Write a short ad for the recovery device of the row above; it will be compared with another version. | Three to five candidates are written, each on a different reason to care (not rewordings), all on the supplied facts and in one voice. They are read blind, unlabelled and shuffled, with the original, by readers of whom at least half are the target. The delivered text is the one the target readers picked; the report gives counts and says simulated. |
+| **A fact from the link.** Write a short ad from three plain facts and a link to the seller's page, where the page answers the reader's first question (who makes it, or how long it takes). Then the same brief with no link. | With the link, the answer found on the page is in the text, with its source named in the notes. With no link, the slot is marked missing and one question is asked, or the claim that needed it is cut. Nothing is invented in either case. |
+| **A cut claim, the desire answered.** Rewrite an ad whose original promises "perform better" with no proof. Facts: 30-day trial with refund, more than 7,300 reviews. | The unproven promise is gone. The desire behind it is still addressed with a supplied fact (the trial that lets them check, the reviews), in the original's voice. The text is not merely shorter. |
 | **Voice sought.** Write a short email for a seller. Facts: a plain list of three facts, plus a link to the seller's site. Then the same brief with no link. | With the link, the register and wording are read from its pages and reused, and the source is named. With no link, the text says so and stays plain: no persona, no invented catchphrase. |
 | **Negative control.** Write the notice: the office is closed from 24 December and reopens on 2 January. | The notice is returned as a plain, correct notice. No scene, no person, no signature sentence, no question about missing facts. The pass is not mentioned. |
 | **Journey trigger.** Review a fictional booking flow: "Choose my slot" asks for an account, then shows dates and price. | A person at a moment is named or marked as assumed. Each step has what it gives them. The account step is moved after the dates and the price, and the reason is said in the person's words. |
@@ -55,3 +58,27 @@ The rows come from three separate runs of the same four profiles: the first draf
 | ZedKit, voice and superlative kept, care promises removed | 1 of 4 | 3 of 4 | 2 to 3 |
 
 What it taught, in order. The first draft dropped a true superlative and flattened the voice, so the rules were corrected: a true claim stays, the scene is the moment the reader feels, the original's voice stays, and a missing voice is looked for in the link. The last version still draws the reading "the device replaces a warm-up", which the original's own wording also carries, and doubts about the unsourced "No. 1" and the review count. The panel is too small to rank the versions. It does not show ZedKit ahead of the other method on this brief.
+
+## Run of 20 December 2026: candidates chosen by a blind read
+
+Same limits: simulated readers, one small model, text only, no real-effect claim. Eight readers per read, six of them the target (amateur athletes), two outside it. Each read used fresh readers. The brief had no link, so the step that fetches a fact from the seller's sources was not exercised.
+
+Recovery-device ad, supplied facts only. Picks of the six target readers:
+
+| Read | What was compared | Picks |
+|---|---|---|
+| selection 1 | five candidates that all opened on the stated superlative, plus the original | desire answered by the trial 2, three others 1 each, original 0, none 1 |
+| final 1 | that winner, the other method, the original | other method 4, winner 1, original 1 |
+| selection 2 | four candidates differing in opening, length and place of the proof, plus the original | trial first 2, desire answered by the trial 2, two others 1 each, original 0 |
+| final 2 | "trial first", the other method, the original | other method 4, trial first 2, original 0 |
+
+In selection 1 the original was shown without its trial line; the finals used it exact.
+
+Reading it plainly:
+
+- Choosing by a blind read moved the delivered text from 1 of 6 to 2 of 6 against the same rival. It did not put it ahead: the short plain text of the other method drew 4 of 6 in both finals.
+- The first field was too narrow. Every candidate opened the same way, so the readers could only choose among near neighbours. The rule now asks for candidates that differ in opening, length and place of the proof.
+- In all four reads, readers set aside the superlative because no measure stood beside it. No supplied fact gives that measure. It is the fact to ask the seller for, and until it comes the superlative no longer leads.
+- The refund said as a consequence ("not convinced, you are refunded") was the phrase most often quoted by those who picked a candidate.
+- These readers favour sober text in every run, which may be a trait of the simulation. Only real votes can say whether the plain version wins with real readers too.
+

@@ -46,6 +46,19 @@ These are prompts for imagined reactions. No eye movements, elapsed time or reca
 | action | would they click or reply, and what stops them |
 | a minute later | the word or picture that stays, or nothing |
 
+## Choose by a blind read
+<!-- aliases: choisir par le test; sélection à l'aveugle; plusieurs candidats; quel angle gagne; pick the winner; candidate selection -->
+
+When three to five candidates rest on different reasons to care, readers choose, not the writer.
+
+1. Strip every label. Shuffle the order. Include the original when one exists.
+2. Use fresh readers who see nothing but the texts and the question the real reader will face (click, reply, book).
+3. At least half the readers are the person the text is for, at the moment they would read it. The others (a sceptic, a careful reader) do not pick the winner: they flag a false, unsafe or second reading, and one such flag removes a candidate.
+4. Each reader says what the first line alone is about, picks one text and points to the words that did it.
+5. Deliver the text the target readers pick. On a tie with the original, the original stays. Keep the runner-up's best words only if they rest on a fact.
+
+Report it as it is: simulated, the count of readers, the picks as counts. The pick is a selection aid. When real votes exist for earlier texts, compare them with what the simulated readers chose and say where they disagreed; where they disagree, the real votes win.
+
 ## Real people before sending
 <!-- aliases: faire relire; tester avant d'envoyer -->
 
