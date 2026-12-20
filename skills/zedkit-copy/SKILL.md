@@ -108,7 +108,7 @@ Name the main reader; it wins a conflict. A public page often has a second one.
 
 The order: **reader → need and motive → state on arrival → emotion wanted → technique.** Pick the technique last.
 
-If the project holds a brand context (a `brand/` folder or what the person points to), read the parts this task needs first: the reader, objections, verbatim and dated proof; its [shape](knowledges/references/brand.md). Without one, invent none. For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
+If the project holds a brand context (a `brand/` folder or what the person points to), read the parts this task needs first: the reader, objections, verbatim and dated proof; its [shape](knowledges/references/brand.md). Without one, invent none. When the text carries no clear voice, look for it where the author already speaks: the link in the brief, the site's own pages, their reviews, earlier mails. Take register, rhythm and the words they use from there. With no link, say so and write plainly: no voice is invented. For standard and deep human writing, rewrites and reviews involving a decision, use the two routes below before drafting or judging. A short ad can still involve a purchase. Match one plausible reader question to a fact they can use at that point. If an emotional shift would change the wording, consult [emotions](knowledges/psychology/emotions.md) before choosing a technique. Treat feelings as hypotheses. When an ordinary label or a plain fact suffices, keep it.
 
 For these decisions, map each key passage before drafting or reviewing. Use one row for a single choice. For a sequence, include each handoff.
 
@@ -136,7 +136,7 @@ In a review, flag generic language when it obscures a decision. Show which sourc
 
 ### Depth pass
 
-For persuasive or descriptive copy about a product, service, place or flow, run the [depth pass](knowledges/techniques/imagine.md#depth-pass) after the §2 map and before drafting: one scene, one person, one checkable detail, one sentence only this seller could write, each from the supplied facts. Fill an empty slot by asking for the fact or by cutting the claim, never with a generic equivalent. Skip it for transactional notices, labels, errors, factual answers, legal wording and minimal edits: it stays silent there.
+For persuasive or descriptive copy about a product, service, place or flow, run the [depth pass](knowledges/techniques/imagine.md#depth-pass) after the §2 map and before drafting: one scene, one person, one checkable detail, one sentence only this seller could write, each from the supplied facts. Fill an empty slot by asking for the fact or by cutting the claim, never with a generic equivalent. Skip it for transactional notices, labels, errors, factual answers, legal wording and minimal edits: it stays silent there. The pass changes what is said, never how it sounds: keep the original's register (tu or vous), person, rhythm, emoji and layout. Remove only what is false or unproven, and fill the gap in the same voice.
 
 ### When a bullet makes a promise
 

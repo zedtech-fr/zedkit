@@ -6,10 +6,12 @@ Before drafting, and again when reading cold, name from the supplied facts one s
 
 | Slot | Filled by | Not by |
 |---|---|---|
-| scene | the reader's moment: their place and their gesture | the seller's process |
+| scene | the reader's own moment, as they feel it: sore after the session, a room with odd measures | how the product is used |
 | person | one person doing one thing, named only if the name is supplied | a count, a role or a segment ("300 weavers", "busy parents") |
 | detail | one fact they can verify on arrival: a size, a material, a place, a delay | three proofs side by side |
 | sentence | a line that rests on a fact only this seller holds | a line any competitor could sign |
+
+A claim that is true and supplied stays as it is, a superlative included: the pass adds what is missing and strips nothing that holds. A claim the seller cannot back is asked about, and cut only if no proof comes. The voice stays too: tu stays tu, an emoji list stays an emoji list, the rhythm stays; the pass changes what is said, not how it sounds.
 
 An empty slot goes in the working notes as "missing: <the fact>". Ask for it when the text cannot be true without it; otherwise cut the claim that needed it. The text may come out shorter. When all four slots are already full, change nothing.
 
