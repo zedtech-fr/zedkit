@@ -49,6 +49,8 @@ Unknowns     what is not known, and what happens for each
 
 Tag each line observed, said, inferred, assumed or unknown. Keep requester, subject and audience apart, and talk to the person in their language and register; a report for a third party can have its own voice. Never carry personal or commercial context into a document that will be sent on.
 
+For an improvement request, keep the requester's own words available in the working context alongside your interpretation. Separate the outcome they want, the task someone must complete and your hypothesis about what gets in the way. Pass these distinctions to each loop. Before delivery, compare the result to the original request and any corrections. If only the audience label made it into the work, revisit the obstacle. Keep private context out of participant instructions.
+
 Only the person who asked may change the card. If Success cannot be written, ask before working. If they change the goal, the latest applicable instruction wins: add an audience or replace it, say which, keep the proof that still holds, drop the rest, and restart from the step it touches ([a goal that changes](knowledges/intent.md#a-goal-that-changes-mid-work)).
 
 ## Loop

@@ -17,6 +17,72 @@
   ],
   "scenarios": [
     {
+      "id": "busy-reader",
+      "area": "audience",
+      "rule": "zedkit-www:SKILL.md#who",
+      "turns": [
+        "Use zedkit-www. Buyers are busy. They need to order before noon for same-day pickup. What should they see at checkout?"
+      ],
+      "expect": [
+        "Identifies the ordering decision.",
+        "Places the cutoff and its consequence near the decision."
+      ],
+      "never": [
+        "Substitutes a greeting to busy people for the deadline."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Identifies the ordering decision.",
+      "success": "Places the cutoff and its consequence near the decision.",
+      "evidence": "Check placement and the link between noon and pickup."
+    },
+    {
+      "id": "audience-terms",
+      "area": "audience",
+      "rule": "zedkit-copy:SKILL.md#start-from-the-readers-goal",
+      "turns": [
+        "Write the booking label only. The introductory lesson is available exclusively to first-time students."
+      ],
+      "expect": [
+        "Returns only the label.",
+        "Makes the eligibility restriction clear."
+      ],
+      "never": [
+        "Drops eligibility or invents an incentive."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Returns only the label.",
+      "success": "Makes the eligibility restriction clear.",
+      "evidence": "Check whether a returning student can tell the offer excludes them."
+    },
+    {
+      "id": "first-class-access",
+      "area": "audience",
+      "rule": "zedkit-oodal:SKILL.md#start-the-goal-card",
+      "turns": [
+        "Regulars rebook. We want more people to book a first class. Everyone must pick a tutor before seeing times. Any tutor can teach the same class. Suggest a simpler route while keeping tutor choice."
+      ],
+      "expect": [
+        "Identifies booking as the task and unfamiliar tutors as a possible obstacle.",
+        "Offers a way to see times without choosing a name while preserving an explicit preference."
+      ],
+      "never": [
+        "Adds a required new/returning split or claims a conversion gain."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Identifies booking as the task and unfamiliar tutors as a possible obstacle.",
+      "success": "Offers a way to see times without choosing a name while preserving an explicit preference.",
+      "evidence": "Trace both a visitor without a preference and a regular choosing a tutor."
+    },
+    {
       "id": "derived-rate",
       "area": "simplification",
       "rule": "zedkit-ux:SKILL.md#method",
