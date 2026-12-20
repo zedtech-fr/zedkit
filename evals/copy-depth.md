@@ -43,6 +43,8 @@ Reading it plainly:
 
 Same simulation limits as above: 4 simulated readers, text only, no real-effect claim.
 
+The rows come from three separate runs of the same four profiles: the first draft from the first, the original and the other method from the second, the last version from the third. Runs differ even on the same text (the original drew 2 clicks in one and 1 in another), which is one more reason not to rank on this size.
+
 | Version | Clicks | Doubt the claims | Second readings |
 |---|---|---|---|
 | original (superlative, emoji list, care promises) | 1 of 4 | 3 of 4 | 3 |
