@@ -83,6 +83,23 @@ List the doubts (price, time, risk, "I can do it myself") and answer each where 
 
 **Use it when** the reader hesitates. **Not when** you would raise a doubt they never had.
 
+## What each fact answers
+<!-- aliases: avant de supprimer une information; fait supprimé; information coupée; registre des faits; quelle objection levait cette phrase; simplifier trop; fact ledger; cut too much -->
+Before cutting a fact from a rewrite, write the doubt it answers at this moment; cut it only when nobody holds that doubt here, or when its answer stays visible in another field the reader sees before acting.
+
+| Fact in the original | Doubt it answers | Where it goes |
+|---|---|---|
+| one row per fact | the question a target reader would ask without it, or "none here" | kept here, moved to a named visible field, or cut because "none here" |
+
+When the click lets someone into the reader's home, touches their body or commits money or a visit, the facts that answer "who is this, and can I trust them?" stay in the visible text, even when they make it longer.
+
+- ❌ A roofer's ad loses "family firm, our own roofers, no subcontractors" to make room for a scene. (the doubt "who climbs on my roof?" is left open before the reader books a visit)
+- ✅ The scene stays short and one line keeps "our own roofers, no subcontractors" above the button.
+- ❌ An accounting tool's signup page drops "data hosted in the EU" because the hero felt crowded.
+- ✅ It moves under the signup button, where an accountant decides whether client data may go in.
+
+**Use it when** you shorten, simplify or rewrite a text that came with facts. **Not when** the fact is false, unproven or answers a doubt that belongs to a later step: move it there.
+
 ## Plan a long piece
 <!-- aliases: texte long; article long; découper un article; plan de rédaction; plan détaillé; planifier un guide; rythme de lecture; long-form writing; section map -->
 A section earns its place by answering the next question on the way to the ending.

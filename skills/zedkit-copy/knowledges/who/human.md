@@ -24,6 +24,19 @@ Start where the reader is: no problem felt, problem felt, solutions known, your 
 
 **Use it when** you choose the first line or the offer. **Not when** you cannot guess the level: test two openings.
 
+## Ask what they can decide now
+<!-- aliases: question prématurée; décision prématurée; lecteur pas encore prêt; question trop tôt; choix trop tôt; avant ou après; premature question; asking too early -->
+A question or an order asks the reader to decide something; ask only for a decision the lines before it have made possible, never one that assumes they already want the thing.
+
+- ❌ Opening a feed ad for a hand coffee grinder: "Espresso or filter, which will you grind first?" (it asks how to use a grinder the reader has no reason yet to want)
+- ✅ "Coffee that tasted better on Saturday than on Wednesday?" then the grinder that grinds each cup just before brewing. (it asks about a moment they already live)
+- ❌ Hero of a bookkeeping app: "Monthly or yearly plan?" above the first line about what it does.
+- ✅ "Which invoices are still unpaid this week?" with the list it builds, then the plans further down.
+
+Test: answer the question as a reader who has seen only the lines above it. If every honest answer is "I don't know yet" or "why would I?", move the question after the line that gives the reason, or turn it into a question about their situation.
+
+**Use it when** a question, a choice or an imperative opens the text or comes before the offer is clear. **Not when** the reader came for that exact decision: a returning customer, a product page they opened, a booking flow.
+
 ## Desire or fear
 <!-- aliases: désir ou peur; motivation du lecteur; moteur émotionnel -->
 Name what moves them: a need, a motive, a fear with its way out. The full grid is in [motives](../psychology/motives.md).

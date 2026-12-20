@@ -26,6 +26,26 @@ Read the last sentence of each paragraph. Where someone might leave with a quest
 
 **Use it when** a piece is correct but nobody finishes it. **Not when** the reader scans for one fact or is ready to act. Give them the fact or the action directly, without planting another seed.
 
+## Relay read
+<!-- aliases: lecture relais; lire ligne par ligne; offre claire; texte compris; envie de voir la suite; envie de lire la quatrième ligne; où le lecteur décroche; line by line read; want the next line -->
+Read the text as it will appear, one unit at a time (first visible line, each next line, headline, button), and at each unit answer four questions before moving on: is it clear what is on offer, is there only one way to understand it, is the reader ready for what this unit asks, and does it make them want the next unit or the click?
+
+| At each unit | A yes needs | The first no means |
+|---|---|---|
+| Clear | a stranger can name the thing and the gain from what is visible so far | the thing or the gain is missing up to here |
+| One reading | no second meaning a target reader would keep | a word, image or blank to fix |
+| Ready | the unit asks only for a decision the lines before it have prepared | a question or an order comes too early |
+| Pull | a reason to read on or to act, in this unit's own words | the relay breaks here |
+
+The first no is where the text breaks. Repair it there, then reread from the top. When the same unit breaks twice, change the technique instead of polishing the words below it.
+
+- ❌ A three-line ad where line 1 is vivid, line 2 restates line 1 and line 3 lists features: polishing line 3. (the relay broke at line 2)
+- ✅ Line 2 gives the one fact that makes the scene in line 1 believable; line 3 is cut; the button now sits under line 2.
+- ❌ An email whose subject asks "Ready for your next session?" to someone who has never booked. (Ready fails at the first unit)
+- ✅ The subject names what they get and when; the question comes in the last line, once the offer is known.
+
+**Use it when** you choose between candidates, or before delivering any text that asks a new reader to act. **Not when** the text is a label, a fixed field or a reference the reader scans for one fact.
+
 ## Chained loops
 <!-- aliases: boucles enchaînées; feuilleton; série d'articles; promesses en cascade; enchaîner les questions -->
 Open the next question before closing the current one, two open at most. Across a series, note each promise made.

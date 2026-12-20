@@ -16,6 +16,33 @@ Fictional calendar: a shared rota shows who is on duty and lets colleagues swap 
 
 **Use it when** several truthful routes lead to the same decision. **Not when** the reader needs one exact instruction or the wording is fixed.
 
+## Angle sheet
+<!-- aliases: fiche d'angle; cinq angles; cinq versions; ce qu'on veut du lecteur; ce qu'on veut qu'il fasse; quelle émotion; vocabulaire de la cible; jargon du client; images du client; angle brief -->
+Before writing a candidate, fill one sheet: what the piece wants from this reader, the one move they can make right now, the feeling that carries that move, the lever and the supplied fact that produce the feeling, and the words and pictures this reader already uses for the need.
+
+```
+Want:   what the piece is for, from the brief
+Now:    the one move on this surface, and what it opens
+Ready:  what the reader must already know or feel to make that move
+Feel:   one emotion at the moment of the move, or neutral
+Lever:  the technique, carried by one supplied fact
+Words:  their terms, objects, gestures and places for this need, with the source
+```
+
+Fictional repair stand, a feed ad whose button opens time slots. Five sheets must differ in Now, Ready, Feel or Lever, not in wording.
+
+- ❌ Five sheets that all say Feel "trust", Lever "proof", then five wordings of "Fast, reliable bike repairs". (one sheet written five times)
+- ✅ Sheet A: Feel relief, Lever [picture the after](imagine.md#picture-the-after), fact "repaired while you wait", Words "flat on the way to work". Sheet B: Feel recognition, Lever [pace, then lead](persuade.md#pace-then-lead), the same fact, Words "the tube you patched twice". (same goal, two routes)
+
+Fictional language app, a hero whose button starts a free first lesson.
+
+- ❌ Words: "learners", "language acquisition", "immersive solution". (the seller's vocabulary)
+- ✅ Words: "ordering at the counter without pointing", "the waiter who switches to English", source: three store reviews the person supplied. (the reader's pictures, with where they came from)
+
+A sheet whose Lever has no supplied fact is dropped, never filled with a generic one. A Words line without a source is marked as a guess and never quoted as a customer's.
+
+**Use it when** you write candidates for an ad, a hero, a subject line, an email opening or any text that will be compared. **Not when** the text is a label, a notice, a factual answer or a fixed field.
+
 ## From the name to why it matters
 <!-- aliases: titre produit; nom du produit; désignation produit; liste de caractéristiques; product title; product name; feature list; benefit ladder -->
 A product name says what it is; explore up to five rungs and choose the clearest reason the facts support, even if it is on a lower rung.
