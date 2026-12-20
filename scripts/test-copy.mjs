@@ -121,3 +121,22 @@ test("measure keeps its original output by default and rejects invalid budgets",
     assert.match(result.stderr, /--budget/);
   }
 });
+
+test("a cut shows what survives, counts an emoji as one character and says where it falls", () => {
+  const ad = "Ready on Saturday 👋\n\nThe stand opens at nine. Bring the wheel.\n";
+  const at = (n) => JSON.parse(measure(ad, "--cut", String(n), "--json").stdout).cut;
+  assert.deepEqual(at(19), { limit: 19, characters: 62, fits: false, visible: "Ready on Saturday 👋", hiddenWords: 8, midWord: false, midSentence: true });
+  const between = at(45);
+  assert.equal(between.visible.endsWith("nine."), true);
+  assert.equal(between.midSentence, false);
+  const inside = at(27);
+  assert.equal(inside.midWord, true);
+  assert.equal(inside.midSentence, true);
+  assert.equal(at(200).fits, true);
+  assert.match(measure(ad, "--cut", "45").stdout, /Cut at 45 characters of 62: 3 words hidden, the cut falls between sentences/);
+  for (const args of [[], ["0"], ["1.5"], ["ten"], ["10", "--cut", "20"]]) {
+    const result = measure(ad, "--cut", ...args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /--cut/);
+  }
+});

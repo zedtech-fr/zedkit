@@ -43,3 +43,19 @@ How the text is laid out depends on where it is read: the width, the distance, h
 Check the result where it will be read: the visible width, where the platform truncates, and whether the breaks survive the format (plain text, HTML, Markdown, a JSON string). Never add space that splits a claim from its proof or makes the reader scroll past nothing.
 
 For articles, guides, sales pages and long emails, use the [section map](../techniques/structure.md#plan-a-long-piece) and [media choices](../techniques/structure.md#media-that-earns-its-place). Keep explicitly short pieces brief.
+
+## Compare in the slot
+<!-- aliases: format réel; format de diffusion; hauteur disponible; bouton visible; au-dessus de la ligne de flottaison; voir plus; above the fold; first screen; cut at see more -->
+
+Candidates are compared as the reader will meet them, never as plain text side by side. For each one, record what the slot shows before any cut or scroll and whether the action is still in sight there.
+
+| Slot | Record before choosing |
+|---|---|
+| feed ad | the primary text up to the platform's cut, the headline and the button; does the visible part alone name the thing, give the reason and fit the button? |
+| email | sender, subject and preview line, then the first phone screen; is the link or the question on it? |
+| hero or landing opening | the first screen on a phone about 360 pixels wide; are the headline, the reason and the button all on it? |
+| any text shown in a fixed frame | how far the reader must scroll to reach the action, in lines or pixels |
+
+`node <skill folder>/scripts/measure.mjs draft.txt --cut 125` prints what survives a cut at that many characters and says whether it falls mid-sentence. Use the current limit of the platform (the table above), or the frame you were given.
+
+Length the reader must scroll through before the action counts against a candidate. When two candidates read equally well in the [relay read](../techniques/hold.md#relay-read), the one that keeps the action in the first view wins, then the shorter one. Never cut a fact that answers a doubt to win this check: [what each fact answers](../techniques/structure.md#what-each-fact-answers) comes first.
