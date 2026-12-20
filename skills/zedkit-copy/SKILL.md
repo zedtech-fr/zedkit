@@ -31,6 +31,8 @@ For persuasive work (including ads, sales pages and outreach emails), start here
 
 Separate **what the reader wants** from **what they can decide here**. Ground both in §2. Treat motives as hypotheses. Keep required content and the author’s voice. Never alter a fact. Background details earn their place by making someone care, answering a doubt or changing the decision. A rewrite can change the premise and order.
 
+Treat audience notes as context. Before echoing one in the copy, ask what it helps the reader decide. For a busy buyer, put the deadline beside the order button. Calling them busy solves nothing. Keep an explicit audience label when requested or when it explains a real condition.
+
 When desire matters, what could the reader now do, decide or say, even if the service does all the work? [Show that moment](knowledges/techniques/imagine.md#picture-the-after) if it beats a plain answer. Relief can mean having nothing left to do. Never presume a dream, invent testimony or promise mastery from practice.
 
 For [a first email seeking only a reply](knowledges/techniques/act.md#easy-to-answer), make the value of answering concrete. Leave out the pitch, price and meeting request unless explicitly requested, required or material to the decision. A rate in the brief alone is no reason to quote it.

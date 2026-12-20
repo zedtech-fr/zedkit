@@ -15,6 +15,8 @@ Ask it before anything that will be read or used: **human**, **AI agent**, **sea
 
 A human may read a passage, or act in a product. When they act, also name their role (buyer, user, admin), the **state** they are in, the **action** they take and the exact **moment**: a screen, a trigger, a transition.
 
+Use a person's circumstances to work out what they can know or decide at that moment. Someone booking for the first time may have no basis for picking a tutor. Try showing available times across tutors while preserving a preference. Naming the audience helps when it changes eligibility, terms or the next action.
+
 For a human, settle four more things before any technique:
 
 1. **Need and motive**: what they lack, what pulls them, what they fear.
