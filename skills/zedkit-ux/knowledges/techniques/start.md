@@ -2,6 +2,19 @@
 
 **Remove first.** If people arrive with what they need, the best first screen may be the task itself: no tour, no welcome step.
 
+## Walk it as one person
+<!-- aliases: étape pour le vendeur; parcours creux; journey walk; walk the journey -->
+Name one person at one moment, then walk each step with their doubt in their own words; a step that serves only the seller's process is removed, moved or justified in the reader's words.
+
+For each step write four short lines: who is here, what they are trying to do, the doubt they would voice, and what this step gives them. A step with nothing under the last line goes or moves. Use a person who is supplied or observed; otherwise describe a situation, tag it as an assumption and invent no biography.
+
+- ❌ "Choose a slot, create an account, then see dates and price," reviewed as a funnel with a drop-off at the account step.
+- ✅ A person on a lunch break wants to know if a Saturday morning exists and what it costs. Show Saturdays and the price first; the account appears when they hold a slot. (fictional person; the step the seller needed is moved to where it serves them)
+- ❌ "Tell us about your business" with six fields before anything works.
+- ✅ They import last month's quote and see it priced; the business fields wait until they send it to a client. (fictional person; the fields now answer a question they have)
+
+**Use it when** a journey has several steps and the person chooses at each. **Not when** the change is one screen, mechanical or internal.
+
 ## From entry to action
 <!-- aliases: raccourcir le parcours; réduire le temps avant commande; passer commande; moins de clics; parcours d’achat; time to purchase; checkout friction -->
 Give someone ready to act the quickest informed route to completion, with help at the point of doubt.

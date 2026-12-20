@@ -39,6 +39,7 @@ These are prompts for imagined reactions. No eye movements, elapsed time or reca
 | 0 to 0.5 s | what the eye catches |
 | 0.5 to 2 s | stop or scroll, and the first feeling |
 | persuasive copy, before prompting for details | a scene, feeling or urge to try, what appeals or repels, the words behind it, or nothing |
+| recognition, after the above | who they picture and what is theirs, or nobody; recorded apart from desire and intent |
 | the other reading | any second meaning, image or judgement the words allow, who would take it and the cue behind it, or none |
 | reading | expectations and doubts at each passage, any change from the previous emotion, the cue and motive involved |
 | drop | the passage, missing detail or other cue where they leave, if identifiable |
