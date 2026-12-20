@@ -1,5 +1,25 @@
 # Imagine: make them see and feel
 
+## Depth pass
+<!-- aliases: passe de profondeur; texte creux; correct mais creux; hollow copy -->
+Before drafting, and again when reading cold, name from the supplied facts one scene the reader can enter, one person doing one thing, one detail they could check and one sentence only this seller could write; an empty slot means ask for the fact or cut the claim, never a generic stand-in.
+
+| Slot | Filled by | Not by |
+|---|---|---|
+| scene | the reader's moment: their place and their gesture | the seller's process |
+| person | one person doing one thing, named only if the name is supplied | a count, a role or a segment ("300 weavers", "busy parents") |
+| detail | one fact they can verify on arrival: a size, a material, a place, a delay | three proofs side by side |
+| sentence | a line that rests on a fact only this seller holds | a line any competitor could sign |
+
+An empty slot goes in the working notes as "missing: <the fact>". Ask for it when the text cannot be true without it; otherwise cut the claim that needed it. The text may come out shorter. When all four slots are already full, change nothing.
+
+- ❌ Handmade rugs. 350 models. Free delivery. Custom sizes. (every fact is there and nobody is in it)
+- ✅ A room with odd measures, and no rug made for it. Yours can be made to its size. (fictional facts; the scene is the room, the detail is the custom size, and the weaver and the signature sentence are asked for, not made up)
+- ❌ Our experienced team offers flexible appointments to suit your schedule.
+- ✅ Thursday, 7:40 a.m., before the school run. Bring the form; we fill in the rest with you. (fictional facts; the scene and the detail come from the clinic's own booking record)
+
+**Use it when** persuasive or descriptive copy about a product, service, place or flow comes with facts. **Not when** the text is a transactional notice, a label, an error message, a factual answer, legal wording or a minimal edit: state the fact and stop.
+
 ## Scenes from real life
 <!-- aliases: chercher les scènes; scènes réelles; situations vécues; scene mining -->
 Build the scene around one gesture visible in a photo or described in a review.

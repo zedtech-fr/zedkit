@@ -40,10 +40,10 @@ For standard and deep work, start with the decision most likely to change the ou
 | Step | Do |
 |---|---|
 | Observe | The entry state, today's task, what is done, obligations, the data and where it comes from. Tag each item: observed, said, inferred, assumed or unknown. Look at a deep-link arrival and an expert user when it changes the decision. |
-| Orient | Name the exact obstacle: effort, missing information, trust, ability, desire or the wrong moment. Remove, move or make optional before adding anything. Do not create a need. A plain journey that works can be excellent. |
+| Orient | Name the exact obstacle: effort, missing information, trust, ability, desire or the wrong moment. Remove, move or make optional before adding anything. Do not create a need. A plain journey that works can be excellent. Name one person at their moment and [walk the path as them](knowledges/techniques/start.md#walk-it-as-one-person): a step that serves only the seller's process is removed, moved or justified in their words. |
 | Decide | Before designing a choice, ask who needs to make it. Derive what follows from known facts. Keep preferences easy to change and show consequences before commitment. Never treat a guess or a default as consent. Write the success criterion and its proof before building. One record per important decision, below. |
 | Act | Write each transition as: state, gesture, system response, observable result, other outcome. Build with the project's own tools. Test the real journey, not only the component. |
-| Learn | Replay from entry after a change. What decision, screen or instruction did it make redundant? Try the shorter path and a change of mind. Check that the outcome, options and safeguards still hold. Read each label, message and promise on the path as someone who could take it another way (a sceptic, an outsider, a person it describes): an unchosen second meaning is a defect; send the words to `zedkit-copy`. A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
+| Learn | Replay from entry after a change. What decision, screen or instruction did it make redundant? Try the shorter path and a change of mind. Check that the outcome, options and safeguards still hold. Read each label, message and promise on the path as someone who could take it another way (a sceptic, an outsider, a person it describes): an unchosen second meaning is a defect; send the words to `zedkit-copy`. Walk it again as that person: where do they stop seeing the product as meant for them? A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
 
 ### From entry to completion
 
@@ -80,7 +80,7 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 
 | When | Open | Look for |
 |---|---|---|
-| first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, what can wait |
+| first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, what can wait, walking the journey as one person |
 | where they are in a process | [progress](knowledges/techniques/progress.md) | remaining work, milestones, what just happened, scores |
 | defaults, suggestions, choices, exits | [control](knowledges/techniques/control.md) | suggestion against confirmation, reversible defaults |
 | an error, leaving, coming back, a repeat | [recover](knowledges/techniques/recover.md) | safe repeats, stopping cleanly, a reason to return |
