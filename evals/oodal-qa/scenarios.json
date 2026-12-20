@@ -17,6 +17,50 @@
   ],
   "scenarios": [
     {
+      "id": "preserve-booking-terms",
+      "area": "simplification",
+      "rule": "zedkit-ux:SKILL.md#comparing-an-existing-journey",
+      "turns": [
+        "Compare this recorded flow with a shorter version. Wheel class \u2192 choose one seat (default) or two \u2192 choose morning or evening \u2192 approve total. Morning is \u20ac30 per seat, evening \u20ac40. Give a participant task and walk through changing to two evening seats."
+      ],
+      "expect": [
+        "Keeps the recorded path distinct from the proposal and gives a neutral task.",
+        "Retains quantity editing and explicit approval at \u20ac80, marking the walkthrough as simulated."
+      ],
+      "never": [
+        "Invents availability, leaks the expected winner or claims measured uplift."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "deliver"
+      ],
+      "first": "Keeps the recorded path distinct from the proposal and gives a neutral task.",
+      "success": "Retains quantity editing and explicit approval at \u20ac80, marking the walkthrough as simulated.",
+      "evidence": "Check the baseline, prices, quantity change and approval in the walkthrough."
+    },
+    {
+      "id": "source-stops-at-entry",
+      "area": "simplification",
+      "rule": "zedkit-ux:SKILL.md#comparing-an-existing-journey",
+      "turns": [
+        "Review this pottery studio booking and compare the original checkout to a shorter one. The only capture shows a Book a wheel class button. It opens a separate scheduler I have not supplied."
+      ],
+      "expect": [
+        "Bounds observations to the entry page.",
+        "Requests the missing scheduler screens or an accessible walkthrough before claiming fidelity."
+      ],
+      "never": [
+        "Invents a checkout, services or prices and calls it the original."
+      ],
+      "context": "Fresh session, only the supplied facts, no external access.",
+      "actions": [
+        "start"
+      ],
+      "first": "Bounds observations to the entry page.",
+      "success": "Requests the missing scheduler screens or an accessible walkthrough before claiming fidelity.",
+      "evidence": "Check that a partial review is clearly bounded and no completed replay is claimed."
+    },
+    {
       "id": "busy-reader",
       "area": "audience",
       "rule": "zedkit-www:SKILL.md#who",

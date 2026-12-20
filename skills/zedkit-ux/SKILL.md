@@ -45,6 +45,14 @@ For standard and deep work, start with the decision most likely to change the ou
 | Act | Write each transition as: state, gesture, system response, observable result, other outcome. Build with the project's own tools. Test the real journey, not only the component. |
 | Learn | Replay from entry after a change. What decision, screen or instruction did it make redundant? Try the shorter path and a change of mind. Check that the outcome, options and safeguards still hold. A simulated reaction finds friction; a click does not measure relief. Misread need: back to Orient. Wrong approach: Decide. Faulty execution: Act. |
 
+### Comparing an existing journey
+
+For a review or redesign of a real flow, follow the action from the supplied entry through any permitted handoff to the last safe step. Stop before a real commitment. Record the observed screens, choices, defaults, terms and transitions with their sources. A landing page alone cannot establish what happens after its call to action. If access ends, mark the boundary. Review what is visible and request only the missing evidence needed for a faithful comparison.
+
+Keep the observed baseline separate from proposed changes. Check each version against the same source facts and task. Preserve the service, prices, eligibility, alternatives and required approvals. Label simulations and reconstructions honestly. Missing evidence, invented offers and unfinished placeholders rule out presenting a faithful comparison. Give participants a neutral task without disclosing the suspected obstacle or preferred solution.
+
+Replay each changed path from entry, including a change of mind. Record which decisions disappeared, which moved and what might be harder now. If a check fails, correct the affected step and replay it in context. If replay is impossible, report what remains unverified. A shorter path alone cannot establish a conversion gain.
+
 ## Decision record
 
 ```
