@@ -157,7 +157,7 @@ One moment, in the present, with one detail.
 - ❌ Booking by phone is inefficient.
 - ✅ The phone rings. Your hands are full of dye.
 
-**Use it when** the reader has lived it. **Not when** they came for one fact.
+**Use it when** the reader has lived it. **Not when** they came for one fact, or when the scene would push the name of the thing out of the first line: in an ad, a subject line or a hero, the scene and the thing share that line.
 
 ## Striking fact
 <!-- aliases: fait marquant; chiffre surprenant; statistique frappante; idée reçue contredite -->
@@ -194,7 +194,7 @@ Give the verdict, then the reasons.
 
 ## Preview zone
 <!-- aliases: aperçu; zone d'aperçu; boîte de réception; fil d'actualité; extrait visible; avant voir plus; publicité mobile; ad preview; before see more -->
-What survives the cut should give a reason to care and set up what the click really opens.
+What survives the cut should say what the thing is, give a reason to care and set up what the click really opens.
 
 - ❌ A feed ad shows six fabric swatches and "Buy now". The link opens a fabric viewer.
 - ✅ "See each fabric in daylight and lamplight." Show one swatch under both lights. "Compare fabrics".
