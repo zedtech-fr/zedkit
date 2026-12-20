@@ -49,15 +49,16 @@ These are prompts for imagined reactions. No eye movements, elapsed time or reca
 ## Choose by a blind read
 <!-- aliases: choisir par le test; sélection à l'aveugle; plusieurs candidats; quel angle gagne; pick the winner; candidate selection -->
 
-When three to five candidates rest on different reasons to care, readers choose, not the writer.
+Use this for candidate selection. Respect the requested scope and panel size.
 
-1. Strip every label. Shuffle the order. Include the original when one exists.
-2. Use fresh readers who see nothing but the texts and the question the real reader will face (click, reply, book).
-3. At least half the readers are the person the text is for, at the moment they would read it. The others (a sceptic, a careful reader) do not pick the winner: they flag a false, unsafe or second reading, and one such flag removes a candidate.
-4. Each reader says what the first line alone is about, picks one text and points to the words that did it.
-5. Deliver the text the target readers pick. On a tie with the original, the original stays. Keep the runner-up's best words only if they rest on a fact.
+1. Freeze eligible texts. Include the exact original when supplied. If unsafe or unsupported, keep it only as a labelled baseline in private notes. Never shorten it to equalise lengths.
+2. Hide provenance, rotate the order and give fresh readers the same situation and decision. If the writer simulates all readers in one context, disclose that limitation. Never call that an independent blind test.
+3. At least half the panel must represent the intended audience. Only their choices count. Investigate flags from any reader. Exclude a text for a substantiated misleading or unsafe reading, never for a stylistic preference.
+4. Ask what the first line means, then let each reader choose one text or none and cite the deciding words. Count abstentions. If none leads or ties for first, report no winner and revisit the obstacle within budget.
+5. Deliver the eligible leader unchanged. On a tie keep a strong original if tied, otherwise use the clearest supported answer to the target’s first question. Report the tie and editorial decision. Recheck any edited finalist before claiming it was selected.
 
-Report it as it is: simulated, the count of readers, the picks as counts. The pick is a selection aid. When real votes exist for earlier texts, compare them with what the simulated readers chose and say where they disagreed; where they disagree, the real votes win.
+Report counts separately for target choices and other feedback when the format allows. Identify simulations. Real votes on the same task and texts take precedence. For a performance comparison, use separate fresh readers and the same intact baseline. Selection votes cannot establish a lift.
+
 
 ## Real people before sending
 <!-- aliases: faire relire; tester avant d'envoyer -->
