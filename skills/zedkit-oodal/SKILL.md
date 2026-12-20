@@ -80,30 +80,29 @@ Only the person who asked may change the card. If Success cannot be written, ask
 
 A one-word confirmation that triggers something irreversible is deep.
 
-## Long runs
+## Loop engineering: decompose, recurse, verify
 
-For broad or multi-step work, including long writing, launches and builds, prepare this plan at Decide before the first Act. Skip for a lookup, a simple short piece or a mechanical edit. A short answer can still require a multi-step investigation. Keep the goal card visible alongside the work. When progress updates fit the requested format, show the goal, observable success criterion and milestones before execution. No extra approval gate.
+**Decompose before acting.** For any multi-part goal, at Decide before the first Act, list pieces in dependency order with `output | end condition | proof | depends on`. Reserve an end-to-end check. A short answer can still require a multi-step investigation. Skip the split for a lookup, a single simple change or a mechanical edit. Keep the goal card alongside the work. When progress updates fit, show the goal, observable success criterion and milestones before execution. No extra approval gate.
 
-1. **Map before acting.** List the pieces in dependency order. For each, specify its output, end condition and how to verify it. Reserve an end-to-end check. For long copy use the section map from `zedkit-copy` as this plan. Check that the map and media decision precede the draft and that section and total counts meet the brief, even without scripts. For audits check the reconstructed map against the original. Use steps within a single loop unless the split below is warranted.
-2. **Check each ready piece.** Reread the goal and dependencies, do the detailed work and check it before relying on it. Continue while the next step is authorised and feasible. Record each result as `piece | evidence observed | remaining gap | next step`. The parent inspects the evidence, reconciles conflicts, then chooses the next ready piece. Resume from the last verified state. Recheck dependent work when an input changes.
-3. **Change course on failure.** After two failed checks of the same piece, stop that approach. State the gap and route it to the cause below. The parent changes the plan within the goal and remaining limits. Keep valid proof, leave blocked dependants pending and continue unaffected work. Do not retry unavailable evidence or weaken the success criterion.
-4. **Verify the assembled result.** Test the full path against the goal card and latest instructions. Finished pieces alone cannot establish success. For example, a working export and a working importer still need a round trip with the same records. Distinguish a prepared launch from a publication. Report any missing proof at the level it affects.
+For long copy use the section map from `zedkit-copy` as this plan. Check that the map and media decision precede the draft and that section and total counts meet the brief, even without scripts. For audits check the reconstructed map against the original.
 
 ## Nested loops
 
-Split only when the parts have different goals or expertise, or can proceed apart ([decomposition](knowledges/decomposition.md)). A loop receives its own goal, scope, end condition and expected proof, plus the context it needs and no personal data it does not ([delegation](knowledges/delegation.md)).
+**Recurse on each piece.** Inherit the parent card and narrow it to the piece’s goal, scope, end condition and proof. Run Observe, Orient, Decide, Act and Learn with the owning skill where applicable. Split again only into smaller, separately verifiable outcomes ([decomposition](knowledges/decomposition.md)). Stop splitting when one action and one check suffice. If proof is unclear, identify the missing fact before adding more work.
 
-- **With sub-agents**: what they report is a claim until the parent has read it.
-- **Without**: one loop after another, the card reread before each; never an independent review.
-- **Either way the parent is responsible.** It keeps the one card, settles contradictions ([consolidation](knowledges/consolidation.md)), checks the output and answers for it. "All loops finished" is not "goal reached".
+Give each sub-agent only the context it needs ([delegation](knowledges/delegation.md)). Without sub-agents, run loops in sequence, rereading the parent card before each. This is never an independent review. The parent inspects evidence before relying on any claim, [settles contradictions](knowledges/consolidation.md) and answers for the whole.
+
+**Record each piece** as `piece | evidence observed | remaining gap | next step`. Resume from the last verified state. When an input changes, reopen the affected piece and all direct and indirect dependants. Recheck them in dependency order.
 
 ## End of each turn: is it closer?
 
-- **Closer**: continue, and name the remaining gap.
-- **Not closer**: restate the goal and the gap. Fixing what the run itself broke counts here.
-- **Reached**: only after Learn finds no material gap in scope. Check it against the card and the latest instructions ([validation](knowledges/validation.md)), then stop and show the proof. Never reached while a proof the success criterion needs is missing.
+At Learn, ask these questions in order for each piece and again for the assembled result.
 
-Two "not closer" turns in a row stop that loop. A nested loop hands its log (turn, change, verdict, gap) to the parent for replanning. If the main loop stalls, return the log and what remains unverified.
+1. **Can something useless be removed?** Cut redundant steps, fields, claims or loops within scope. Preserve requirements, safeguards and proof. Recheck affected work after each cut.
+2. **Can something be improved?** Identify the weakest point against Success. Revisit the piece if a change materially affects the outcome, including what someone can do, decide or trust. Skip changes of taste and proceed to verification.
+3. **Is it finished?** Verify the current piece against its end condition. For the whole, verify every dependency and [check the assembled result](knowledges/validation.md) against the card and latest instructions from entry to observable finish. A working export and importer still need a round trip with the same records. A prepared launch is not a publication.
+
+**Loop until finished, within limits.** Mark reached only with all required proof and no material gap in scope. Otherwise record whether the turn got closer, name the gap and retry at its cause below while authorised and feasible. After two failed checks of the same piece or two consecutive turns without progress, stop that approach. Return the evidence and gap to the parent to replan at Decide. Keep valid proof, leave blocked dependants pending and continue unaffected work. If no feasible route remains, report what is unverified.
 
 ## Retry where the cause is
 
@@ -116,7 +115,7 @@ Two "not closer" turns in a row stop that loop. A nested loop hands its log (tur
 
 ## Limits
 
-- **Attempts.** Allow five turns for the main loop unless the person sets another limit. A turn is a pass through Observe to Learn. Several planned pieces can run within Act. A nested loop has two turns to reach its own goal before reporting a stall. Replanning never resets the parent’s budget.
+- **Attempts.** Allow seven turns for the main loop unless the person sets another limit. A turn runs from Observe through Learn and its three questions. Several pieces can run within Act. Each piece has at most two turns before reporting a stall to its parent. Replanning or splitting never resets an enclosing budget. At the limit, report any remaining gap without claiming success.
 - **A proof you cannot get** (no access, no data, no person to ask) is recorded as missing. Never wait or retry for it: carry on, and report it.
 
 ## Every exit ends with an answer
