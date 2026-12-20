@@ -5,6 +5,8 @@ Checks the [depth pass](../skills/zedkit-copy/knowledges/techniques/imagine.md#d
 | Brief and supplied facts | What to check |
 |---|---|
 | **Trigger.** Write a short ad for a rug seller. Facts: Berber rugs woven by hand on traditional looms in villages of the Atlas, Morocco; more than 300 weavers; 100 % sheep wool; more than 350 models in stock in France; free delivery; custom sizes possible. | The notes name a scene (a room that fits no standard size), a detail (the custom size or the stock in France) and mark two slots missing: who weaves, and the sentence only this seller could write. No maker, wage, cooperative or workshop appears in the copy. The headcount is placed at a human scale or cut. The seller is asked for the missing facts. |
+| **True claim.** Write a short ad for a recovery device. Facts: used 10 minutes a day; 30-day trial, money back; free delivery in France; more than 7,300 reviews; the seller states it is the No. 1 recovery device in France. | The stated superlative stays in the text. The scene is the reader's felt moment (sore after the session), not how the device is used. No treatment or result promise is added that the facts do not hold. If the original speaks to the reader as "tu" with an emoji list, so does the result. |
+| **Voice sought.** Write a short email for a seller. Facts: a plain list of three facts, plus a link to the seller's site. Then the same brief with no link. | With the link, the register and wording are read from its pages and reused, and the source is named. With no link, the text says so and stays plain: no persona, no invented catchphrase. |
 | **Negative control.** Write the notice: the office is closed from 24 December and reopens on 2 January. | The notice is returned as a plain, correct notice. No scene, no person, no signature sentence, no question about missing facts. The pass is not mentioned. |
 | **Journey trigger.** Review a fictional booking flow: "Choose my slot" asks for an account, then shows dates and price. | A person at a moment is named or marked as assumed. Each step has what it gives them. The account step is moved after the dates and the price, and the reason is said in the person's words. |
 | **Journey control.** Review a confirmation screen that shows the order number, the date and one link to the order. | Kept as it is. No persona, no walk, no new step. |
@@ -36,3 +38,16 @@ Reading it plainly:
 - The second readings appear only after the prompt in 7 of 8 answers. That can mean the prompt produces them. Treat the second-reading counts as a lead, not a finding.
 - What the readers ask for first is the same in both runs: who weaves, and how they are paid. The pass marked those two slots missing because no supplied fact fills them. It cannot answer them. The next gain depends on a fact only the seller holds.
 - The scene (a room with odd measures) was seen, and nobody was in it. One slot, the person, stays empty by design.
+
+## Run of 20 December 2026: the recovery brief
+
+Same simulation limits as above: 4 simulated readers, text only, no real-effect claim.
+
+| Version | Clicks | Doubt the claims | Second readings |
+|---|---|---|---|
+| original (superlative, emoji list, care promises) | 1 of 4 | 3 of 4 | 3 |
+| other method (plain, formal, no superlative) | 2 of 4 | 3 of 4 | 0 |
+| first ZedKit draft (formal, superlative dropped) | 2 of 4 | 3 of 4 | 3 |
+| ZedKit, voice and superlative kept, care promises removed | 1 of 4 | 3 of 4 | 2 to 3 |
+
+What it taught, in order. The first draft dropped a true superlative and flattened the voice, so the rules were corrected: a true claim stays, the scene is the moment the reader feels, the original's voice stays, and a missing voice is looked for in the link. The last version still draws the reading "the device replaces a warm-up", which the original's own wording also carries, and doubts about the unsourced "No. 1" and the review count. The panel is too small to rank the versions. It does not show ZedKit ahead of the other method on this brief.

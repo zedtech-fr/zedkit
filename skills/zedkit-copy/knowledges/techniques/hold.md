@@ -149,7 +149,7 @@ Cut what wakes the reader up and reminds them they are being sold to.
 | a dead link | a hard stop | click every link before sending |
 | a price dropped with no preparation | shock, sums, doubt | introduce it after the value |
 | a promise too big | the sceptic leaves | put a number on it, shrink it, prove it |
-| a superlative | they recognise the sales voice | a fact instead |
+| a superlative with nothing behind it | they recognise the sales voice | the fact behind it; a superlative that is true and shown stays |
 | two figures that disagree | even unnoticed, it breeds doubt | reread every figure in one pass |
 | a sentence you trip on | effort pulls them out | [Read aloud](basics.md#read-aloud) |
 | an abrupt turn | they must jump a wall | [a bridge](#bridge-lines) |
