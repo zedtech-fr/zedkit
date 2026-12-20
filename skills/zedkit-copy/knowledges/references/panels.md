@@ -46,6 +46,20 @@ These are prompts for imagined reactions. No eye movements, elapsed time or reca
 | action | would they click or reply, and what stops them |
 | a minute later | the word or picture that stays, or nothing |
 
+## Choose by a blind read
+<!-- aliases: choisir par le test; sélection à l'aveugle; plusieurs candidats; quel angle gagne; pick the winner; candidate selection -->
+
+Use this for candidate selection. Respect the requested scope and panel size.
+
+1. Freeze eligible texts. Include the exact original when supplied. If unsafe or unsupported, keep it only as a labelled baseline in private notes. Never shorten it to equalise lengths.
+2. Hide provenance, rotate the order and give fresh readers the same situation and decision. If the writer simulates all readers in one context, disclose that limitation. Never call that an independent blind test.
+3. At least half the panel must represent the intended audience. Only their choices count. Investigate flags from any reader. Exclude a text for a substantiated misleading or unsafe reading, never for a stylistic preference.
+4. Ask what the first line means, then let each reader choose one text or none and cite the deciding words. Count abstentions. If none leads or ties for first, report no winner and revisit the obstacle within budget.
+5. Deliver the eligible leader unchanged. On a tie keep a strong original if tied, otherwise use the clearest supported answer to the target’s first question. Report the tie and editorial decision. Recheck any edited finalist before claiming it was selected.
+
+Report counts separately for target choices and other feedback when the format allows. Identify simulations. Real votes on the same task and texts take precedence. For a performance comparison, use separate fresh readers and the same intact baseline. Selection votes cannot establish a lift.
+
+
 ## Real people before sending
 <!-- aliases: faire relire; tester avant d'envoyer -->
 
