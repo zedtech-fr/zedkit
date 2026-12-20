@@ -15,6 +15,8 @@ For a new ad, product page, dashboard or journey review, pass the decision to th
 
 For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows. For a whole offer, use its sales page loop before outlining. Preserve explicit edit limits and audit-only scope.
 
+**When the goal is an action**, name the entry point and the observable finish (order confirmed, registration complete, reply sent). Within scope, start with the shortest route to a correct, informed, voluntary result. Minimise the time and effort the person must spend. A click, a full read or a longer visit cannot stand in for completion. At Learn, walk from the same entry to the same finish again. Reject a shortcut that moves work downstream, hides a consequence or makes a mistake harder to fix. Keep mechanical edits mechanical.
+
 ## Intake: is the intent clear?
 
 Read the message and what came with it: this exchange, a link, a file, the project. Then one of these ([intake](knowledges/intake.md)):

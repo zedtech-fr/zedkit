@@ -15,14 +15,14 @@ A starting heuristic: at most two open at once in a thousand words; fewer in a s
 
 ## Each sentence earns the next
 <!-- aliases: glissade; toboggan; faire lire la phrase suivante; slippery slide; dernière phrase du paragraphe -->
-The title's only job is the first sentence, the first sentence's only job is the second; end each paragraph on a seed: a question, a promise, a "but".
+When the reader needs the next passage, give them a reason to reach it. Once they can decide, let the sentence lead straight to the action.
 
 - ❌ A paragraph that ends: "That is how our process works."
 - ✅ A paragraph that ends: "It worked for six months. Then the supplier changed the box."
 - ❌ An opening sentence that sums up the whole article.
 - ✅ An opening sentence that makes the second one necessary.
 
-Test: read only the last sentence of each paragraph, in order. If none makes you want the next, plant one seed where the reader is most likely to leave.
+Read the last sentence of each paragraph. Where someone might leave with a question unanswered, try moving the answer up before adding a bridge.
 
 **Use it when** a piece is correct but nobody finishes it. **Not when** the reader scans for one fact: give the fact, no seeds.
 
