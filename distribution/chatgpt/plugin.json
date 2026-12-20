@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zedkit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Give your AI assistant a few fundamentals of user psychology, UX and copywriting. Explore practical techniques, examples, counterexamples and guidance on when to use them and when to leave them alone. Open source. English and French.",
   "author": { "name": "ZedTech" },
   "homepage": "https://github.com/zedtech-fr/zedkit",
