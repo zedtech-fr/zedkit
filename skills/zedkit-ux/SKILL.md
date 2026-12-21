@@ -49,7 +49,7 @@ For standard and deep work, start with the decision most likely to change the ou
 
 For a purchase, booking, sign-up or other concrete action, [trace the shortest informed path](knowledges/techniques/start.md#from-entry-to-action) before polishing screens. Start with someone ready to finish. Work backwards from confirmation to the minimum facts, choices and safeguards they need. Compare that path with what they face from arrival.
 
-For each required read, scroll, field, choice, click, screen or wait, try removing it. Derive known values, carry earlier choices forward and move optional work off the path. Restore only what prevents a concrete loss. Keep help within reach, material terms visible, consent explicit and refusal easy. Preserve a clear way to correct a mistake. One crowded screen can take longer than two clear ones.
+For each required read, scroll, field, choice, click, screen or wait, try removing it. Derive known values, carry earlier choices forward and move optional work off the path. Restore only what prevents a concrete loss. Keep help within reach, material terms visible, consent explicit and refusal easy. Preserve a clear way to correct a mistake. One crowded screen can take longer than two clear ones. Sort the remaining questions so that [the usual case goes straight through](knowledges/techniques/start.md#the-usual-case-goes-straight-through), then count screens, decisions and fields before and after. A redesign that keeps nearly the same count goes back to this step, unless a named limit prevents it. Put that limit at the top of the report.
 
 During replay on the target device, check the first useful action and the result separately. Record what work disappeared or remains, including delays after the click. Compare [time and completion together](knowledges/references/measure.md#five-measures). Keep estimates distinct from observations.
 
@@ -82,7 +82,7 @@ Open a file only when a decision is still open; a clear task needs none. Each fa
 
 | When | Open | Look for |
 |---|---|---|
-| first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, what can wait, walking the journey as one person |
+| first screen, empty state or sign-up form | [start](knowledges/techniques/start.md) | first result, perceived effort, too many steps, what can wait, walking the journey as one person |
 | where they are in a process | [progress](knowledges/techniques/progress.md) | remaining work, milestones, what just happened, scores |
 | defaults, suggestions, choices, exits | [control](knowledges/techniques/control.md) | suggestion against confirmation, reversible defaults |
 | an error, leaving, coming back, a repeat | [recover](knowledges/techniques/recover.md) | safe repeats, stopping cleanly, a reason to return |

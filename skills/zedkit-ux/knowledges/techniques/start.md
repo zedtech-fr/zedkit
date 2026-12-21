@@ -26,6 +26,31 @@ Give someone ready to act the quickest informed route to completion, with help a
 
 **Use it when** someone wants to finish a task. **Not when** exploration is the point or removing a check would make a commitment unclear.
 
+## The usual case goes straight through
+<!-- aliases: réduire les étapes; trop d'étapes; parcours trop long; supprimer une étape; fusionner les étapes; cas courant; option rare; fewer steps; too many steps; merge steps; usual case; rare option -->
+Lay the path for what most people came to do. Rarer choices start from a sensible default or wait behind one quiet link on the same screen.
+
+Sort each question of the current journey before drawing anything:
+
+| The question | Where it goes |
+|---|---|
+| nobody can finish without answering | on the path, beside the questions it depends on |
+| most people give the same answer | already answered, visible, one tap to change |
+| only a few people need it | a folded line in plain words, where they would look for it |
+| the answer follows from another one | gone: derive it |
+| it only confirms what was just said | gone: show the choices and the total beside the final button |
+
+Questions decided together share a screen. A separate screen earns its place when its answer changes what comes next, or when the pause protects from a mistake.
+
+- ❌ A bike workshop asks in turn: repair, extra service, mechanic, day, hour, contact, payment. Seven screens, though nearly everyone books one repair with any mechanic.
+- ✅ "Which repair, and when?" on one screen, with "any mechanic" already set and "Add a service" folded. Then contact, the total and the button.
+- ❌ The seven screens come back as six, with better titles.
+- ✅ Count what the usual person meets, before and after: screens, decisions, fields. If the count barely moved, the journey was reworded, not redesigned: start again from the table.
+
+If the tool, the brief or a component forbids merging, defaults or a live total, say it first and plainly: the limit is the finding, not a footnote.
+
+**Use it when** a journey asks several things in a row. **Not when** you have to guess what is usual and a wrong default would cost money or exclude someone: ask or measure first.
+
 ## Start from something real
 <!-- aliases: première ouverture; premier lancement -->
 Open on their own work, a working example or one obvious first action, whichever serves them best.
