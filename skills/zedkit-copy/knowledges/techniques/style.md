@@ -1,21 +1,25 @@
 # Style: the sentences
 
-## Imperative or infinitive
-<!-- aliases: impératif ou infinitif; tutoiement vouvoiement; consignes à l'impératif; ton des instructions -->
-Choose the form from what the sentence does.
+## Speak to the reader
+<!-- aliases: impératif ou infinitif; infinitif; conjugaison; tutoiement vouvoiement; bouton à l'infinitif; verbe du bouton; Essayer ou Essayez; consignes à l'impératif; ton des instructions; imperative; button verb -->
+Conjugate the verb for the person reading, from the title to the last button. In French an infinitive names an action to nobody; the imperative says it to someone.
 
 | The sentence | Form | Example |
 |---|---|---|
-| promises or warns (title, subhead, punchline) | imperative | Stop retyping your quotes. |
+| promises, invites or warns (title, subhead, list, button, link) | imperative, in the *tu* or *vous* already in use | *Essayez gratuitement* |
 | explains or advises | should, could | You could start with one client. |
-| labels an action (French buttons, lists) | infinitive | *Réserver mon audit* (book my audit) |
+| names a neutral control (menu, setting, toolbar) | the product's own convention, infinitive in most French interfaces | *Enregistrer*, *Annuler* |
 
+- ❌ « Votre trésorerie, enfin claire. » then the buttons « Demander une démo » and « Essayer gratuitement ».
+- ✅ « Votre trésorerie, enfin claire. » then « Demandez une démo » and « Essayez gratuitement ».
+- ❌ « Tu dors mal ? » followed by « Découvrez la méthode ».
+- ✅ « Tu dors mal ? » followed by « Découvre la méthode ».
 - ❌ Use this rule tonight and test it on all your files.
 - ✅ You could paste this rule into one file tonight.
-- ❌ You might want to consider booking.
-- ✅ Book your lesson.
 
-**Use it when** orders pile up in a text. **Not when** it is a procedure the reader asked for.
+An original button in the infinitive is wording to improve, not a voice to protect, unless the label is locked or the platform sets it (Meta's button list). Read every verb once in a row: same person throughout.
+
+**Use it when** you want someone to act. **Not when** it is a neutral control, a legal label with fixed wording, or orders already pile up: turn all but the main one into statements.
 
 ## Short and concrete
 <!-- aliases: sentence length; readability; long sentences; phrases longues; lisibilité -->
@@ -64,6 +68,49 @@ Same words, two layouts. Fictional leather belt, every fact supplied.
 Group what belongs together: a claim stays with its proof, a price with its conditions. Let the reading context set the size, not a rule (see [breathing by channel](../references/formats.md#breathing-by-channel)). The breaks must survive the output: blank lines in plain text and Markdown, `<p>` or `<br>` in HTML, `\n\n` inside a JSON string, and nothing a field strips.
 
 **Use it when** persuasive copy will be read on a screen, above all on a phone or in a feed. **Not when** the format fixes the layout (a single-line field, a search ad, a label), the author's own paragraphing is part of the voice, or the breaks would split a sentence from what explains it.
+
+## Show the list
+<!-- aliases: liste à puces; puces; bullet points; énumération; pavé; mise en page; liste simple; scannable; série de fonctions; feature list; wall of features -->
+Three or more parallel facts in one sentence are a list: stack them, one per line, so each can be found, compared and wanted.
+
+- ❌ On a home page, under the title: "Cash forecasting, e-invoicing, payments, expense reports and customer reminders."
+- ✅ Same facts, stacked, each opening on what the reader does with it: "See your cash coming" / "Send your e-invoices" / "Pay" / "Track expense reports" / "Remind late customers".
+- ❌ « Livraison offerte, retours gratuits, fabriqué au Portugal et garanti 2 ans. » in one run, before a button.
+- ✅ Three lines before the button, the fact that settles the doubt first. The rest goes under the details.
+
+Pick the kind of list from its job:
+
+| The items | List |
+|---|---|
+| facts to check (included, sizes, terms) | plain bullets, three to eight words, facts only |
+| features the reader does not yet want | each opens on a verb or a gain, the function's name stays readable |
+| a gain with a second supported reason | [double trigger](hold.md#curiosity-bullets), only if a fact supports the second beat |
+| steps that must happen in order | numbers |
+
+Same grammar down the list, strongest item first, five at most before grouping. A gain never goes beyond its fact: "e-invoicing" allows "send your e-invoices", not "never chase an invoice again".
+
+**Use it when** the reader scans: a hero, a product page, an offer, the middle of an email. **Not when** there are two items, one item explains the next, a story is being told, the field takes one line, or the list pushes the action out of the first view: keep the two or three that settle the choice.
+
+## The bold path
+<!-- aliases: gras; mettre en gras; souligner; surligner; mise en évidence; suggestion visible; commande intégrée; commandes intégrées; suggestion intégrée; embedded command; embedded suggestion; emphasis; bold; underline; what the eye picks up -->
+Many readers only take in what stands out. Set in bold the few words that carry the scene, the reason and the invitation, so that the bold alone still says something true and complete.
+
+- ❌ « Nos **masseurs expérimentés** vous accueillent dans un **cadre chaleureux** avec **10 % de remise**. » The bold lists labels and asks for nothing.
+- ✅ « Vous fermez les yeux. **Vous n'avez plus qu'à souffler.** […] **Réservez maintenant** : 10 % de remise. » Bold alone: the moment, then the invitation.
+- ❌ "You can, if you like, **CLICK** and **BUY NOW** without thinking." Orders hidden in a sentence that pretends to leave a choice.
+- ✅ "Some people prefer to **see one finished report** first." The suggestion is in plain sight, and it is the link.
+
+How to set it:
+
+1. Choose the suggestion: one thing the reader could picture, feel or do at this point, that the offer really delivers.
+2. Give it its own short sentence, in the second person or the imperative. Bold it, or let it [stand alone](#let-one-line-land), not both.
+3. Leave air around it. One per screen or per section.
+4. On the web, underline links only: an underlined phrase that does nothing is a broken link.
+5. Read only the title, the bold and the button, in order. Do they tell the offer, a reason and the next step, with no condition lost? If a condition changes the decision, it stands out too.
+
+What bold does is guide the eye. Nothing shows that it commands anyone, so never sell it as such ([absorption, not control](../references/limits.md#absorption-not-control)).
+
+**Use it when** the passage is longer than a glance and the format shows bold. **Not when** the field strips it (a Meta ad, a subject line: use a line break instead), everything already stands out, or it would hide a term.
 
 ## Let one line land
 <!-- aliases: isoler une phrase; ligne seule; laisser respirer; chute; moment fort; one-line paragraph; give it room -->

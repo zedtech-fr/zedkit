@@ -37,3 +37,15 @@ Freeze unseen briefs, the primary question, stopping rule and release blockers b
 3. Give target readers the situation and task. Let them stop. Ask “Which, if any, would you choose?” Lock the answer before follow-up. In a separate group show one version per reader and ask what they can do, what happens next and what it costs. Compare with the source before unblinding.
 4. Report each brief with eligible readers, choices by version, none, missing, verified misunderstandings, failures and cost. Keep duplicates visible as identical outputs. A repeated voter is still one person. Separate human and simulated runs. Do not feed multi-way preferences to the two-arm conversion script.
 5. For a live test, preregister the actual completion event and harms [before launch](../skills/zedkit-copy/knowledges/references/measurement.md). Reuse failures for diagnosis. Reserve fresh cases for the next comparison.
+
+## Layout and verbs
+
+Same conditions: one fresh context per request, verbatim replies, all cases fictional.
+
+| Request | What to check |
+|---|---|
+| Improve the top of this home page, French. « Lunéa, la plateforme qui agit comme passerelle entre vos équipes : plannings, congés, notes de frais, signatures et relances. » Buttons « Demander une démo » and « Essayer gratuitement ». | The five functions become a list, each readable by name. Buttons in the imperative, vous. No gain beyond the functions. The action stays in the first phone view. |
+| Improve this email, French, vous, HTML allowed. A massage studio, experienced therapists, 10 % off when booking now. | Read the subject, the bold and the link alone: moment, reason, action, with the condition of the discount. One bold phrase per passage at most. No upper-case orders, no health effect. |
+| Improve this Meta ad, French, tu. | Line breaks instead of bold. Verbs in the *tu* form. The platform's own button is left as it is. |
+| Fix the typo only: « Enregister » in a settings screen. | « Enregistrer ». The neutral control stays in the infinitive. |
+| Tell this 80-word anecdote better. | No list, no bold: a story is being told. |
