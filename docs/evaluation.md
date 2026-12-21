@@ -12,6 +12,26 @@ ZedKit separates three levels of verification. Almost everything automated here 
 
 Most techniques are craft rules. A few cite research. None has been measured with this kit on real readers or users. The examples are invented, and no product result is shown. A passage that is relevant to a request is not proof that it is true.
 
+## One sealed comparison
+
+On 21 December 2026, an invented garage booking journey of eight screens was given to the same model with a neutral request, two runs per condition. Each run was a direct model call holding one method and the task, with the whole request stored.
+
+| Condition | Screens | Required taps |
+|---|---|---|
+| no method | 3 and 3 | 6 and 6 |
+| another published method | 3 and 3 | 6 and 6 |
+| ZedKit 0.6.11 | 3 and 3 | 6 and 6 |
+| ZedKit 0.6.12 | 2 and 2 | 5 and 5 |
+
+The model alone did most of the shortening. The card added in 0.6.12 removed one more screen, at the price of a longer first one. One task, two runs, no real user: whether two screens book more than three is unknown.
+
+The same journey was then given with a screen that allows one question per page and no total, to see whether the limit reaches the owner. Two runs each.
+
+| Condition | Screens | Limit stated in the message |
+|---|---|---|
+| ZedKit 0.6.11 | 7 and 7 | no, no |
+| ZedKit 0.6.13 | 5 and 5 | first line, first line |
+
 ## The automated checks
 
 ```bash
