@@ -195,7 +195,7 @@ Five small Node.js scripts, no dependencies, shipped inside the skills:
 |---|---|---|
 | [measure.mjs](skills/zedkit-copy/scripts/measure.mjs) | counts a draft: you versus I/we, sentence length, readability, hype and filler words | predict performance |
 | [analyse.mjs](skills/zedkit-copy/scripts/analyse.mjs) | the counting logic behind `measure.mjs` | — |
-| [ab-verdict.mjs](skills/zedkit-copy/scripts/ab-verdict.mjs) | tells you whether an A/B test you ran elsewhere has enough data to call a winner | run a test |
+| [ab-verdict.mjs](skills/zedkit-copy/scripts/ab-verdict.mjs) | estimates the gap in an A/B test and checks the planned sample size | run a test |
 | [check-review.mjs](skills/zedkit-ux/scripts/check-review.mjs) | checks that a UX review contract is complete and coherent | prove the interface is usable |
 | [find.mjs](skills/zedkit-find/scripts/find.mjs) | searches the knowledge files from your words, locally | understand meaning: it is word matching, not an LLM |
 

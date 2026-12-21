@@ -25,7 +25,7 @@ Choose by the stakes of the original, including for audits. These are simulation
 
 ## Simulated readers for a single ad
 <!-- aliases: panel d'audit; audit par panel; une seule version -->
-One original ad, message or landing page is enough. Present it unchanged in its reading context. Mark unavailable visuals or destination pages unknown.
+One original ad, message or landing page is enough. Set the [panel size](#panel-sizes) from that original. Present it unchanged in its reading context. Mark unavailable visuals or destination pages unknown.
 
 A targeted retest has its own denominator. Suppose 5 of 15 simulated readers left before the offer. If those 5 return and 3 would now click, the comparison is 0 of 5 versus 3 of 5, assuming none originally clicked. The other 10 reactions to the revision remain unknown.
 
@@ -52,13 +52,14 @@ These are prompts for imagined reactions. No eye movements, elapsed time or reca
 Use this for candidate selection. Respect the requested scope and panel size.
 
 1. Freeze eligible texts. Include the exact original when supplied. If unsafe or unsupported, keep it only as a labelled baseline in private notes. Never shorten it to equalise lengths.
-2. Hide provenance, rotate the order and give fresh readers the same situation and decision. If the writer simulates all readers in one context, disclose that limitation. Never call that an independent blind test.
-3. At least half the panel must represent the intended audience. Only their choices count. Investigate flags from any reader. Exclude a text for a substantiated misleading or unsafe reading, never for a stylistic preference.
-4. Ask what the first line means, then let each reader choose one text or none and cite the deciding words. Count abstentions. If none leads or ties for first, report no winner and revisit the obstacle within budget.
-5. Deliver the eligible leader unchanged. On a tie keep a strong original if tied, otherwise use the clearest supported answer to the target’s first question. Report the tie and editorial decision. Recheck any edited finalist before claiming it was selected.
+2. Hide provenance. Rotate order across fresh readers. Give everyone the same neutral situation and decision. Disclose shared context and simulations. Never call them independent blind evidence.
+3. At least half the panel must represent the intended audience. Only their choices count. Investigate flags from any reader. Record the first choice, including “none”, **before** asking for explanations, interpretations or scores. Lock it before any reveal. Keep missing responses separate.
+4. Still blind, ask what they expect to get and what happens next. Ask which words led them there. For a commitment, ask what they would owe and when. Compare with verified facts. Record uncertainty separately from a contradiction. To test unaided comprehension without clues from competing texts, give separate fresh readers one version each.
+5. Keep the vote intact. Check a reported mismatch against the actual words and terms. A substantiated material misreading or unsafe promise blocks that version from shipping. If it led or tied for first, report the preference and the failure. Withhold the release decision. Fix within scope and retest with fresh readers. Never redistribute votes or promote the runner-up by default. If “none” leads or ties for first, revisit the obstacle. On a safe tie, keep a strong tied original or use the clearest supported answer. Label this an editorial decision. Deliver a clear eligible leader unchanged. An edit creates a new candidate.
 
-Report counts separately for target choices and other feedback when the format allows. Identify simulations. Real votes on the same task and texts take precedence. For a performance comparison, use separate fresh readers and the same intact baseline. Selection votes cannot establish a lift.
+**Example.** Of 12 target readers, 8 pick B, 3 pick A and 1 chooses neither. Five of B’s voters expect a £10 payment today. Checkout takes £120 upfront for the year. B led on preference. Hold release, make the annual charge visible at the decision and retest. The vote alone cannot tell us why B led or how many would buy.
 
+Report target counts separately from other feedback when the format allows. Real votes on the same task and texts take precedence. For a performance comparison, use fresh readers outside selection and the same intact baseline. Selection votes cannot establish a lift.
 
 ## Real people before sending
 <!-- aliases: faire relire; tester avant d'envoyer -->

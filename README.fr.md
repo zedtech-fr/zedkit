@@ -195,7 +195,7 @@ Cinq petits scripts en Node.js, sans dépendance, livrés dans les skills :
 |---|---|---|
 | [measure.mjs](skills/zedkit-copy/scripts/measure.mjs) | mesure un brouillon : « vous » contre « je/nous », longueur des phrases, lisibilité, mots creux | prévoir une performance |
 | [analyse.mjs](skills/zedkit-copy/scripts/analyse.mjs) | la logique de calcul de `measure.mjs` | — |
-| [ab-verdict.mjs](skills/zedkit-copy/scripts/ab-verdict.mjs) | dit si les résultats d'un A/B test mené ailleurs suffisent pour conclure | lancer un test |
+| [ab-verdict.mjs](skills/zedkit-copy/scripts/ab-verdict.mjs) | estime l’écart d’un test A/B et vérifie si chaque variante atteint l’effectif prévu | lancer un test |
 | [check-review.mjs](skills/zedkit-ux/scripts/check-review.mjs) | vérifie qu'un contrat de revue UX est complet et cohérent | prouver que l'interface est utilisable |
 | [find.mjs](skills/zedkit-find/scripts/find.mjs) | cherche dans les connaissances à partir de vos mots, en local | comprendre le sens : c'est une recherche de mots, pas un LLM |
 

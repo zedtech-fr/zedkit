@@ -14,6 +14,16 @@ Fictional calendar: a shared rota shows who is on duty and lets colleagues swap 
 - ❌ Smarter scheduling for teams. / Team scheduling made simple.
 - ✅ Who’s opening tomorrow? Check the rota. / Need Friday off? Offer your shift to a colleague.
 
+**When a stronger line still loses.** A fictional online type shop lets you type your own words into a preview, with no account. The button opens the preview. The current headline says “Try the font with your own text.”
+
+| Candidate | Who might care | What could defeat it |
+|---|---|---|
+| “Will your café’s name fit on one line? Try it here.” | A café owner laying out a sign | The preview does not know the sign width. Reject the premise. |
+| “Type your café’s name. See it in this font.” | A café owner looking at a type specimen | It earns the click by showing how to replace the specimen with their own name. Keep the original for a mixed catalogue audience. |
+| “Try the font with your own text. No account needed.” | A visitor who expects a sign-up wall | If the input is already open and usable, let them type. The extra line has no work left. |
+
+A stronger challenger can change the presentation. If the preview fits on the page and layout changes are allowed, test the editable sample beside the original heading. Check whether visitors actually preview their text. Fewer clicks on the old button could mean less work.
+
 **Use it when** several truthful routes lead to the same decision. **Not when** the reader needs one exact instruction or the wording is fixed.
 
 ## Angle sheet
