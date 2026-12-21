@@ -116,6 +116,7 @@ At Learn, ask these questions in order for each piece and again for the assemble
 | the approach does not fit | Decide |
 | the need was misread, or the wrong person is addressed | Orient |
 | a new fact contradicts an assumption | Observe |
+| a tool, a format or the brief [rules out the good answer](knowledges/failures.md#a-limit-rules-out-the-answer) | say it first, then lift the limit or go back to Decide |
 
 ## Limits
 
@@ -141,6 +142,8 @@ Say which level you could not check: **conformity** (build, tests), **quality** 
 Review the current result from the starting point of the person or system that will use it. What still gets in the way? What is missing? What did the last change make unnecessary, even in a different part of the work? If something looks redundant, check what breaks without it before removing it. Keep it if losing it would weaken correctness, clarity, safety, control or the requested result.
 
 A material gap reopens the step that caused it unless the required evidence is unavailable. Within scope and the existing [limits](#limits), make the change, recheck affected dependencies and try the whole result again. For an audit, revise the recommendation, not the underlying product. Stop when the checks hold and further changes would be a matter of taste. At a limit, report the remaining gap under the output rules.
+
+**Fix the cause, not the case.** When a result disappoints, find [what let it happen and which check missed it](knowledges/failures.md#the-case-is-fixed-the-cause-is-not), then try the fix on a case it was not written for. When everything improves at once, look for [what else changed](knowledges/failures.md#the-gain-came-from-somewhere-else) before crediting your change.
 
 Keep a short internal record per turn: observed problem, change or reason to keep, evidence on the resulting work, verdict and remaining gap. Reuse existing records. Count only checks actually performed. A [lesson](knowledges/learning.md) becomes a rule only after it held.
 

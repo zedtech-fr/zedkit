@@ -64,3 +64,36 @@ The step to go back to is in the retry table of `SKILL.md`. These are the signs 
 **Cause.** The change broke something that worked.
 
 **Do.** Count the turn as not closer. Two in a row means stop and hand back, with the log.
+
+## A limit rules out the answer
+<!-- aliases: l'outil empêche; le format empêche; consigne qui bloque; tool limit -->
+
+**Sign.** The result barely moved, and the notes hold a sentence such as "not possible here", "the format does not allow it" or "kept because the tool cannot".
+
+**Cause.** A tool, a format, a brief or an instruction rules out the good answer. The work was done well inside a box nobody questioned.
+
+**Do.** Before Act, list what the tool, the format and the brief forbid, and ask whether the goal survives it. If it does not, lift the limit when it is yours to lift, or put it in the first sentence of the report: "This cannot get shorter while the form asks one question per page." A limit left in the notes reaches nobody.
+
+**Example.** A form tool shows one question per page. Three rewrites go from nine pages to eight. The fault is the tool, found in one line of the notes; with several questions per page, the same writer needs two.
+
+## The case is fixed, the cause is not
+<!-- aliases: corriger la cause; cause racine; rustine; correctif ponctuel; root cause; one-off fix -->
+
+**Sign.** The example that failed now passes, and the fix names that example.
+
+**Cause.** The symptom was repaired. What let it happen is still there: a missing rule, a missing check, or a person who was not told.
+
+**Do.** Ask three questions. What allowed it? Which check should have caught it? Where else can it happen? Fix the first, add the second, then try a case nobody used to write the fix. If only the original example improves, start again.
+
+**Limit.** One failure can be bad luck. Look for the second case before writing a rule for everyone.
+
+## The gain came from somewhere else
+<!-- aliases: attribution; comparaison faussée; contexte partagé; étanche; isolation des contextes; témoin; sans méthode; control run; contaminated comparison -->
+
+**Sign.** Every version improves at once, including the ones you did not touch.
+
+**Cause.** Something shared changed: the tool, the brief, the model, or information that reached all of them. Separate agents are not sealed by being separate: they can inherit memory, project notes, installed skills or the conversation.
+
+**Do.** Change one thing at a time. Run the same task with no method at all, twice or more, and compare with that. Read the whole request each writer received, not the part you wrote. Credit the method only with what is left once the control is taken away.
+
+**Example.** After a new release, two rival methods both cut a form from nine pages to two. The version with no method does nearly as well: the new form tool did most of it.
