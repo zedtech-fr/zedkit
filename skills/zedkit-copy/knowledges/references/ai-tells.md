@@ -63,7 +63,7 @@ A dash or colon in every sentence, a bold lead-in on every bullet, emoji used as
 - Before: **Speed** — orders ship fast. **Quality** — only the best. 🚀 **Support** — always there.
 - After: Orders leave the same day if placed by 2 pm. Questions? Reply to your confirmation email.
 
-Keep one dash, one colon or one bold word where it truly helps the eye.
+Keep one dash, one colon or one bold phrase where it truly helps the eye. This tell is about decoration, not about lists: parallel facts still belong in [a list](../techniques/style.md#show-the-list), and the words that carry the decision may stand out ([the bold path](../techniques/style.md#the-bold-path)). A solid block is not more human than a list.
 
 ### One sentence per line
 Every sentence on its own line, all the way down, so each ordinary fact is staged like a revelation. Group sentences that do one job, and keep a line alone only where [it earns it](../techniques/style.md#let-one-line-land).

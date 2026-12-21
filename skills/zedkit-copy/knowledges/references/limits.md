@@ -29,7 +29,7 @@ Copy that absorbs works through attention, curiosity, story, images and fluency.
 |---|---|
 | [pace, then lead](../techniques/persuade.md#pace-then-lead), [you know that moment](../techniques/imagine.md#you-know-that-moment), [picture the after](../techniques/imagine.md#picture-the-after) | "commands to the unconscious", subliminal programming |
 | [presupposition](../techniques/persuade.md#presupposition) of the next small step | presupposing a purchase in a first contact |
-| an action phrased as [a link](../techniques/act.md#link-is-the-action) | hidden orders in bold, upper case or split words |
+| an action phrased as [a link](../techniques/act.md#link-is-the-action); a true suggestion set [in plain sight](../techniques/style.md#the-bold-path), in bold or on its own line | orders disguised inside another sentence, in upper case or split words; claiming that type commands anyone |
 | [each sentence earns the next](../techniques/hold.md#each-sentence-earns-the-next), [snags removed](../techniques/hold.md#remove-the-snags) | "making it impossible not to buy" |
 | [reframe](../techniques/persuade.md#reframe) toward what the reader wants, if the content is there | a reframe that hides what the offer is |
 | a success figure only with a source you checked | old success figures quoted from a manual without that check |
