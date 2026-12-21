@@ -13,7 +13,7 @@ description: The entry point of ZedKit. Start here when someone calls ZedKit by 
 
 For a new ad, product page, dashboard or journey review, pass the decision to the owner below even if the answer fits on one line. Have `zedkit-copy` apply its reader step before writing or evaluating the words. For an interface, `zedkit-ux` checks the task first. Carry the reader's question, the available evidence and the step where each fact is needed across screens. Check whether they actually affected the result. Keep this internal unless asked. Skip for mechanical fixes and lookups.
 
-For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows, and always ask: is there another way to understand what is read or seen? If yes, the reader will take it: keep it only when chosen on purpose, otherwise send it back to `zedkit-copy` to fix, and read the result again. For a whole offer, use its sales page loop before outlining. Preserve explicit edit limits and audit-only scope.
+For persuasive writing, rewrites and reviews, pass the reader’s desired outcome and the next action to `zedkit-copy` even with no draft. Have it choose the angle from those goals before outlining or drafting. Check what the words might make the reader picture, feel or want to try and why the action follows, and always ask: is there another way to understand what is read or seen? If a plausible second reading changes the decision, send it back to `zedkit-copy` to fix and read the result again. Preserve intentional suspense when it hides no material condition. For a whole offer, use its sales page loop before outlining. Preserve explicit edit limits and audit-only scope.
 
 **When the goal is an action**, name the entry point and the observable finish (order confirmed, registration complete, reply sent). Within scope, start with the shortest route to a correct, informed, voluntary result. Minimise the time and effort the person must spend. A click, a full read or a longer visit cannot stand in for completion. At Learn, walk from the same entry to the same finish again. Reject a shortcut that moves work downstream, hides a consequence or makes a mistake harder to fix. Keep mechanical edits mechanical.
 
@@ -59,6 +59,10 @@ Only the person who asked may change the card. If Success cannot be written, ask
 
 **Before adding work**, ask what would fail without it. Start with the smallest complete solution, including doing nothing when the goal already holds. Check whether an existing fact, behaviour or component already does the job. Keep required scope, safeguards and proof. This applies to every loop, including code, architecture and plans with no specialist.
 
+**Route by the gap.** For improvement work, compare what happens today (observed, reported or unknown) with the finish on the card. Audit the first point they diverge. Challenge the proposed means. If it worked perfectly, could the goal still fail? Test the strongest competing explanation with the cheapest observation that would change the decision. Honour a fixed deliverable. Flag a mismatch instead of quietly replacing the task.
+
+Scan acquisition, conversion, research and tests, build, delivery, run and maintenance. Keep a domain only if it can change the next move, a material risk or its proof. Go deep at that point. On each new result, revisit the cause and route again until the **parent** goal is proved or a [limit](#limits) applies. Learn what to check on the next run. Keep this reasoning internal. [Worked routes](knowledges/intent.md#same-request-different-route)
+
 | Step | Do | Leave with |
 |---|---|---|
 | Observe | collect facts: request, resources, files, rules, measures | a fact list |
@@ -75,10 +79,10 @@ Only the person who asked may change the card. If Success cannot be written, ask
 | an existing site or app to analyse | `zedkit-ux`, review of what users can do; `zedkit-copy` for its words | observed evidence, each item tagged |
 | a small, reversible adjustment on one screen | `zedkit-ux`, quick | one targeted proof in the PR |
 | a visible feature, even "build the CSV import" | `zedkit-ux`, standard, at Decide | its contract, again before calling it done |
-| several steps, payment, loss, permissions, anything irreversible | `zedkit-ux`, deep | contract, human review, error path |
-| an internal change with no visible effect | none of them | tests |
+| a user facing several steps, payment, loss, permissions or an irreversible choice | `zedkit-ux`, deep | contract, human review, error path |
+| an internal change with no visible effect | no reader specialist, scale technical work to risk | tests of the changed behaviour and recovery where relevant |
 
-A one-word confirmation that triggers something irreversible is deep.
+A one-word confirmation that triggers something irreversible is deep. So is an internal database migration. If speed is the goal, locate the delay first. If the old host must be retired, check integrity, cutover and recovery. Bring in UX only if a user decision changes.
 
 ## Loop engineering: decompose, recurse, verify
 

@@ -36,20 +36,36 @@ test("a title alone can be counted", () => {
   assert.deepEqual(result.hype, ["unique"]);
 });
 
-test("ab-verdict keeps its answers", () => {
-  const run = (...n) => execFileSync(process.execPath, [join(SCRIPTS, "ab-verdict.mjs"), ...n], { encoding: "utf8" });
-  assert.match(run("1200", "18", "1180", "31"), /p = 0\.053 \(z-test\)[\s\S]*about 2494 exposures/);
-  assert.match(run("1000", "30", "1000", "52"), /p = 0\.017 \(Fisher exact\)[\s\S]*B wins/);
+const verdict = (...args) => execFileSync(process.execPath, [join(SCRIPTS, "ab-verdict.mjs"), ...args.map(String)], { encoding: "utf8" });
+
+test("ab-verdict reports the gap without declaring a winner from unplanned data", () => {
+  const close = verdict(1200, 18, 1180, 31);
+  assert.match(close, /p = 0\.05286 \(z-test\)/);
+  assert.match(close, /-0\.03 to 2\.34/);
+  const large = verdict(1000, 30, 1000, 52);
+  assert.match(large, /p = 0\.01738 \(Fisher exact\)/);
+  assert.match(large, /0\.46 to 3\.99/);
+  for (const result of [close, large]) {
+    assert.match(result, /Descriptive only, no verdict/);
+    assert.doesNotMatch(result, /wins|higher observed rate|exposures per variant/);
+  }
 });
 
-test("ab-verdict sizes a test before it starts, and an early look is not a verdict", () => {
-  const run = (...n) => execFileSync(process.execPath, [join(SCRIPTS, "ab-verdict.mjs"), ...n], { encoding: "utf8" });
-  assert.match(run("--plan", "1.5", "2"), /about \d+ exposures per variant/);
-  const early = run("1000", "30", "1000", "52", "--planned", "2500");
+test("ab-verdict distinguishes early looks, planned comparisons and inconclusive results", () => {
+  assert.match(verdict("--plan", 1.5, 2), /about \d+ exposures per variant/);
+  const early = verdict(1000, 30, 999, 52, "--planned", 1000);
   assert.match(early, /not a verdict/);
-  assert.doesNotMatch(early, /wins/);
-  assert.match(run("1000", "30", "1000", "52", "--planned", "1000"), /B wins this test[\s\S]*replicate/);
-  assert.match(run("1000", "30", "1000", "52"), /read it as a look/);
+  assert.doesNotMatch(early, /wins|higher observed rate/);
+  assert.match(verdict(1000, 30, 1000, 52, "--planned", 1000), /B has the higher observed rate.*guardrails/);
+  assert.match(verdict(1000, 52, 1000, 30, "--planned", 1000), /-3\.99 to -0\.46[\s\S]*A has the higher observed rate/);
+  assert.match(verdict(1200, 18, 1180, 31, "--planned", 1180), /Inconclusive.*stopping rule/);
+});
+
+test("ab-verdict retains uncertainty at both boundaries and never rounds a tiny p to zero", () => {
+  assert.match(verdict(100, 0, 200, 0), /-3\.70 to 1\.88/);
+  assert.match(verdict(100, 100, 200, 200), /-1\.88 to 3\.70/);
+  assert.match(verdict(100, 0, 100, 100), /p < 0\.001/);
+  assert.match(verdict(1000000, 0, 1000000, 0), /-3\.84e-4 to 3\.84e-4/);
 });
 
 test("a question as title is measured the same as heading, bold or plain", () => {
@@ -74,7 +90,7 @@ test("ab-verdict refuses missing or blank numbers, and keeps an explicit zero", 
       return { code: error.status, out: String(error.stdout) };
     }
   };
-  for (const args of [["1000", "", "1000", "20"], ["1000", " ", "1000", "20"], ["1000", "20", "1000"], ["1000", "2.5", "1000", "20"]]) {
+  for (const args of [["1000", "", "1000", "20"], ["1000", " ", "1000", "20"], ["1000", "20", "1000"], ["1000", "2.5", "1000", "20"], ["100", "0", "100", "1", "--planned", "9007199254740993"]]) {
     const r = run(...args);
     assert.equal(r.code, 1, JSON.stringify(args));
     assert.doesNotMatch(r.out, /wins/);

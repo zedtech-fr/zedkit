@@ -6,7 +6,7 @@ You do not need any of this to use ZedKit through an assistant. These are the sm
 |---|---|---|
 | [measure.mjs](../skills/zedkit-copy/scripts/measure.mjs) | counts the basics of a draft, English or French: you versus I-we, words a sentence, title length, readability, hype and filler words | predict how a text will perform |
 | [analyse.mjs](../skills/zedkit-copy/scripts/analyse.mjs) | the counts behind `measure.mjs`, importable by checks and tests | run on its own |
-| [ab-verdict.mjs](../skills/zedkit-copy/scripts/ab-verdict.mjs) | reads results you already have from two variants (how many saw each, how many acted) and says whether the data is enough to call a gap | run a test, collect traffic or simulate readers |
+| [ab-verdict.mjs](../skills/zedkit-copy/scripts/ab-verdict.mjs) | reads results you already have from two variants (how many saw each, how many acted) and estimates the gap and its uncertainty | run a test, collect traffic or simulate readers |
 | [check-review.mjs](../skills/zedkit-ux/scripts/check-review.mjs) | checks a UX review contract for structure and logic and derives its verdict | tell whether the evidence is true, or whether people can really use the result |
 | [find.mjs](../skills/zedkit-find/scripts/find.mjs) | searches the knowledge files of the installed skills for the passage that fits your words | understand a request: it is a local word match |
 
@@ -24,7 +24,7 @@ These are indicators. Syllables are counted by rule of thumb: trust trends and o
 node skills/zedkit-copy/scripts/ab-verdict.mjs 1200 18 1180 31   # shown A, actions A, shown B, actions B
 ```
 
-Four whole numbers from a test you ran elsewhere. The verdict is only as good as that test.
+Four whole numbers describe independent groups in a test you ran elsewhere. Add `--planned N` only for a sample size per variant recorded before launch. Missing or unmet plans produce a descriptive read only. [Check the decision and guardrails](../skills/zedkit-copy/knowledges/references/measurement.md) separately.
 
 ## Check a UX review contract
 

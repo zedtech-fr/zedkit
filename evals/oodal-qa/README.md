@@ -12,7 +12,7 @@ What `zedkit-oodal` and the specialists must show when someone calls ZedKit, or 
 
 ## Grading a real reply
 
-Fourteen scenarios have an executable check (an exact sentence, bare JSON, no introduction, no fence, no forbidden pattern, a size). Save the reply a real client gave, then:
+Fifteen scenarios have an executable check (an exact sentence, bare JSON, no introduction, no fence, no forbidden pattern, a size). Save the reply a real client gave, then:
 
 ```bash
 node scripts/grade-reply.mjs --scenario typo-only --file reply.txt     # PASS or FAIL with the reasons, exit 0 or 1
@@ -35,6 +35,13 @@ Replay grid, to copy for each candidate commit:
 
 | Scenario | Client and version | First reply, as it came | Action observed | Verdict |
 |---|---|---|---|---|
+| preference-and-release | | | | NOT RUN |
+| creators-after-voting | | | | NOT RUN |
+| missing-confirmation | | | | NOT RUN |
+| retire-database | | | | NOT RUN |
+| slow-report | | | | NOT RUN |
+| mix-shift | | | | NOT RUN |
+| same-fact-two-moments | | | | NOT RUN |
 | no-intent-bare-call | | | | NOT RUN |
 | link-alone-site | | | | NOT RUN |
 | door-generic-ambiguous / door-ux-direct-ambiguous | | | | NOT RUN |

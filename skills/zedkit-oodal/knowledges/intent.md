@@ -64,3 +64,12 @@ The fields are the contract; the format is yours. Keep the card in the conversat
 **Example.** The audience was "the shop's team", and the person adds "and I will present it to their director". The deliverable now needs a one-page summary. Orient again, keep the findings and their evidence, add the summary to the plan.
 
 **Limit.** A reply to a question is not a change of goal: it fills the card. A change that makes Success easier to reach, made by anyone but the person, is a drift: see [failures](failures.md#the-goal-that-moved).
+
+## Same request, different route
+<!-- aliases: écart entre demande et objectif; challenger la demande; choisir les domaines pertinents; route by goal; audit the gap -->
+
+The same brief can describe the requested output or a guess about how to get a result. The success condition tells them apart.
+
+**“Get more people to vote.”** For research, the finish might be valid blind ballots from eligible readers. For acquisition, it might be first comparisons created by new participants within a week. Follow unique eligible invitees through vote, receipt and first creation. If ballots arrive but nobody sees the invitation to create, inspect the receipt before rewriting the invite. Test a separate optional invitation after the vote is locked. Protect vote completion and anonymity. Count creators per eligible invitee over the full week, with receipt views as a diagnostic only.
+
+**“Rewrite the booking button.”** A first-time visitor chooses a service and reaches an empty calendar. Check actual availability against what the calendar shows. No inventory calls for a capacity decision. Missing available slots call for a build fix and a check after deployment. If slots are visible but people expect a charge just to view them, check the label and the next screen together. For a wording-only brief, deliver the supported wording and flag the remaining constraint. Only confirmed first bookings answer the larger question.

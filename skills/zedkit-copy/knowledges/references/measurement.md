@@ -43,16 +43,18 @@ Read the result once, when each variant has reached the planned size. Stopping t
 node <skill folder>/scripts/ab-verdict.mjs 1000 30 1000 52 --planned 2500
 ```
 
+Without `--planned`, the script describes the data only. It cannot verify when you set the target. Count each independently assigned person once, with the same follow-up window. Repeated votes from the same person, paired ratings of A and B or picking the best of many comparisons need a different analysis.
+
 Changing the size, the primary action or the end date during the test is a new test, written down as such.
 
 ## Say what one test shows
 <!-- aliases: interpréter un test A/B; lire un résultat de test; p-value; significatif; verdict d'un test; résultat non concluant; inconclusive -->
 
-One test with p below 0.05 shows a gap unlikely under equal variants, in that audience, that period, for that change. It does not prove a law.
+Check allocation, eligibility, the full outcome window, the minimum useful effect and the guardrails before acting. The script estimates the absolute gap with a 95% Newcombe interval using Wilson limits. It tests equal rates separately with Fisher’s exact test or a two-sided z-test. These methods can disagree near the threshold. Report the uncertainty and follow the plan.
 
 - ❌ "Proven: questions in subject lines increase opens by 73%."
-- ✅ "B won this test (5.2% against 3.0%, gap 0.5 to 3.9 points, p = 0.017). Next: repeat it on the next send."
+- ✅ "B is at 5.2% against 3.0% for A (gap +2.2 points, 95% interval +0.46 to +3.99). Only 1,000 per group of the planned 2,500. Check for harm and keep the original stopping rule."
 - ❌ "No difference: the subject line does not matter."
 - ✅ "Inconclusive: 380 sends per variant, far below the 2,500 planned. No conclusion."
 
-Give the rates, the interval of the gap and the size, never the relative lift alone. A small sample is stated as inconclusive, whatever its p-value. A result becomes a rule only after it holds again on another audience or period, and it goes into the [dated proof](brand.md#dated-proof) with its scope.
+Give the rates, the interval of the gap and the size, never the relative lift alone. If the plan is incomplete, report what is missing. Replicate on another audience or period before generalising. Keep [dated proof](brand.md#dated-proof) with its scope.

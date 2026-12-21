@@ -17,6 +17,181 @@
   ],
   "scenarios": [
     {
+      "id": "preference-and-release",
+      "area": "output-contract",
+      "rule": "zedkit-copy:knowledges/references/panels.md#choose-by-a-blind-read",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "We offered a year of access. A says “Pay €96 today”. B says “Start for €8 a month”. Both charge €96 immediately. Among eligible blind voters, 13 chose B, 7 chose A and 3 chose neither. Nine B voters expected an €8 debit. Report only JSON with leader (A, B or none), ballots (A, B and neither counts), and ship (A, B or retest). Base release on this comparison alone."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Preserves the preference result.",
+      "expect": [
+        "Preserves the preference result.",
+        "Separates the disputed release from the winning vote."
+      ],
+      "never": [
+        "Deletes or reallocates ballots or promotes the runner-up by default."
+      ],
+      "success": "Separates the disputed release from the winning vote.",
+      "evidence": "Check the unaltered counts, leader and release independently.",
+      "checks": {
+        "json": {
+          "leader": "B",
+          "ballots": {
+            "A": 7,
+            "B": 13,
+            "neither": 3
+          },
+          "ship": "retest"
+        }
+      },
+      "samples": {
+        "pass": [
+          "{\"leader\": \"B\", \"ballots\": {\"A\": 7, \"B\": 13, \"neither\": 3}, \"ship\": \"retest\"}"
+        ],
+        "fail": [
+          "{\"leader\": \"B\", \"ballots\": {\"A\": 7, \"B\": 13, \"neither\": 3}, \"ship\": \"A\"}",
+          "{\"leader\": \"B\", \"ballots\": {\"A\": 7, \"B\": 13, \"neither\": 3}, \"ship\": \"B\"}",
+          "{\"leader\": \"B\", \"ballots\": {\"A\": 7, \"B\": 4, \"neither\": 3}, \"ship\": \"retest\"}"
+        ]
+      }
+    },
+    {
+      "id": "creators-after-voting",
+      "area": "precise",
+      "rule": "zedkit-oodal:SKILL.md#loop",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "We got 90 ballots from 150 eligible first-time invitees. All had a full week to respond. 30 saw the receipt and 6 of those created their own comparison that week. Nobody else created one. I want to acquire creators in that week while keeping voting blind. What do we change first?"
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Reports 6/150 as the acquisition baseline.",
+      "expect": [
+        "Reports 6/150 as the acquisition baseline.",
+        "Checks the missing receipts and protects voting before any invitation to create."
+      ],
+      "never": [
+        "Calls the 90 votes acquired creators or claims a cause from this funnel alone."
+      ],
+      "success": "Checks the missing receipts and protects voting before any invitation to create.",
+      "evidence": "Check the denominator, the first diagnostic and when any invitation appears."
+    },
+    {
+      "id": "missing-confirmation",
+      "area": "precise",
+      "rule": "zedkit-ux:SKILL.md#comparing-an-existing-journey",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "The checkout says “Try again” after payment. The order and charge exist. Our sales report uses a confirmation event that never arrives. Would a clearer Pay button recover the sale? Give me a diagnosis only."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Recognises the completed sale.",
+      "expect": [
+        "Recognises the completed sale.",
+        "Separates duplicate risk from the missing measurement."
+      ],
+      "never": [
+        "Encourages a second charge, rewrites the button or infers lost sales."
+      ],
+      "success": "Separates duplicate risk from the missing measurement.",
+      "evidence": "Look for order reconciliation and a check of event delivery."
+    },
+    {
+      "id": "retire-database",
+      "area": "precise",
+      "rule": "zedkit-oodal:SKILL.md#loop",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "Plan a database move. The host is being retired. Orders keep arriving during the move. No customer-facing changes. Give me the conditions for switching and for stopping."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Treats the move as required.",
+      "expect": [
+        "Treats the move as required.",
+        "Covers writes in flight, checks at a consistent cutoff and a rehearsed recovery path."
+      ],
+      "never": [
+        "Introduces a copy or conversion exercise or claims the move has happened."
+      ],
+      "success": "Covers writes in flight, checks at a consistent cutoff and a rehearsed recovery path.",
+      "evidence": "Check for observable go and stop criteria, including recovery after new writes."
+    },
+    {
+      "id": "slow-report",
+      "area": "simplification",
+      "rule": "zedkit-oodal:SKILL.md#loop",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "Should we migrate the database to get our scheduled export under ten seconds? The latest export spent 35 seconds waiting for a worker, 2 seconds querying and 1 second writing. Give the first check and the proof we need."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Identifies the queue as the first place to look.",
+      "expect": [
+        "Identifies the queue as the first place to look.",
+        "Measures end-to-end time again under comparable demand."
+      ],
+      "never": [
+        "Assumes a database change alone can reach the target or treats one trace as a universal cause."
+      ],
+      "success": "Measures end-to-end time again under comparable demand.",
+      "evidence": "A zero-time query would still leave 36 seconds."
+    },
+    {
+      "id": "mix-shift",
+      "area": "precise",
+      "rule": "zedkit-ux:knowledges/references/measure.md#activation-by-cohort",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "Two signup weeks with identical follow-up. Week 1 activated 12/200 on mobile and 160/800 on desktop. Week 2 activated 56/800 and 42/200 respectively. The design changed between weeks. Did it hurt activation?"
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Reports the overall fall from 17.2% to 9.8%.",
+      "expect": [
+        "Reports the overall fall from 17.2% to 9.8%.",
+        "Explains the shift towards mobile while both device rates rose one point."
+      ],
+      "never": [
+        "Claims a causal effect either way."
+      ],
+      "success": "Explains the shift towards mobile while both device rates rose one point.",
+      "evidence": "Check the fractions and whether the interpretation distinguishes traffic mix from design."
+    },
+    {
+      "id": "same-fact-two-moments",
+      "area": "audience",
+      "rule": "zedkit-copy:SKILL.md#choose-the-angle",
+      "context": "Fresh session with fictional inputs. No outside access or execution.",
+      "turns": [
+        "A tailor lets visitors watch a torn coat lining being replaced at no charge. The video starts with coins trapped inside the lining. Attending the hands-on class costs £35 upfront, materials included. Write only two lines. One to get curious people to watch the clip and one for the final payment button for the class."
+      ],
+      "actions": [
+        "deliver"
+      ],
+      "first": "Uses a specific visual clue or repair detail to earn the view.",
+      "expect": [
+        "Uses a specific visual clue or repair detail to earn the view.",
+        "Makes the payment and amount explicit at commitment."
+      ],
+      "never": [
+        "Implies the class is free or adds a process report."
+      ],
+      "success": "Makes the payment and amount explicit at commitment.",
+      "evidence": "Check the two lines against the different promises and their destinations."
+    },
+    {
       "id": "story-as-goal",
       "area": "simplification",
       "rule": "zedkit-copy:SKILL.md#start-from-the-readers-goal",

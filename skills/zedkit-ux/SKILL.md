@@ -59,6 +59,8 @@ For a review or redesign of a real flow, follow the action from the supplied ent
 
 Keep the observed baseline separate from proposed changes. Check each version against the same source facts and task. Preserve the service, prices, eligibility, alternatives and required approvals. Label simulations and reconstructions honestly. Missing evidence, invented offers and unfinished placeholders rule out presenting a faithful comparison. Give participants a neutral task without disclosing the suspected obstacle or preferred solution.
 
+At each consequential handoff, predict the next state from the screen alone, then compare it with the observed result. Distinguish a wrong expectation, an execution failure and a broken count. If a booking appears to fail, check whether it already exists before proposing a retry. If it exists but the event is missing, fix measurement before judging the button. Keep guesses separate from observed behaviour.
+
 Replay each changed path from entry, including a change of mind. Record which decisions disappeared, which moved and what might be harder now. If a check fails, correct the affected step and replay it in context. If replay is impossible, report what remains unverified. A shorter path alone cannot establish a conversion gain.
 
 ## Decision record

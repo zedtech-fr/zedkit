@@ -46,7 +46,9 @@ week of 3 Mar | 120     | 54 (45%)                     | 22 of 54
 week of 10 Mar| 96      | 31 (32%)                     | 9 of 31  ← the week the form gained a field
 ```
 
-Compare cohorts of the same age only. A change shipped in a given week shows in that week's cohort; an average mixes it with people who never saw it. Small cohorts move a lot by chance: say how many people each holds before reading a gap. The table above is fictional.
+Compare cohorts of the same age only. Check who actually saw each version. A weekly average can include people who never saw the change. Small cohorts move a lot by chance: say how many people each holds before reading a gap. The table above is fictional.
+
+**When the average reverses the story.** In two fictional weeks with equal follow-up, mobile activation rises from 10/200 to 48/800 (5% to 6%). Desktop rises from 120/800 to 32/200 (15% to 16%). Overall activation falls from 130/1,000 to 80/1,000. With the original device mix, week two would read 20% × 6% + 80% × 16% = 14%. Keep the real 8% in the report. The mix explains the reversal. Neither comparison proves a design effect. Check acquisition sources and comparable exposure before rewriting the page.
 
 ## A hypothesis you can lose
 <!-- aliases: hypothèse réfutable; critère d'échec -->

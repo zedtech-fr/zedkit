@@ -14,7 +14,7 @@ const usage = () => {
 
 // Check the raw text first: Number("") and Number(" ") are 0, which would invent results.
 const argv = process.argv.slice(2);
-const isWhole = (x) => /^\d+$/.test(x);
+const isWhole = (x) => /^\d+$/.test(x) && Number.isSafeInteger(Number(x));
 let planned = null;
 let raw = argv;
 if (argv[0] === "--plan") {
@@ -23,6 +23,7 @@ if (argv[0] === "--plan") {
   const [r1, r2] = rates.map((x) => Number(x) / 100);
   if (r1 <= 0 || r2 <= 0 || r1 >= 1 || r2 >= 1 || r1 === r2) usage();
   const n = needed(r1, r2);
+  if (!Number.isSafeInteger(n) || n < 1) usage();
   console.log(`To detect ${rates[0]}% against ${rates[1]}% (alpha 5%, power 80%): about ${n} exposures per variant.`);
   console.log("Write this number down with the hypothesis, the guardrails and the decision for each outcome, before the test starts.");
   process.exit(0);
@@ -36,7 +37,7 @@ if (at !== -1) {
 if (raw.length !== 4 || raw.some((x) => !isWhole(x))) usage();
 const [shownA, a, shownB, b] = raw.map(Number);
 const valid = (n, k) => Number.isInteger(n) && Number.isInteger(k) && n > 0 && k >= 0 && k <= n;
-if (!valid(shownA, a) || !valid(shownB, b)) usage();
+if (!valid(shownA, a) || !valid(shownB, b) || !Number.isSafeInteger(shownA + shownB)) usage();
 
 // 95 % Wilson interval.
 function wilson(k, n, z = 1.96) {
@@ -90,24 +91,30 @@ const pct = (x) => `${(x * 100).toFixed(2)}%`;
 const pa = a / shownA;
 const pb = b / shownB;
 const small = Math.min(a, b, shownA - a, shownB - b) < 10 || shownA + shownB <= 2000;
-const p = small ? fisher(a, shownA, b, shownB) : zTest(a, shownA, b, shownB);
+const p = pa === pb ? 1 : small ? fisher(a, shownA, b, shownB) : zTest(a, shownA, b, shownB);
 
 for (const [name, k, n] of [["A", a, shownA], ["B", b, shownB]]) {
   const [lo, hi] = wilson(k, n);
   console.log(`${name}: ${k}/${n} = ${pct(k / n)}  (95%: ${pct(lo)} – ${pct(hi)})`);
 }
 if (pa > 0) console.log(`Relative gap, B vs A: ${pb >= pa ? "+" : ""}${(((pb - pa) / pa) * 100).toFixed(0)}%`);
-const se = Math.sqrt((pa * (1 - pa)) / shownA + (pb * (1 - pb)) / shownB);
-console.log(`Gap B − A: ${((pb - pa) * 100).toFixed(2)} points (95%: ${((pb - pa - 1.96 * se) * 100).toFixed(2)} to ${((pb - pa + 1.96 * se) * 100).toFixed(2)})`);
-console.log(`p = ${p.toFixed(3)} (${small ? "Fisher exact" : "z-test"})`);
-const early = planned !== null && Math.min(shownA, shownB) < planned;
-if (early) {
-  console.log(`Planned size not reached (${Math.min(shownA, shownB)} of ${planned} per variant): this look is not a verdict. Check the guardrails for harm only, then let it run.`);
+// Newcombe's independent-proportions interval (method 10), using Wilson limits.
+// Combine opposite Wilson limits to retain uncertainty even at zero or complete conversion.
+const [loA, hiA] = wilson(a, shownA);
+const [loB, hiB] = wilson(b, shownB);
+const gap = pb - pa;
+const low = gap - Math.hypot(pb - loB, hiA - pa);
+const high = gap + Math.hypot(hiB - pb, pa - loA);
+const points = (x) => x !== 0 && Math.abs(x) < 0.00005 ? (x * 100).toExponential(2) : (x * 100).toFixed(2);
+console.log(`Gap B − A: ${points(gap)} points (95% Newcombe: ${points(low)} to ${points(high)})`);
+console.log(`p ${p < 0.001 ? "< 0.001" : "= " + p.toPrecision(4)} (${small ? "Fisher exact" : "z-test"})`);
+
+if (planned === null) {
+  console.log("No planned size given. Descriptive only, no verdict. Supply the original plan if one exists.");
+} else if (Math.min(shownA, shownB) < planned) {
+  console.log(`Planned size not reached (${Math.min(shownA, shownB)} of ${planned} per variant). This look is not a verdict. Check guardrails for harm.`);
 } else if (p < 0.05) {
-  console.log(`Verdict: ${pb > pa ? "B" : "A"} wins this test (p < 0.05). One test is not a rule: check the guardrails, and replicate before generalising.`);
+  console.log(`${pb > pa ? "B" : "A"} has the higher observed rate (p < 0.05). Check the planned window, practical size and guardrails before acting. Replicate before generalising.`);
 } else {
-  console.log("Verdict: no proof of a gap. Do not conclude; continue or stop according to budget.");
-  const n = needed(pa, pb);
-  if (n) console.log(`To confirm a gap this size: about ${n} exposures per variant.`);
+  console.log("Inconclusive at the planned look. This does not establish equivalence. Follow the original stopping rule.");
 }
-if (planned === null) console.log("No planned size given: if this is not the size written down before launch, read it as a look, not a verdict.");

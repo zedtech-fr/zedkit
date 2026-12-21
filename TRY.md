@@ -6,7 +6,7 @@ Use one revision throughout. Resolve links in this guide against the directory c
 
 ## 1. Start with the entry skill
 
-Open and follow [zedkit-oodal](skills/zedkit-oodal/SKILL.md)
+Open and follow [zedkit-oodal](skills/zedkit-oodal/SKILL.md). For improvements, [route by the gap](skills/zedkit-oodal/SKILL.md#loop) between the current state and the requested outcome. Revisit that choice when the evidence changes.
 
 ## 2. Open the other skills when the entry skill hands work to them
 
