@@ -32,6 +32,17 @@ The same journey was then given with a screen that allows one question per page 
 | ZedKit 0.6.11 | 7 and 7 | no, no |
 | ZedKit 0.6.13 | 5 and 5 | first line, first line |
 
+## What the bold says
+
+On 22 December 2026, two invented pieces (the top of a restaurant planning page, a pottery workshop email) went through the same sealed setup, with three drafts, one version and one reread. We read the results ourselves: no real reader, one or two runs each.
+
+| Condition | Bold read alone, email | Page title |
+|---|---|---|
+| ZedKit 0.6.13 | « que vous avez fabriqué. Jeudi 19 h ou samedi 10 h. 45 € » | copy it from one week to the next in one gesture |
+| ZedKit 0.6.14 | « Venez même si vous n'avez jamais fait de poterie. Choisissez le jour qui vous va. » | stop rebuilding your schedule from scratch every week (both runs) |
+
+One weak spot remains: in both page runs the last list line is still a function with a verb in front (« Exportez les heures pour la paie »).
+
 ## The automated checks
 
 ```bash

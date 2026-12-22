@@ -74,7 +74,8 @@ Group what belongs together: a claim stays with its proof, a price with its cond
 Three or more parallel facts in one sentence are a list: stack them, one per line, so each can be found, compared and wanted.
 
 - ❌ On a home page, under the title: "Cash forecasting, e-invoicing, payments, expense reports and customer reminders."
-- ✅ Same facts, stacked, each opening on what the reader does with it: "See your cash coming" / "Send your e-invoices" / "Pay" / "Track expense reports" / "Remind late customers".
+- ❌ Stacked, with an imperative glued in front: "Send your e-invoices" / "Pay" / "Track expense reports". Still a list of functions ([say what it changes](#say-what-it-changes)).
+- ✅ Stacked, each line on what it changes: "See a tight month before it starts" / "Invoices leave in the format your customers must receive" / "Expense reports sit next to the payments". Facts supplied: forecasting, compliant e-invoicing, expenses and payments in one place.
 - ❌ « Livraison offerte, retours gratuits, fabriqué au Portugal et garanti 2 ans. » in one run, before a button.
 - ✅ Three lines before the button, the fact that settles the doubt first. The rest goes under the details.
 
@@ -83,34 +84,77 @@ Pick the kind of list from its job:
 | The items | List |
 |---|---|
 | facts to check (included, sizes, terms) | plain bullets, three to eight words, facts only |
-| features the reader does not yet want | each opens on a verb or a gain, the function's name stays readable |
+| features the reader does not yet want | each says [what it changes](#say-what-it-changes), the function stays recognisable |
 | a gain with a second supported reason | [double trigger](hold.md#curiosity-bullets), only if a fact supports the second beat |
 | steps that must happen in order | numbers |
 
-Same grammar down the list, strongest item first, five at most before grouping. A gain never goes beyond its fact: "e-invoicing" allows "send your e-invoices", not "never chase an invoice again".
+Same grammar down the list, strongest item first, five at most before grouping. A gain never goes beyond its fact.
 
 **Use it when** the reader scans: a hero, a product page, an offer, the middle of an email. **Not when** there are two items, one item explains the next, a story is being told, the field takes one line, or the list pushes the action out of the first view: keep the two or three that settle the choice.
 
+## Say what it changes
+<!-- aliases: et alors; fonction ou bénéfice; caractéristique avantage bénéfice; liste de fonctions plate; verbe devant une fonction; exportez gérez suivez; so what; feature to benefit; ordinary consequence; flat feature list -->
+A function with a verb in front is still a function. After each one ask "and then?", and write the first ordinary moment that is different because of it.
+
+Fictional vet practice. Each row starts from one supplied fact.
+
+| Fact | ❌ Function in the imperative | ✅ What it changes | ❌ Too far |
+|---|---|---|---|
+| online booking, day and night | « Réservez en ligne » | « Prenez rendez-vous dimanche soir, quand le cabinet est fermé » | « Plus jamais d'attente » |
+| the care file can be shared | « Partagez le dossier » | « Celui qui emmène le chat a les consignes sous les yeux » | « Zéro oubli » |
+| a reminder before each vaccine | « Recevez des rappels » | « Le rappel arrive avant la date, pas après » | « Un animal toujours en forme » |
+
+**How far may it go?** If the fact is true, would anyone be surprised by the sentence? No: it is an ordinary consequence, write it, no permission needed. Yes: it is a promise, and it needs its own proof. "Add no fact" forbids the third column of promises, not the plain consequence.
+
+- ❌ A title that names a click: « Exportez vos données en un geste ».
+- ✅ A title that names what the click ends: « Vendredi, les chiffres sont déjà chez le comptable ». Fact supplied: automatic weekly export.
+- ❌ A hotel page: "Use our late check-out service."
+- ✅ "Sleep in on Sunday: the room is yours until 2 p.m." Fact supplied: check-out at 2 p.m. on Sundays.
+
+**Use it when** a feature, an option or a service term carries a title, a list line or a caption. **Not when** the reader is comparing specifications, the plain name is what they search for, or no ordinary moment follows: keep the fact and place it lower.
+
 ## The bold path
 <!-- aliases: gras; mettre en gras; souligner; surligner; mise en évidence; suggestion visible; commande intégrée; commandes intégrées; suggestion intégrée; embedded command; embedded suggestion; emphasis; bold; underline; what the eye picks up -->
-Many readers only take in what stands out. Set in bold the few words that carry the scene, the reason and the invitation, so that the bold alone still says something true and complete.
+Bold is a second text, hidden in plain sight inside the first. A hurried reader gets only that one, so it must be a message spoken to them, not a set of highlights.
 
-- ❌ « Nos **masseurs expérimentés** vous accueillent dans un **cadre chaleureux** avec **10 % de remise**. » The bold lists labels and asks for nothing.
-- ✅ « Vous fermez les yeux. **Vous n'avez plus qu'à souffler.** […] **Réservez maintenant** : 10 % de remise. » Bold alone: the moment, then the invitation.
-- ❌ "You can, if you like, **CLICK** and **BUY NOW** without thinking." Orders hidden in a sentence that pretends to leave a choice.
-- ✅ "Some people prefer to **see one finished report** first." The suggestion is in plain sight, and it is the link.
+**Write that message before you format anything**: in one line, what they could see or feel, then what they can do now. Then give each beat its place in the copy.
 
-How to set it:
+| A bolded fragment | Bold it? |
+|---|---|
+| a verb said to the reader, whole with its object, that makes sense alone: « **voyez venir vos fins de mois** », "**pick your Thursday**" | yes |
+| a noun, an adjective, a feature, a brand, a figure: « **masseurs expérimentés** », « **10 % de remise** » | no: place it well instead |
+| what the product does, with nobody in it: « **relie vos flux bancaires** » | no: say what the reader does or feels thanks to it |
+| a verb cut from its object: « **Voyez venir** votre trésorerie » | no: bold the whole suggestion |
+| one line of a list, or a different part on each line | no: the same part on every line, or none |
+| a condition that changes the decision | yes, in its own sentence |
 
-1. Choose the suggestion: one thing the reader could picture, feel or do at this point, that the offer really delivers.
-2. Give it its own short sentence, in the second person or the imperative. Bold it, or let it [stand alone](#let-one-line-land), not both.
-3. Leave air around it. One per screen or per section.
-4. On the web, underline links only: an underlined phrase that does nothing is a broken link.
-5. Read only the title, the bold and the button, in order. Do they tell the offer, a reason and the next step, with no condition lost? If a condition changes the decision, it stands out too.
+The fragment can sit inside a longer sentence. That is where it works best: the sentence explains, the bold invites.
 
-What bold does is guide the eye. Nothing shows that it commands anyone, so never sell it as such ([absorption, not control](../references/limits.md#absorption-not-control)).
+- ❌ « Un agenda qui **relie le site et le salon**. **Prenez** vos rendez-vous en ligne. Gérez les fiches. **30 jours offerts**. » Bold alone: « relie le site et le salon, prenez, 30 jours offerts ». Nobody would say that.
+- ✅ « Le téléphone sonne en pleine coupe, et vous pouvez **garder les mains dans les cheveux** : la cliente réserve en ligne. **Essayez avec un seul fauteuil**, les 30 premiers jours sont offerts. » Bold alone: « Garder les mains dans les cheveux. Essayez avec un seul fauteuil. »
+- ❌ "You can, if you like, **CLICK** and **BUY NOW** without thinking." Pressure dressed as a choice.
+- ✅ "Some people like to **see one finished report** first." The suggestion is visible, true, and it is the link.
 
-**Use it when** the passage is longer than a glance and the format shows bold. **Not when** the field strips it (a Meta ad, a subject line: use a line break instead), everything already stands out, or it would hide a term.
+**Check it**: copy the bold fragments, in order, into your notes. Read them aloud to the reader. Does each one speak to them, is it something the offer really allows, does the last one lead to the button? Unbold whatever the message does not miss. One fragment per paragraph, two or three per screen; none is a good answer when no fragment passes. Bold a fragment or let it [stand alone](#let-one-line-land), not both.
+
+**Underline** follows the same rule and is stricter: on a screen it means "this opens something". Underline links only, on the words that say what the reader does next.
+
+Bold guides the eye. Nothing shows that it commands anyone, so never sell it as such ([absorption, not control](../references/limits.md#absorption-not-control)).
+
+**Use it when** the passage is longer than a glance and the format shows bold. **Not when** the field strips it (a Meta ad, a subject line: use a line break), everything already stands out, or it would hide a term.
+
+## Cut a fact before the wanting
+<!-- aliases: texte trop long; ça ne rentre pas; raccourcir une annonce; réduire sans perdre l'envie; texte plat; liste de faits; télégraphique; too long for the slot; shorten without flattening; telegraphic copy; reads like a spec sheet -->
+When a text must shrink, the line that makes someone want it looks like the easy cut, because it proves nothing. Take it out and a spec sheet is left.
+
+- ❌ « Stage de pain, 3 h. 6 places. Farine et four compris. 60 €. » Everything is true and nobody wants to go.
+- ✅ « Ce soir, la miche sur la table est la vôtre. Trois heures de stage, 60 €, farine et four compris. » The group size moved to the page behind the button.
+- ❌ "Two-room cottage. Sleeps 4. Stove. 200 m from the sea. £95." Trimmed to fit, and nothing left to picture.
+- ✅ "Leave the car. The sea is 200 m away and the stove is laid. £95 a night, sleeps 4." The room count moved to the listing.
+
+Before cutting, name the one line that carries the wanting and lock it. Then remove, in order: what is said twice, praise, facts that answer no question at this click (they belong on the next page), then connecting words. Terms that change the decision stay. If the lock and the terms alone do not fit, the slot is wrong: say so rather than flatten the text.
+
+**Use it when** a limit, a layout or a measure forces a cut. **Not when** the reader compares specifications, or the format is a listing.
 
 ## Let one line land
 <!-- aliases: isoler une phrase; ligne seule; laisser respirer; chute; moment fort; one-line paragraph; give it room -->
